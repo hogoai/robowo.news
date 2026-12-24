@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 <Base title="Search" description={`Search ${TOPIC} news and ${DIR.plural} on ${SITE.title}.`} noindex>
   <h1>Search</h1>
   <form class="search-page-form" id="search-form" role="search" action="/search/" method="get">
-    <label for="search-q" class="sr-only">Search news and tools</label>
+    <label for="search-q" class="sr-only">Search news and {DIR.plural}</label>
     <input id="search-q" name="q" type="search" placeholder="Try “DeepSeek”, “EU AI Act” or “video”" autocomplete="off" autofocus />
     <button type="submit">Search</button>
   </form>
@@ -15,7 +15,7 @@ import Base from '../layouts/Base.astro';
     <button type="button" data-type="News">News</button>
     <button type="button" data-type="Tool">{DIR.short}</button>
   </div>
-  <p class="meta" id="search-status" aria-live="polite">Type to search all articles and tools.</p>
+  <p class="meta" id="search-status" aria-live="polite" data-idle={`Type to search all articles and ${DIR.plural}.`}>Type to search all articles and {DIR.plural}.</p>
   <ol class="search-results" id="search-results"></ol>
 </Base>
 
@@ -111,7 +111,7 @@ import Base from '../layouts/Base.astro';
     history.replaceState(null, '', url);
     list.innerHTML = '';
     if (!q) {
-      statusEl.textContent = 'Type to search all articles and tools.';
+      statusEl.textContent = statusEl.dataset.idle ?? '';
       return;
     }
     if (!index) {

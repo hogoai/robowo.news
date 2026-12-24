@@ -1,3 +1,14 @@
+# robowo.news — Robot World News
+
+English-language robot news and a robot directory from **Europe, the US and China**: home and garden robots,
+service and delivery robots, logistics, industrial robots and humanoids. Part of WO Industry Media
+(with aiwo.news, autowo.news and solarwo.news).
+
+This site is built from the [WO Media template](https://github.com/hogoai/wo-media) (preset `robot`).
+Site settings: `src/site.config.ts`. Template updates: `git remote add template https://github.com/hogoai/wo-media.git && git fetch template && git merge template/main`.
+
+---
+
 # WO Media — site template for WO Industry Media
 
 One codebase for every WO Industry Media site: English-language industry news from **Europe, the US and
