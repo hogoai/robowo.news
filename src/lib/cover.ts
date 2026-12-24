@@ -14,7 +14,7 @@ const DEEP = site.theme.heroFrom;
 const MOTIF: Record<string, string> = Object.fromEntries(site.news.categories.map((c) => [c.id, c.motif ?? c.id]));
 
 // Motifs available to news.categories[].motif
-export const MOTIFS = ['models', 'policy', 'research', 'compute', 'robotics', 'industry', 'funding', 'solar', 'vehicle', 'battery', 'products'] as const;
+export const MOTIFS = ['models', 'policy', 'research', 'compute', 'robotics', 'industry', 'funding', 'solar', 'vehicle', 'battery', 'products', 'cleaning', 'mower'] as const;
 
 function seeded(seedText: string) {
   let h = 2166136261;
@@ -156,6 +156,33 @@ function motif(category: string, rnd: () => number, accent: string) {
       [x + 110, x + 420].forEach((wx) => out.push(`<circle cx="${wx.toFixed(0)}" cy="${y + 90}" r="52" fill="${BRAND}" stroke="#fff" stroke-opacity=".75" stroke-width="14"/><circle cx="${wx.toFixed(0)}" cy="${y + 90}" r="16" fill="${LIME}"/>`));
       for (let i = 0; i < 4; i++) out.push(`<line x1="${(x - 200 + rnd() * 40).toFixed(0)}" y1="${y - 40 + i * 36}" x2="${x - 40}" y2="${y - 40 + i * 36}" stroke="${i === 1 ? LIME : '#fff'}" stroke-opacity="${i === 1 ? 0.9 : 0.35}" stroke-width="6" stroke-linecap="round"/>`);
       out.push(`<rect x="${x - 220}" y="${y + 150}" width="900" height="8" rx="4" fill="#fff" fill-opacity=".25"/>`);
+      break;
+    }
+    case 'cleaning': {
+      // round robot vacuum with lidar turret, seen from above, and the path it has cleaned
+      const cx = 860 + rnd() * 60, cy = 330;
+      for (let i = 0; i < 5; i++) {
+        const y = 150 + i * 70;
+        out.push(`<path d="M ${520} ${y} H ${1150}" stroke="#fff" stroke-opacity="${0.08 + i * 0.03}" stroke-width="44" stroke-linecap="round"/>`);
+      }
+      out.push(`<path d="M 560 220 H 1100 a 35 35 0 0 1 0 70 H 620 a 35 35 0 0 0 0 70 H ${cx}" fill="none" stroke="${LIME}" stroke-opacity=".7" stroke-width="6" stroke-dasharray="14 12"/>`);
+      out.push(`<circle cx="${cx.toFixed(0)}" cy="${cy}" r="150" fill="${BRAND}" stroke="#fff" stroke-opacity=".7" stroke-width="6"/>`);
+      out.push(`<circle cx="${cx.toFixed(0)}" cy="${cy}" r="118" fill="none" stroke="${accent}" stroke-opacity=".8" stroke-width="10"/>`);
+      out.push(`<circle cx="${cx.toFixed(0)}" cy="${cy - 30}" r="38" fill="${LIME}"/><circle cx="${cx.toFixed(0)}" cy="${cy - 30}" r="16" fill="${BRAND}"/>`);
+      out.push(`<rect x="${(cx - 60).toFixed(0)}" y="${cy + 50}" width="120" height="14" rx="7" fill="#fff" fill-opacity=".6"/>`);
+      break;
+    }
+    case 'mower': {
+      // robotic mower on a striped lawn, with a positioning mast
+      for (let i = 0; i < 8; i++) {
+        out.push(`<polygon points="${480 + i * 90},630 ${570 + i * 90},630 ${700 + i * 60},300 ${650 + i * 60},300" fill="${i % 2 ? LIME : accent}" fill-opacity="${i % 2 ? 0.28 : 0.4}"/>`);
+      }
+      const x = 760 + rnd() * 80, y = 360;
+      out.push(`<path d="M ${x} ${y + 120} l 30 -90 q 10 -26 40 -26 h 170 q 30 0 40 26 l 30 90 z" fill="#fff" fill-opacity=".9"/>`);
+      out.push(`<path d="M ${x + 70} ${y + 4} h 170 l 16 46 h -202 z" fill="${BRAND}" fill-opacity=".85"/>`);
+      [x + 50, x + 260].forEach((wx) => out.push(`<circle cx="${wx.toFixed(0)}" cy="${y + 130}" r="34" fill="${BRAND}" stroke="#fff" stroke-opacity=".7" stroke-width="8"/>`));
+      out.push(`<line x1="${x + 155}" y1="${y + 4}" x2="${x + 155}" y2="${y - 70}" stroke="#fff" stroke-width="8"/><circle cx="${x + 155}" cy="${y - 80}" r="16" fill="${LIME}"/>`);
+      [0, 1, 2].forEach((k) => out.push(`<path d="M ${x + 115 - k * 22} ${y - 115 - k * 20} a ${40 + k * 22} ${40 + k * 22} 0 0 1 ${80 + k * 44} 0" fill="none" stroke="${LIME}" stroke-opacity="${0.7 - k * 0.2}" stroke-width="6"/>`));
       break;
     }
     case 'battery': {

@@ -9,6 +9,7 @@ site-specific moved into a single config file.
 | `ai` | aiwo.news — AI World News (reference: builds the same pages as aiwo.news) | AI tools at `/tools/` | navy + ice blue |
 | `auto` | autowo.news — Auto World News *(domain to confirm)* | companies at `/companies/` | graphite + amber |
 | `solar` | solarwo.news — Solar World News *(domain to confirm)* | companies at `/companies/` | dark green + sun yellow |
+| `robot` | robowo.news — Robot World News | robots at `/robots/` | deep indigo + mint |
 
 Static site: Astro, Markdown content, GitHub Pages. No database, no Google Fonts, no tracking.
 
@@ -56,7 +57,7 @@ article's front matter, so settle them before the first article. All IDs (region
 directory categories) must be unique across lists — the build says so if two clash.
 
 Cover motifs available for `news.categories[].motif`: `models`, `policy`, `research`, `compute`,
-`robotics`, `industry`, `funding`, `solar`, `vehicle`, `battery`, `products`.
+`robotics`, `industry`, `funding`, `solar`, `vehicle`, `battery`, `products`, `cleaning`, `mower`.
 
 ## Commands
 

@@ -117,7 +117,7 @@ export interface SiteConfig {
 
   news: {
     // News topics; keep them stable once articles use them. `motif` picks the drawing on generated
-    // covers: models, policy, research, compute, robotics, industry, funding, solar, vehicle, battery, products.
+    // covers: models, policy, research, compute, robotics, industry, funding, solar, vehicle, battery, products, cleaning, mower.
     categories: (Option & { motif?: string })[];
   };
 
