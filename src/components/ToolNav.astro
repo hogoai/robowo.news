@@ -23,7 +23,7 @@ const href = (c: string) => (mode === 'anchor' ? `#cat-${c}` : `/${DIR.slug}/${c
     <li>
       <a href={mode === 'anchor' ? '#top' : `/${DIR.slug}/`} class:list={{ active: current === 'all' }} aria-current={current === 'all' ? 'page' : undefined} data-cat="all">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={allIcon} /></svg>
-        <span class="name">All tools</span><span class="count">{total}</span>
+        <span class="name">All {DIR.plural}</span><span class="count">{total}</span>
       </a>
     </li>
     {cats.map((c) => (
