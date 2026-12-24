@@ -289,6 +289,9 @@ const latest = news.filter((article) => !topStories.some((top) => top.id === art
   .top-story-feature :global(.card.lead) { grid-column: auto; height: 100%; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-content: stretch; }
   .top-story-feature :global(.card.lead .card-cover) { min-height: 320px; aspect-ratio: auto; }
   .top-story-feature :global(.card.lead .card-body) { justify-content: center; }
+  /* Own illustration: picture on top in full instead of a cropped strip */
+  .top-story-feature :global(.card.lead:has(.card-cover > img)) { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .top-story-feature :global(.card.lead:has(.card-cover > img) .card-cover) { min-height: 0; aspect-ratio: 1200 / 630; }
   .top-story-row { margin-top: 18px; }
   .top-story-stack { display: grid; grid-auto-rows: 1fr; gap: 18px; }
   .top-story-stack :global(.card-cover) { display: none; }

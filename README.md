@@ -7,6 +7,27 @@ service and delivery robots, logistics, industrial robots and humanoids. Part of
 This site is built from the [WO Media template](https://github.com/hogoai/wo-media) (preset `robot`).
 Site settings: `src/site.config.ts`. Template updates: `git remote add template https://github.com/hogoai/wo-media.git && git fetch template && git merge template/main`.
 
+## Illustration rule (applies to every article)
+
+**Every article gets its own fresh, distinctive illustration. The simple generated category covers are not good enough.**
+
+1. **One idea per article.** The picture tells that story: its event, place, product or conflict. Do not reuse a
+   scene, and do not settle for a generic robot, chart or document icon.
+2. **Stories about a product show a product outline drawing**: clear contour lines and recognisable parts
+   (sensors, wheels, arms, brushes …), for example as a cutaway, an exploded view or with short callouts for the
+   features named in the article.
+3. **Original work only.** We draw the type of product ourselves, without logos and without copying a maker's exact
+   design, and say so in `imageCredit`. To show the exact model, use an official press picture whose terms
+   allow it, with credit.
+4. **Accurate.** Labels and numbers in the picture must appear in the article.
+5. **Format:** 1600 × 840 px JPG in `public/images/news/<article-id>.jpg`, set as `image`, with `imageAlt` and
+   `imageCredit`. Keep the main subject and labels away from the edges.
+6. An article is not finished, and its pull request not ready, without this illustration.
+
+The pictures are drawn in code: robot models in `scripts/illustrations/kit.js`, one scene per article in
+`scripts/illustrations/scenes.js`. To render one: `npm install --no-save three playwright-core`, then
+`node scripts/illustrations/render.mjs <article-id>` (needs Google Chrome).
+
 ---
 
 # WO Media — site template for WO Industry Media

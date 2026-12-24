@@ -19,7 +19,10 @@ sources:                        # at least one; primary source first
   - https://example.com/announcement
 tools: [deepseek]               # ids of tools in the directory, shown in the sidebar
 reviewOf: deepseek               # reviews only: id of the tool this review tests (fact card + "Read our review" on the tool)
-logoDomain: example.com         # company logo on the cover
+logoDomain: example.com         # company logo, shown only on the generated fallback cover
+image: /images/news/<slug>.jpg  # required: own illustration for this article, see "Illustration rule" in README.md
+imageAlt: "What the picture shows, in one sentence."
+imageCredit: "Illustration: robowo.news"
 keyPoints:                      # 3–5 one-sentence takeaways
   - "What happened."
   - "The key number or fact."

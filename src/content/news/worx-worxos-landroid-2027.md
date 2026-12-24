@@ -8,6 +8,9 @@ region: china
 tags: ["Worx", "Positec", "Landroid", "WorxOS", "Robot mowers", "Madrid"]
 tools: ["worx-landroid-vision"]
 logoDomain: worx.com
+image: /images/news/worx-worxos-landroid-2027.jpg
+imageAlt: "Cutaway of a garden with a robot mower trimming the edge of a patio, a sprinkler, a soil sensor reaching underground and an automatic gate with a dog beside it."
+imageCredit: "Illustration: robowo.news. Product drawings show the type of robot, not the manufacturer’s exact design."
 keyPoints:
   - "Worx presented WorxOS on 24 November 2026 at Ciudad Real Madrid, the training ground of football club Real Madrid."
   - "Four new Landroid models (WR408E, WR415E, WR441E, WR444E) cover lawns of 800 to 4,000 m²; all have the CornerCut edge-trimming arm as standard."

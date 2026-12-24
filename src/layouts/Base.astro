@@ -260,6 +260,9 @@ const nav = [
   .card.lead p { font-size: 1.05rem; }
   .card.lead .meta { margin-top: 6px; }
   @media (max-width: 760px) { .card.lead { grid-template-columns: 1fr; } .card.lead .card-cover { aspect-ratio: 1200 / 630; min-height: 0; } }
+  /* Lead story with its own illustration: picture on top in full, so nothing is cropped away */
+  .card.lead:has(.card-cover > img) { grid-template-columns: 1fr; align-content: start; }
+  .card.lead:has(.card-cover > img) .card-cover { aspect-ratio: 1200 / 630; min-height: 0; }
   .weekly-teaser { border-left: 0; background: linear-gradient(120deg, var(--brand), var(--brand-2)); color: #fff; border-color: transparent; margin-top: 28px; }
   .weekly-teaser h3 a, .weekly-teaser p { color: #fff; }
   .weekly-teaser p { opacity: .8; }

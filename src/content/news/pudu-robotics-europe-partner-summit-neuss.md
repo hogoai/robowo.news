@@ -7,6 +7,9 @@ category: service
 region: europe
 tags: ["Pudu Robotics", "Service robots", "Cleaning robots", "Humanoids", "Neuss", "Amsterdam", "Germany"]
 logoDomain: pudurobotics.com
+image: /images/news/pudu-robotics-europe-partner-summit-neuss.jpg
+imageAlt: "Six robot types, from a tray-delivery robot and a floor scrubber to a robot dog, humanoids and a lawn mower, are wired to one shared brain in the centre."
+imageCredit: "Illustration: robowo.news. Product drawings show the type of robot, not the manufacturer’s exact design."
 keyPoints:
   - "Pudu Robotics held its first large European partner summit in Amsterdam, showing six product lines together for the first time."
   - "The company opened a European headquarters in Neuss, Germany, after its debut at IFA 2026."

@@ -7,6 +7,9 @@ category: garden
 region: europe
 tags: ["spoga+gafa", "Cologne", "Anthbot", "Lawnova", "GOKO", "RoboUP", "Robot mowers", "Trade fairs"]
 tools: ["anthbot-genie"]
+image: /images/news/spoga-gafa-2026-chinese-robot-mowers.jpg
+imageAlt: "Seen from above, eight robot mowers cut the outline of a twin-spired Gothic cathedral into a lawn."
+imageCredit: "Illustration: robowo.news. Product drawings show the type of robot, not the manufacturer’s exact design."
 keyPoints:
   - "Robot mowers were one of the busiest themes at spoga+gafa 2026, held in Cologne from 22 to 24 June."
   - "A Chinese industry tally counted at least 31 Chinese garden-robot exhibitors, from big brands to component suppliers."

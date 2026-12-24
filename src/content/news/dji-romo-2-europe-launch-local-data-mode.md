@@ -8,6 +8,9 @@ region: china
 tags: ["DJI", "ROMO", "Robot vacuums", "Privacy", "IFA", "Shenzhen"]
 tools: ["dji-romo"]
 logoDomain: dji.com
+image: /images/news/dji-romo-2-europe-launch-local-data-mode.jpg
+imageAlt: "Cutaway of a flat with a robot vacuum swinging out its mop arm under a glass dome; its laser map covers the walls, and the line to a cloud outside is cut."
+imageCredit: "Illustration: robowo.news. Product drawings show the type of robot, not the manufacturer’s exact design."
 keyPoints:
   - "DJI’s ROMO 2 series went on sale in Europe on 9 September 2026: ROMO A2 at €1,199 and ROMO P2 at €1,299 (water-tank versions)."
   - "Suction rises to 36,000 Pa from 25,000 Pa in the first ROMO, and a LiDAR-guided mop arm swings up to 123 degrees."
