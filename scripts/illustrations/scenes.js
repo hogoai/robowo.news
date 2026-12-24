@@ -1,0 +1,206 @@
+// One scene per article (key = article file name). Each picture has its own idea, taken from the story.
+import { THREE, style, V, G, at, sc, solid, box, cyl, sph, cap, lathe, tor, tube, profile, vacuum, mower, humanoid, dog, arm, amr, server, scrubber, star, rng, grass, canvasTex, panel, glowLine } from './kit.js';
+
+export const scenes = {};
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, ...o });
+const plane = (w, d, c, y = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat(c)); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; return m; };
+
+// Chicago: robots have become part of the skyline, and the elevated train runs on mobile robots.
+scenes['automate-2026-chicago-record-humanoids'] = (k) => {
+  k.bg('#2b1b5e', '#7a2f7d', '#f0626a', '#ffb765');
+  k.look([0, 5.6, 34], [0, 6.75, 0], 27); k.sun([-14, 16, 16], 2.6, '#ffd9b0', 26);
+  const r = rng(11), disc = new THREE.Mesh(new THREE.CircleGeometry(6.4, 80), new THREE.MeshBasicMaterial({ color: '#ffe0a0' })); at(disc, 5.4, 9.6, -30); k.add(disc);
+  const tex = (lit) => canvasTex(128, 256, (c) => { c.fillStyle = '#33245f'; c.fillRect(0, 0, 128, 256); for (let y = 6; y < 250; y += 14) for (let x = 6; x < 120; x += 15) { c.fillStyle = r() < lit ? '#ffd27a' : '#4b3a80'; c.fillRect(x, y, 9, 8); } });
+  const tower = (x, z, w, h, steps = 1) => { let y = 0; for (let i = 0; i < steps; i++) { const ww = w * (1 - i * 0.24), hh = h / steps; const b = box(ww, hh, ww, '#fff', { r: 0, w: 0.04 }); const t = tex(0.3); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, hh / 5); b.children[0].material = mat('#fff', { map: t, emissive: '#fff', emissiveMap: t, emissiveIntensity: 0.55 }); k.add(at(b, x, y + hh / 2, z)); y += hh; } k.add(at(cyl(0.05, 0.08, 2, '#33245f'), x, y + 1, z)); };
+  [[-17, -8, 3, 9, 2], [-13.6, -6, 2.6, 12, 3], [-5.9, -9, 3, 13.5, 3], [5.2, -8, 2.8, 14, 2], [8.6, -10, 3, 9, 1], [13.6, -6, 2.8, 12.4, 3], [17.4, -8, 3.2, 8, 1], [-9.6, -10, 3, 8, 1], [1.8, -12, 3, 9, 1], [-2.5, -12, 2.6, 8, 1]].forEach((t) => tower(...t));
+  k.add(at(sc(arm({ body: '#ff7d3b', a: [0.9, 0.2, 1.15, 0.9] }), 2.15), -9.8, 2, -4), at(sc(arm({ body: '#38c7b4', a: [-0.9, 0.1, 1.05, 1.1] }), 1.9), 9.8, 2, -4));
+  k.add(at(sc(humanoid({ rS: [-0.2, 0, -2.5], rE: -0.3, lS: [-0.35, 0, 0.35], lE: -0.9, look: 0.2, nod: 0.1 }), 2.35), 0, 0.6, -3));
+  // elevated line
+  for (let x = -20; x <= 20; x += 4) k.add(at(box(0.35, 3, 0.35, '#3a2a63', { r: 0 }), x, 1.5, 3.6), at(box(0.35, 3, 0.35, '#3a2a63', { r: 0 }), x, 1.5, 6.4), at(box(0.2, 0.2, 3, '#3a2a63', { r: 0 }), x, 2.7, 5));
+  k.add(at(box(44, 0.3, 3.3, '#4d3a80', { r: 0 }), 0, 3.05, 5)); [4.2, 5.8].forEach((z) => k.add(at(box(44, 0.12, 0.14, '#ffcf8a', { r: 0 }), 0, 3.26, z)));
+  for (let i = 0; i < 5; i++) k.add(at(sc(amr({ accent: ['#7ff0c8', '#ffd166'][i % 2] }), 0.98), -9.2 + i * 3.4, 3.3, 5, 0, Math.PI / 2));
+  // visitors
+  for (let i = 0; i < 74; i++) { const x = -19 + r() * 38, z = 8 + r() * 6, c = ['#241a4a', '#33245f', '#1a1238', '#5a2f6e'][(r() * 4) | 0]; k.add(at(G(at(cap(0.26, 0.62, c, { line: false }), 0, 0.6, 0), at(sph(0.2, c, { line: false }), 0, 1.36, 0), r() < 0.3 && at(cap(0.07, 0.6, c, { line: false }), 0.3, 1.3, 0, 0, 0, -0.4)), x, 0, z)); }
+  k.add(plane(90, 60, '#4a2a66'));
+};
+
+// The robot's map of the home stays under glass: the line to the cloud is cut.
+scenes['dji-romo-2-europe-launch-local-data-mode'] = (k) => {
+  k.bg('#052a33', '#0a4650', '#0e5b62');
+  k.look([1, 13.4, 20.5], [1, 0.35, -0.4], 28); k.sun([-9, 15, 5], 2.7, '#fff3df');
+  k.add(plane(120, 120, '#0b4a52'));
+  const wall = (x, z, w, d) => k.add(at(box(w, 1.1, d, '#e8f3f0', { r: 0.03 }), x, 0.55, z));
+  k.add(at(box(17.4, 0.16, 10.6, '#d7b98c', { r: 0.02 }), -1.2, 0.02, 0)); for (let i = 0; i < 16; i++) k.add(at(box(17.3, 0.012, 0.03, '#b8976a', { line: false, r: 0 }), -1.2, 0.108, -4.9 + i * 0.65));
+  wall(-1.2, -5.2, 17.4, 0.3); wall(-9.8, 0, 0.3, 10.6); wall(7.4, -3.2, 0.3, 4.2); wall(7.4, 3.9, 0.3, 2.8); wall(-6.2, 5.2, 7.4, 0.3); wall(5, 5.2, 5, 0.3); wall(-4.4, -3.7, 0.3, 3); wall(-7.9, 1.2, 3.6, 0.3); wall(4, -2.2, 0.3, 1);
+  k.add(at(box(3.1, 0.7, 1.4, '#ff9d6b', { r: 0.25 }), -7.6, 0.5, 3.8), at(box(3.1, 1.15, 0.45, '#ff9d6b', { r: 0.2 }), -7.6, 0.7, 4.6)); // sofa
+  k.add(at(cyl(1.05, 1.05, 0.12, '#f6efe2'), 5.6, 1.1, -3.4), at(cyl(0.1, 0.35, 1, '#6d5a43'), 5.6, 0.55, -3.4)); // table
+  k.add(at(cyl(0.45, 0.35, 0.6, '#e8f3f0'), -9, 0.4, -4.4)); for (let i = 0; i < 9; i++) k.add(at(tube([V(0, 0, 0), V(Math.cos(i) * 0.5, 1.2, Math.sin(i) * 0.5), V(Math.cos(i) * 1.1, 1.2, Math.sin(i) * 1.1)], 0.07, '#2fa36b'), -9, 0.6, -4.4)); // plant
+  const rob = at(sc(vacuum({ arm: 1.75, accent: '#58f0c4' }), 1.28), -0.2, 0.12, 0.1, 0, 0.3, 0); k.add(rob); rob.updateMatrixWorld(true);
+  // LiDAR points on the walls
+  const r = rng(5), pts = []; const put = (x0, z0, x1, z1, n) => { for (let i = 0; i < n; i++) { const t = r(); pts.push(V(x0 + (x1 - x0) * t, 0.2 + r() * 0.95, z0 + (z1 - z0) * t)); } };
+  put(-4.2, -5.02, 7.2, -5.02, 260); put(7.22, -5, 7.22, -1.2, 110); put(-9.6, 1.4, -9.6, 5, 90); put(-9.6, 1.38, -6.1, 1.38, 80); put(-4.22, -5, -4.22, -2.2, 70);
+  const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 8, 6), new THREE.MeshBasicMaterial({ color: '#19e0a5' }), pts.length); pts.forEach((p, i) => im.setMatrixAt(i, new THREE.Matrix4().makeTranslation(p.x, p.y, p.z))); k.add(im);
+  for (let i = 0; i < 26; i++) { const p = pts[(i * 23) % pts.length]; k.add(glowLine([V(-0.8, 1.6, 0), p.clone().lerp(V(-0.8, 1.6, 0), 0.5), p], 0.011, '#58f0c4', 0.5)); }
+  // glass dome = data stays home
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: '#bff5ff', transparent: true, opacity: 0.13, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false })); dome.scale.set(4.95, 3.9, 4.95); at(dome, -0.35, 0.12, 0); k.add(dome, at(tor(4.95, 0.05, '#c9fbff', { glow: 0.5, line: false }), -0.35, 0.18, 0, Math.PI / 2));
+  rob.add(at(tor(1.7, 0.03, '#ff7a1a', { arc: 2.147, glow: 0.8, line: false }), -1.3, 0.03, 0.2, Math.PI / 2, 0, 1.95));
+  // cloud and cut line
+  const cl = G(); [[0, 0, 0.9], [-0.95, -0.2, 0.65], [0.95, -0.15, 0.72], [0.4, 0.45, 0.7]].forEach(([x, y, q]) => cl.add(at(sph(q, '#dfeff0'), x, y, 0))); k.add(at(cl, 10.9, 3, -2.2));
+  k.add(glowLine([V(3.7, 1.6, 0.2), V(5.4, 2.3, -0.2), V(6.7, 2.7, -0.6)], 0.05, '#ff7a5c'), glowLine([V(8.3, 3, -1.1), V(9.3, 3.05, -1.4)], 0.05, '#ff7a5c'));
+  [0.8, -0.8].forEach((a) => k.add(at(box(1.2, 0.17, 0.17, '#ff5a3c', { glow: 0.4 }), 7.5, 2.85, -0.8, -0.5, 0, a)));
+  k.label(rob.localToWorld(V(-3, 0.45, 0.5)), -130, -390, '123° mop arm', 'reaches into corners', '#eafff8');
+  k.label(V(1.1, 3.75, 0), 70, -105, 'Local Data Mode', 'maps stay on the robot', '#eafff8');
+};
+
+// Everything that enters the EU market from 20 January 2027 passes through the ring of stars.
+scenes['eu-machinery-regulation-2027-robots'] = (k) => {
+  k.bg('#0a1c6e', '#1539b8', '#2f62e6');
+  k.look([5, 7, 25.4], [0.2, 3.75, 0], 27.5); k.sun([7, 16, 12], 2.8, '#fff', 18); k.add(plane(160, 160, '#1539b8'));
+  k.add(at(box(34, 0.5, 4.2, '#dfe6ff', { r: 0.1 }), 0, 1.1, 0), at(box(34, 0.12, 3.5, '#263056', { r: 0.02 }), 0, 1.4, 0)); for (let x = -16; x < 17; x += 0.8) k.add(at(box(0.05, 0.02, 3.4, '#5b6aa5', { line: false, r: 0 }), x, 1.47, 0));
+  for (let x = -14; x <= 14; x += 4) [-1.6, 1.6].forEach((z) => k.add(at(box(0.3, 1, 0.3, '#93a5e8'), x, 0.45, z)));
+  const ring = at(G(), 0, 4.2, 0, 0, Math.PI / 2 - 0.62, 0); ring.add(at(tor(4.05, 0.16, '#0c2184'), 0, 0, 0)); for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; ring.add(at(star(0.66, '#ffd21f', { glow: 0.28, rough: 0.3 }), Math.sin(a) * 4.05, Math.cos(a) * 4.05, 0.2)); }
+  const film = new THREE.Mesh(new THREE.CircleGeometry(3.9, 80), new THREE.MeshBasicMaterial({ color: '#ffe680', transparent: true, opacity: 0.15, side: THREE.DoubleSide, depthWrite: false })); ring.add(film); k.add(ring);
+  style.ghost = { fill: '#2350d8', ink: '#dbe7ff' };
+  k.add(at(sc(mower(), 0.98), -4.7, 1.46, 0, 0, Math.PI / 2 - 0.25), at(sc(humanoid({ lH: [-0.4, 0], rH: [0.35, 0], rK: 0.35, lS: [0.4, 0, 0.12], rS: [-0.4, 0, -0.12] }), 1), -9.4, 1.46, 0, 0, Math.PI / 2 - 0.4));
+  style.ghost = null;
+  k.add(at(sc(amr({ accent: '#ffd21f' }), 1.05), 3.9, 1.46, 0.2, 0, Math.PI / 2 - 0.3), at(sc(arm({ body: '#ff8a2a', accent: '#ffd21f', a: [0.7, 0.2, 1.25, 0.9] }), 0.98), 7.4, 1.46, 0));
+  [[3.9, 0.55], [7.4, 0.55]].forEach(([x]) => { k.add(at(cyl(0.62, 0.62, 0.12, '#22c48a'), x, 1.05, 2.25, Math.PI / 2)); k.add(at(tube([V(-0.28, 0, 0), V(-0.07, -0.2, 0), V(0.3, 0.24, 0)], 0.06, '#fff', { line: false, t: 0 }), x, 1.05, 2.35)); });
+  const cal = canvasTex(512, 560, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#e63c2f'; c.fillRect(0, 0, w, 140); c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = '700 74px Inter'; c.fillText('JAN 2027', w / 2, 98); c.fillStyle = '#101a4a'; c.font = '800 330px Inter'; c.fillText('20', w / 2, 455); });
+  const cg = G(at(box(3.1, 3.4, 0.35, '#fff', { r: 0.06 }), 0, 0, 0), at(panel(3, 3.28, cal), 0, 0, 0.19)); [-0.9, 0.9].forEach((x) => cg.add(at(tor(0.24, 0.06, '#1a2450'), x, 1.72, 0, 0, Math.PI / 2))); k.add(at(cg, 6.6, 7.6, -3.4, -0.04, 0.12, 0.04));
+};
+
+// Exploded view: what the 2026 generation of robot vacuums is made of. Steam, roller, climbing legs.
+scenes['ifa-2026-robot-vacuums-chinese-brands'] = (k) => {
+  k.bg('#ffd9c4', '#ffb79c', '#ff9478'); style.ink = '#2a1230';
+  k.look([0.6, 8.8, 27], [0.6, 4.15, 0], 23.5); k.sun([-8, 18, 12], 2.6, '#fff', 15); k.shadowFloor(0.22, -0.3);
+  const e = at(sc(G(), 1.08), -2.4, 0, 0, 0.1, 0.55, 0.06); k.add(e); const D = '#2b2540', L = '#fff8f2', A = '#18b8a6', O = '#ff5a36';
+  // 1 roller mop and brushes
+  const l1 = at(G(), 0, 0.2, 0); l1.add(at(cyl(0.3, 0.3, 3, A), 0, 0, -0.95, 0, 0, Math.PI / 2), at(cyl(0.12, 0.12, 3.4, D), 0, 0, -0.95, 0, 0, Math.PI / 2), at(cyl(0.22, 0.22, 2.1, O), 0, 0, 0.55, 0, 0, Math.PI / 2)); for (let i = 0; i < 9; i++) l1.add(at(tor(0.25, 0.04, D, { line: false }), -0.96 + i * 0.24, 0, 0.55, 0, Math.PI / 2 - 0.4)); e.add(l1);
+  // 2 chassis
+  const l2 = at(G(), 0, 1.35, 0); l2.add(lathe([[0, 0], [2.05, 0], [2.15, 0.12], [2.15, 0.42], [2.03, 0.42], [2.03, 0.16], [0, 0.16]], L, { double: true })); [-1.6, 1.6].forEach((x) => l2.add(at(cyl(0.42, 0.42, 0.34, D), x, 0.12, -0.1, 0, 0, Math.PI / 2), at(cyl(0.18, 0.18, 0.4, O), x, 0.12, -0.1, 0, 0, Math.PI / 2))); l2.add(at(cyl(0.16, 0.16, 0.5, A), -1.3, 0.1, 1.35), at(box(0.8, 0.12, 0.6, D), 0.1, 0.24, 1.2)); e.add(l2);
+  // 3 core: battery, fan, dust box, steam boiler
+  const l3 = at(G(), 0, 2.6, 0); l3.add(at(box(1.5, 0.42, 0.8, A), -0.65, 0.2, 0.95)); for (let i = 0; i < 4; i++) l3.add(at(cyl(0.16, 0.16, 0.76, '#e9fffa'), -1.2 + i * 0.36, 0.46, 0.95, Math.PI / 2)); l3.add(at(cyl(0.6, 0.6, 0.5, D), 1.05, 0.25, 0.4), at(cyl(0.42, 0.42, 0.08, L), 1.05, 0.52, 0.4)); for (let i = 0; i < 10; i++) l3.add(at(box(0.05, 0.1, 0.34, O, { r: 0.01 }), 1.05 + Math.sin(i * 0.628) * 0.22, 0.6, 0.4 + Math.cos(i * 0.628) * 0.22, 0, i * 0.628 + 0.5)); l3.add(at(box(2.2, 0.5, 0.9, '#ffd9b0', { r: 0.14 }), 0, 0.25, -1.05), at(cap(0.26, 0.9, O), 0, 0.76, -1.05, 0, 0, Math.PI / 2), at(tube([V(0.6, 0.9, -1.05), V(1.4, 1.1, -0.6), V(1.5, 0.3, -0.5)], 0.06, D))); e.add(l3);
+  // 4 circuit board
+  const l4 = at(G(), 0, 4.75, 0); l4.add(cyl(1.75, 1.75, 0.07, '#12806f')); [[0, 0, 0.7, 0.7], [-0.9, 0.5, 0.5, 0.34], [0.9, -0.4, 0.4, 0.6], [0.7, 0.8, 0.5, 0.3], [-0.6, -0.8, 0.6, 0.4]].forEach(([x, z, w, d]) => l4.add(at(box(w, 0.13, d, D, { r: 0.02 }), x, 0.1, z))); for (let i = 0; i < 14; i++) l4.add(at(box(0.025, 0.012, 0.9, '#ffd166', { line: false, r: 0 }), Math.sin(i * 0.449) * 1.05, 0.045, Math.cos(i * 0.449) * 1.05, 0, i * 0.449)); e.add(l4);
+  // 5 cover, 6 LiDAR turret
+  const l5 = at(G(), 0, 5.75, 0); l5.add(lathe([[0.62, 0.32], [1.95, 0.3], [2.12, 0.18], [2.16, -0.1], [2.1, -0.1], [2.04, 0.12], [0.62, 0.22], [0.62, 0.32]], L, { double: true }), at(box(0.8, 0.05, 0.24, D), 0, 0.33, 1.25)); e.add(l5);
+  const l6 = at(G(), 0, 6.75, 0); l6.add(cyl(0.56, 0.6, 0.34, D), at(cyl(0.44, 0.44, 0.06, L), 0, 0.2, 0), at(tor(0.59, 0.035, A, { glow: 0.7, line: false }), 0, 0.02, 0, Math.PI / 2)); e.add(l6);
+  for (const [x, z] of [[2, 0], [-2, 0], [0, 2]]) for (let y = 0.6; y < 5.4; y += 0.36) e.add(at(box(0.03, 0.18, 0.03, '#7a2a3a', { line: false, r: 0 }), x, y, z));
+  // steam
+  const r = rng(3); for (let i = 0; i < 34; i++) { const t = r(), m = new THREE.Mesh(new THREE.SphereGeometry(0.2 + t * 0.5, 20, 14), new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: 0.2, depthWrite: false })); at(m, -5.1 - t * 2.4 + (r() - 0.5) * 0.7, 0.3 + t * 2.3 + (r() - 0.5) * 0.8, -0.5 + (r() - 0.5)); k.add(m); }
+  // climbing robot on steps
+  for (let i = 0; i < 4; i++) k.add(at(box(6 - i * 1.4, 0.72, 4.2, ['#ff7f61', '#ff8d70', '#ff9b80', '#ffa990'][i], { r: 0.05 }), 6.6 + i * 0.7, 0.06 + i * 0.72, 0));
+  k.add(at(sc(vacuum({ legs: 0.9, body: '#fff8f2', accent: '#18b8a6', dark: D }), 0.92), 5.55, 2.0, 0.1, -0.42, Math.PI / 2 - 0.28, 0, 'YXZ'));
+  k.scene.children.at(-1).rotation.order = 'YXZ';
+  e.updateMatrixWorld(true); const L_ = (x, y, z) => e.localToWorld(V(x, y, z));
+  k.label(L_(-1.7, 0.2, -0.95), -120, 10, 'Roller mop', 'rinsed while it runs', '#3a1230'); k.label(L_(-0.6, 3.5, -1.05), -150, -70, 'Steam boiler', 'up to 180 °C claimed', '#3a1230'); k.label(L_(0.5, 6.8, 0), 130, -30, 'LiDAR turret', '', '#3a1230'); k.label(V(6.4, 3.1, 0.6), 40, -140, 'Lifting chassis', 'climbs thresholds', '#3a1230');
+};
+
+// "One brain, multiple embodiments": six robot types wired to one shared core.
+scenes['pudu-robotics-europe-partner-summit-neuss'] = (k) => {
+  k.bg('#efe9ff', '#d9d0ff', '#bfb2fb'); style.ink = '#221a55';
+  k.look([0, 14.5, 25], [0, 1.75, 0.35], 27.2); k.sun([-9, 18, 10], 2.5, '#fff', 17); k.add(plane(160, 160, '#cfc4ff'));
+  const core = at(G(), 0, 0, -0.2); core.add(at(cyl(1.9, 2.1, 0.5, '#fff'), 0, 0.25, 0), at(tor(1.92, 0.06, '#6a4bff', { glow: 0.8, line: false }), 0, 0.5, 0, Math.PI / 2), at(cyl(0.8, 1.1, 0.5, '#221a55'), 0, 0.75, 0)); k.add(core);
+  const r = rng(21), n = Array.from({ length: 46 }, () => { const u = r() * 2 - 1, a = r() * 6.283, q = Math.sqrt(1 - u * u), R = 1.05 + r() * 0.35; return V(Math.cos(a) * q * R * 1.12, u * R * 0.95 + 2.7, Math.sin(a) * q * R - 0.2); });
+  n.forEach((p, i) => { k.add(at(sph(0.07 + r() * 0.07, i % 4 ? '#6a4bff' : '#ff7a59', { glow: 0.35, w: 0.012 }), p.x, p.y, p.z)); n.slice(i + 1).forEach((q) => p.distanceTo(q) < 0.95 && k.add(glowLine([p, q], 0.02, '#6a4bff', 0.75))); });
+  k.add(at(sph(1.72, '#fff', { alpha: 0.2, line: false, rough: 0.05 }), 0, 2.7, -0.2));
+  const kit = { body: '#ffffff', dark: '#2a2360' };
+  const pods = [[server({ ...kit, accent: '#ff9f43' }), 0.82, '#ffe3c2', '#ff9f43'], [scrubber({ ...kit, accent: '#2f9bff' }), 0.98, '#cfe6ff', '#2f9bff'], [dog({ ...kit, accent: '#ffce2e', legs: [[0.75, -1.35], [0.3, -0.9], [0.4, -1], [0.8, -1.4]] }), 0.98, '#fff0b8', '#e5b000'], [humanoid({ ...kit, wheels: true, accent: '#ff6b9a', lS: [-0.6, 0, 0.25], lE: -1.1, rS: [-0.5, 0, -0.25], rE: -1.2 }), 0.8, '#ffd3e1', '#ff6b9a'], [humanoid({ ...kit, accent: '#6a4bff', rS: [0, 0, -2.45], rE: -0.35, lS: [0.1, 0, 0.2] }), 0.8, '#ddd4ff', '#6a4bff'], [mower({ body: '#fff', dark: '#2a2360', accent: '#25b877' }), 0.78, '#c5f2da', '#25b877']];
+  const pos = [[-9.4, 1.9], [-5.1, 4.6], [5.1, 4.6], [9.4, 1.9], [5.6, -4.2], [-5.6, -4.2]];
+  const order = [0, 1, 5, 3, 4, 2];
+  order.forEach((j, i) => { const [m, s, c, w] = pods[j], [x, z] = pos[i]; k.add(at(cyl(2.25, 2.35, 0.36, c), x, 0.18, z), at(tor(2.27, 0.05, w, { glow: 0.5, line: false }), x, 0.37, z, Math.PI / 2), at(sc(m, s), x, 0.36, z, 0, -x * 0.045 + (j === 5 || j === 1 || j === 2 ? (x < 0 ? 0.55 : -0.55) : 0)));
+    const d = V(x, 0, z + 0.2).normalize(), a = V(d.x * 2, 0.1, d.z * 2 - 0.2), b = V(x - d.x * 2.3, 0.1, z - d.z * 2.3), mid = a.clone().lerp(b, 0.5).add(V(d.z * 0.5, 0, -d.x * 0.5)); k.add(tube([a, mid, b], 0.1, w, { glow: 0.3 })); for (let t = 0; t < 1; t += 0.25) k.add(at(sph(0.16, '#fff', { w: 0.015 }), ...new THREE.CatmullRomCurve3([a, mid, b]).getPoint(t + 0.1).toArray())); });
+};
+
+// Cologne seen from above: a swarm of mowers cuts the cathedral into the lawn.
+scenes['spoga-gafa-2026-chinese-robot-mowers'] = (k) => {
+  k.bg('#1f7a3a', '#1f7a3a'); style.ink = '#0c2a18';
+  k.look([0, 30, 8.5], [0, 0, 0.35], 27); k.sun([-14, 15, -5], 3, '#fff4d2', 18);
+  
+  // cathedral front elevation, x = width, z = height (top = -z)
+  const S = 10.2, mk = canvasTex(1024, 640, (c) => { c.fillStyle = '#000'; c.fillRect(0, 0, 1024, 640); c.fillStyle = '#fff'; const X = (x) => 512 + x * 44, Y = (y) => 596 - y * 49; const poly = (p) => { c.beginPath(); p.forEach(([a, b], i) => c[i ? 'lineTo' : 'moveTo'](X(a), Y(b))); c.fill(); };
+    [-1, 1].forEach((s) => { poly([[s * 0.95, 0], [s * 4.2, 0], [s * 4.2, 4.4], [s * 3.9, 4.4], [s * 3.8, 6.6], [s * 2.58, 11.4], [s * 1.35, 6.6], [s * 1.25, 4.4], [s * 0.95, 4.4]]); [[4.05, 5.3], [1.1, 5.3]].forEach(([x, y]) => poly([[s * (x - 0.22), 4.3], [s * (x + 0.22), 4.3], [s * x, y + 0.7]])); poly([[s * 4.2, 0], [s * 5.6, 0], [s * 5.6, 2.1], [s * 4.9, 3], [s * 4.2, 2.5]]); }); poly([[-0.95, 0], [0.95, 0], [0.95, 4.2], [0, 6], [-0.95, 4.2]]);
+    c.fillStyle = '#000'; const lancet = (x, y, w, h) => { c.beginPath(); c.moveTo(X(x - w / 2), Y(y)); c.lineTo(X(x - w / 2), Y(y + h * 0.65)); c.lineTo(X(x), Y(y + h)); c.lineTo(X(x + w / 2), Y(y + h * 0.65)); c.lineTo(X(x + w / 2), Y(y)); c.fill(); };
+    lancet(0, 0, 1.05, 2); lancet(0, 2.5, 0.85, 2.4); [-1, 1].forEach((s) => { lancet(s * 2.58, 0, 0.95, 1.7); [2, 3.2].forEach((x) => { lancet(s * x, 2.2, 0.55, 1.9); lancet(s * x, 4.6, 0.5, 1.8); }); [7.1, 8, 8.8].forEach((y, i) => lancet(s * 2.58, y, 0.62 - i * 0.14, 0.62)); lancet(s * 4.9, 0.4, 0.5, 1.4); }); });
+  const d = mk.image.getContext('2d').getImageData(0, 0, 1024, 640).data, cut = (x, z) => { const u = ((x / S + 1) / 2) * 1024 | 0, v = ((z / (S * 0.625) + 1) / 2) * 640 | 0; return u >= 0 && u < 1024 && v >= 0 && v < 640 && d[(v * 1024 + u) * 4] > 128; };
+  const trails = [[-12, -4.4, -6.2], [-13, 0.6, -7], [12.2, -2.2, 6], [12.8, 3.6, 7]]; const tr = (x, z) => trails.some(([a, tz, b]) => Math.abs(z - tz) < 0.72 && x > Math.min(a, b) && x < Math.max(a, b));
+  const ground = canvasTex(2048, 1152, (c) => { c.fillStyle = '#1c5e2c'; c.fillRect(0, 0, 2048, 1152); for (let i = 0; i < 1024; i++) for (let j = 0; j < 576; j++) { const x = (i / 1024 - 0.5) * 36, z = (j / 576 - 0.5) * 20.25; if (cut(x, z)) c.fillStyle = Math.floor((x + 40) / 0.62) % 2 ? '#c3e26a' : '#a3cf52'; else if (tr(x, z)) c.fillStyle = '#86bd4a'; else continue; c.fillRect(i * 2, j * 2, 2, 2); } });
+  k.add(at(panel(36, 20.25, ground, { lit: true }), 0, 0, 0, -Math.PI / 2));
+  k.add(grass(-17.5, 17.5, -9.6, 9.6, 330000, (x, z) => (cut(x, z) || tr(x, z) ? 0.09 : 0.42), (x, z) => (cut(x, z) ? [0.235, 0.62, Math.floor((x + 40) / 0.62) % 2 ? 0.6 : 0.5] : tr(x, z) ? [0.25, 0.5, 0.45] : [0.34, 0.55, 0.235]), 0.045));
+  const c = ['#ff7a1a', '#ffd21f', '#35b6ff', '#ff5470', '#b78bff', '#7ff0c8'];
+  [[-12, -4.4, -Math.PI / 2], [-13, 0.6, -Math.PI / 2], [12.2, -2.2, Math.PI / 2], [12.8, 3.6, Math.PI / 2], [-2.55, -6.0, Math.PI], [0, 5.9, 0.0], [-8.6, 4.9, -1.2], [7.2, -5.6, 2.5]].forEach(([x, z, a], i) => k.add(at(sc(mower({ accent: c[i % 6], lidar: i % 2 === 0 }), i === 5 ? 0.62 : 0.6), x, 0.05, z, 0, a)));
+};
+
+// Listing day: the robot dog leaps up the price candles, the humanoid strikes the gong.
+scenes['unitree-shanghai-star-market-debut'] = (k) => {
+  k.bg('#2a0410', '#7d0b1f', '#d3202a'); style.ink = '#1c0410';
+  k.look([-3, 7.8, 30], [0.5, 5.35, 0], 26); k.sun([-10, 18, 14], 2.8, '#ffe9c9', 18); k.add(plane(160, 160, '#8f1022'));
+  for (let i = 0; i < 9; i++) k.add(at(box(60, 0.03, 0.03, '#ff8a7a', { line: false, r: 0, glow: 0.2 }), 0, i * 1.6, -7));
+  const hs = [1.1, 0.8, 1.6, 2.3, 3.0, 4.2]; hs.forEach((h, i) => { const x = -10.6 + i * 2.75, up = i !== 1, c = up ? '#ff3b3b' : '#1fae7a'; k.add(at(box(1.9, h, 2.6, c, { r: 0.08, rough: 0.35 }), x, h / 2, 0)); if (i < 2 || i === 3) k.add(at(cyl(0.05, 0.05, 1.1, '#ffd9a8'), x, h + 0.5, -0.9)); });
+  k.add(at(box(8.2, 5.4, 4.6, '#ff3b3b', { r: 0.1, rough: 0.35 }), 9.1, 2.7, 0), at(box(8.3, 0.16, 4.7, '#ffd166'), 9.1, 5.45, 0));
+  const dg = at(sc(dog({ body: '#f3f4f8', accent: '#ffd166', legs: [[-0.75, -0.5], [-0.35, -0.7], [0.95, -0.45], [0.7, -0.35]] }), 1.18), -2.6, 4.0, 0.2, 0, 0, 0); dg.rotation.set(-0.42, Math.PI / 2 - 0.12, 0, 'YXZ'); k.add(dg);
+  for (let i = 0; i < 3; i++) k.add(glowLine([V(-10.4 - i * 0.4, 2 + i * 0.9, 0.3), V(-8, 3.2 + i * 0.95, 0.3), V(-5.2, 3.9 + i * 0.75, 0.3)], 0.035, '#ffd9a8', 0.75));
+  // gong
+  const gg = at(G(), 11, 5.5, -0.5, 0, -0.55, 0); [-2, 2].forEach((x) => gg.add(at(box(0.3, 5.2, 0.3, '#5a1420'), x, 2.6, 0), at(box(0.5, 0.25, 1.4, '#5a1420'), x, 0.12, 0))); gg.add(at(box(5, 0.36, 0.42, '#5a1420'), 0, 5.2, 0)); const disc = lathe([[0, -0.04], [1.5, -0.04], [1.55, -0.2], [1.64, -0.2], [1.62, 0.0], [1.5, 0.1], [1.2, 0.1], [1.17, 0.14], [1.13, 0.1], [0.5, 0.12], [0.42, 0.24], [0, 0.24]], '#f7b92e', { metal: 0.25, rough: 0.35 }); gg.add(at(disc, 0, 2.75, 0, Math.PI / 2)); [-0.8, 0.8].forEach((x) => gg.add(at(cyl(0.03, 0.03, 1.2, '#fff'), x, 4.6, 0))); [2.15, 2.6, 3.05].forEach((R) => [0, Math.PI].forEach((o) => { const t = tor(R, 0.035, '#ffd166', { arc: 0.9, glow: 0.9, line: false }); gg.add(at(t, 0, 2.75, 0.3, 0, 0, o - 0.45)); })); k.add(gg);
+  const hm = at(sc(humanoid({ body: '#f3f4f8', accent: '#ffd166', lS: [-1.75, 0, 0.1], lE: -0.35, lTool: at(G(at(cyl(0.05, 0.05, 1.3, '#5a1420'), 0, 0, 0.45, Math.PI / 2), at(cyl(0.26, 0.26, 0.56, '#fff'), 0, 0, 1.1, 0, 0, 0)), 0, 0, 0), rS: [0.4, 0, -0.3], rE: -0.5, twist: -0.3, lH: [-0.35, 0.05], rH: [0.3, -0.05], rK: 0.2, look: 0.2 }), 0.98), 7.2, 5.5, 0.9, 0, Math.PI / 2 - 0.45); k.add(hm);
+  k.add(at(box(6.9, 3.9, 0.06, '#c91f2b', { r: 0.02 }), 9.1, 2.65, 2.31), tube([[-3, -1.3], [-2.2, -0.9], [-1.5, -1.2], [-0.6, -0.4], [0.1, -0.6], [1, 0.5], [1.7, 0.3], [2.8, 1.5]].map(([x, y]) => V(9.1 + x, 2.65 + y, 2.42)), 0.07, '#ffd166', { t: 0, glow: 0.4 }));
+  k.label(dg.position.clone().add(V(-0.6, 2.3, 0)), -110, -156, 'Over 500% up', 'first trading day', '#ffe9c9');
+};
+
+// New foreign-made humanoids stop at a red wall; their radio approval does not get through.
+scenes['us-fcc-bans-foreign-humanoid-robots'] = (k) => {
+  k.bg('#101c2e', '#22405e', '#5b7f98'); style.ink = '#0a1220';
+  k.look([-8.5, 8.2, 25], [-0.6, 3.05, -0.6], 29.5); k.sun([-10, 17, 12], 2.7, '#fff', 20); k.add(plane(160, 160, '#3b5a72'));
+  k.add(at(box(40, 0.02, 0.16, '#ffd21f', { line: false, r: 0 }), -2, 0.02, 3.7)); k.add(at(box(40, 0.02, 0.16, '#ffd21f', { line: false, r: 0 }), -2, 0.02, -4.4));
+  const crate = (x, z, robot) => { const c = at(G(), x, 0, z), wood = '#d8a566'; c.add(at(box(3, 0.24, 3, wood, { r: 0.02 }), 0, 0.12, 0)); for (let i = 0; i < 4; i++) c.add(at(box(0.66, 5.7, 0.1, wood, { r: 0.02 }), -1.45, 3, -1.12 + i * 0.75, 0, Math.PI / 2), at(box(0.66, 5.7, 0.1, '#c79455', { r: 0.02 }), -1.12 + i * 0.75, 3, -1.45)); [0.7, 5.5].forEach((y) => c.add(at(box(3, 0.3, 0.14, '#b9813f', { r: 0.02 }), 0, y, -1.36), at(box(0.14, 0.3, 3, '#b9813f', { r: 0.02 }), -1.36, y, 0))); c.add(at(box(3.1, 0.18, 3.1, wood, { r: 0.02 }), 0, 5.95, 0)); [[1.4, 1.4], [1.4, -1.4], [-1.4, 1.4]].forEach(([a, b]) => c.add(at(box(0.18, 5.8, 0.18, '#b9813f', { r: 0.02 }), a, 3, b))); c.add(at(robot, 0, 0.24, 0, 0, Math.PI / 2 - 0.2)); return c; };
+  k.add(crate(-4.0, -1.4, humanoid({ accent: '#5fd0ff' })), crate(-7.4, -1.4, humanoid({ accent: '#5fd0ff' })), crate(-10.8, -1.4, humanoid({ accent: '#5fd0ff' })));
+  k.add(at(humanoid({ accent: '#5fd0ff', lH: [-0.42, 0], rH: [0.32, 0], rK: 0.35, lK: 0.08, lS: [0.25, 0, 0.12], rS: [-1.4, 0, -0.1], rE: -0.2 }), 0.5, 0.05, 1.2, 0, Math.PI / 2 - 0.25), at(sc(dog({ accent: '#5fd0ff', legs: [[0.55, -1.1], [0.55, -1.1], [0.95, -1.7], [0.95, -1.7]], pitch: -0.12 }), 0.85), -3.0, 0.08, 2.9, 0, Math.PI / 2 - 0.35));
+  // wall
+  const wl = new THREE.Mesh(new THREE.BoxGeometry(0.22, 6.6, 9.4), new THREE.MeshPhysicalMaterial({ color: '#ff2a3a', transparent: true, opacity: 0.42, roughness: 0.1, emissive: '#ff1020', emissiveIntensity: 0.4, depthWrite: false })); at(wl, 2.9, 3.35, -0.4); k.add(wl); wl.add(new THREE.LineSegments(new THREE.EdgesGeometry(wl.geometry), new THREE.LineBasicMaterial({ color: '#ffd0d0' })));
+  [-5.2, 4.4].forEach((z) => { k.add(at(box(0.8, 7.2, 0.7, '#e9eef3'), 2.9, 3.6, z), at(sph(0.32, '#ff3b30', { glow: 1 }), 2.9, 7.45, z)); for (let i = 0; i < 5; i++) k.add(at(box(0.82, 0.5, 0.72, '#ff3b30', { r: 0.02, line: false }), 2.9, 0.9 + i * 1.35, z)); });
+  // approval tag and radio waves: whole on the left, broken pieces on the right
+  [1.1, 1.8, 2.5].forEach((R, i) => { const t = tor(R, 0.06, '#7fe3ff', { arc: 1.5, glow: 0.9, line: false }); k.add(at(t, 0.2, 5.4, 0.2, 0, 0, -0.75)); }); const r = rng(9); for (let i = 0; i < 26; i++) k.add(at(box(0.09 + r() * 0.3, 0.09, 0.09, '#7fe3ff', { glow: 0.6, line: false, r: 0.02 }), 3.3 + r() * 2.6, 5.9 - r() * 3.6 - 0.2 * i / 26, 0.4 + r() * 2, r() * 3, r() * 3, r() * 3));
+  // empty shelf spots beyond the wall
+  [7.4, 11].forEach((x) => { k.add(at(cyl(1.35, 1.45, 0.3, '#e9eef3'), x, 0.15, -0.9)); style.ghost = { fill: '#4a6b84', ink: '#dcecf7' }; k.add(at(humanoid(), x, 0.3, -0.9, 0, 0.35)); style.ghost = null; });
+};
+
+// A turntable carries humanoids from the show stage straight into the factory.
+scenes['world-robot-conference-2026-beijing'] = (k) => {
+  k.bg('#ffcf70', '#ff9a4a', '#ea4a2e'); style.ink = '#2b0f1c';
+  k.look([0, 8.6, 30], [0, 4.0, 0], 26); k.sun([-7, 19, 13], 2.6, '#fff4e0', 19); k.add(plane(160, 160, '#e2552f'));
+  // three-tier round hall
+  const hall = at(sc(G(), 0.88), 0, 0, -9.5); [[6, 0], [4.5, 3], [3, 5.6]].forEach(([R, y], i) => { hall.add(at(cyl(R * 0.72, R * 0.72, 2, '#c22a22'), 0, y + 1, 0)); for (let j = 0; j < 18; j++) { const a = (j / 18) * 6.283; hall.add(at(cyl(0.12, 0.12, 2, '#ffd166'), Math.cos(a) * R * 0.74, y + 1, Math.sin(a) * R * 0.74)); } hall.add(at(lathe([[R, 0], [R * 0.98, 0.18], [R * 0.7, 0.75], [R * 0.45, 1.3 + (i === 2 ? 0.9 : 0)], [0, 1.35 + (i === 2 ? 1.3 : 0)]], '#1d5fa8', { double: true }), 0, y + 2, 0), at(tor(R, 0.1, '#ffd166'), 0, y + 2, 0, Math.PI / 2)); }); hall.add(at(sph(0.42, '#ffd166', { metal: 0.4 }), 0, 10.4, 0)); k.add(hall);
+  k.add(at(cyl(9.6, 9.9, 0.6, '#7a1b2a'), 0, 0.3, 0), at(tor(9.65, 0.09, '#ffd166', { glow: 0.4 }), 0, 0.62, 0, Math.PI / 2));
+  const half = (c, a) => { const s = new THREE.Mesh(new THREE.CylinderGeometry(9.2, 9.2, 0.1, 64, 1, false, a, Math.PI), mat(c)); s.position.y = 0.66; s.receiveShadow = true; k.add(s); }; half('#4a1f6b', Math.PI); half('#dfe6ea', 0);
+  for (let i = 0; i < 9; i++) k.add(at(box(0.05, 0.02, 17 * Math.sqrt(1 - (i / 9.2) ** 2), '#b3c0c8', { r: 0, line: false }), i + 0.5, 0.72, 0));
+  // stage: spotlights and dancers
+  [[-7.4, '#ff5ea8'], [-3.4, '#7ff0c8']].forEach(([x, c]) => { const cn = new THREE.Mesh(new THREE.ConeGeometry(1.6, 8.4, 40, 1, true), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false })); at(cn, x + 0.6, 4.9, 0.9); k.add(cn); k.add(at(cyl(1.5, 1.5, 0.03, c, { glow: 0.5, line: false }), x + 0.6, 0.73, 0.9)); });
+  k.add(at(box(8.6, 0.22, 0.22, '#2b0f1c'), -4.8, 9.35, 0.9), at(box(0.22, 9, 0.22, '#2b0f1c'), -9, 4.9, 0.9)); [-6.8, -2.8].forEach((x) => k.add(at(cyl(0.16, 0.42, 0.6, '#2b0f1c'), x, 8.95, 0.9)));
+  k.add(at(humanoid({ accent: '#ff5ea8', lS: [0, 0, 2.5], lE: -0.5, rS: [0, 0, -1.4], rE: -1.3, lH: [-1.1, 0.25], lK: 1.5, lean: 0.05, look: 0.4 }), -6.8, 0.72, 0.9, 0, 0.5), at(humanoid({ accent: '#7ff0c8', lS: [0, 0, 1.5], lE: -1.4, rS: [0, 0, -2.6], rE: -0.3, rH: [-0.9, -0.3], rK: 1.3 }), -2.8, 0.72, 0.9, 0, 0.1));
+  // factory: carrying a box, cobot at a conveyor
+  k.add(at(humanoid({ accent: '#2f9bff', lS: [-0.85, 0, 0.05], lE: -0.75, rS: [-0.85, 0, -0.05], rE: -0.75, lH: [-0.45, 0], rH: [0.3, 0], rK: 0.4 }), 1.7, 0.72, 2, 0, 1.05)); k.add(at(box(1.15, 0.9, 0.95, '#d9a066', { r: 0.03 }), 2.85, 4.05, 2.6, 0, 1.05));
+  k.add(at(box(6.6, 0.4, 1.5, '#53606b'), 5.7, 1.9, -1.9, 0, -0.25), at(box(6.5, 0.06, 1.2, '#20262c'), 5.7, 2.13, -1.9, 0, -0.25)); [3.4, 8].forEach((x) => k.add(at(box(0.3, 1.2, 1.2, '#8595a1'), x, 1.25, -1.9 + (x - 5.7) * 0.25, 0, -0.25))); [3.6, 5.4, 7.2].forEach((x, i) => k.add(at(box(0.55, 0.12, 0.95, ['#111827', '#2f9bff', '#111827'][i], { r: 0.06 }), x, 2.24, -1.9 + (x - 5.7) * 0.25, 0, -0.25)));
+  k.add(at(humanoid({ accent: '#2f9bff', lS: [-0.9, 0, 0.1], lE: -0.7, rS: [-0.75, 0, -0.1], rE: -0.9, nod: 0.35 }), 5.3, 0.72, -3.6, 0, 0.1), at(sc(arm({ body: '#ffb51f', a: [-1.9, 0.25, 1.35, 1.2] }), 0.92), 7.6, 0.7, 1.2));
+};
+
+// Garden cutaway: a mower as the centre of a small ecosystem, above and below ground.
+scenes['worx-worxos-landroid-2027'] = (k) => {
+  k.bg('#dff3e6', '#c4e8d3', '#9fd6bb'); style.ink = '#17261f';
+  k.look([-9.5, 9.8, 23.5], [0.2, -0.35, 0], 27); k.sun([-8, 17, 9], 2.8, '#fff6e0', 16); k.shadowFloor(0.2, -4.4);
+  const X = 8.4, Z = 4.4; k.add(at(box(X * 2, 1.0, Z * 2, '#6b4a2e', { r: 0.02 }), 0, -0.55, 0), at(box(X * 2, 1.5, Z * 2, '#8a5f3a', { r: 0.02 }), 0, -1.8, 0), at(box(X * 2, 1.0, Z * 2, '#b58a5b', { r: 0.02 }), 0, -3.05, 0));
+  const r = rng(17); for (let i = 0; i < 46; i++) { const f = r() < 0.72, s = 0.1 + r() * 0.22, m = sph(s, ['#d9c4a3', '#a98a66', '#5a3f28'][(r() * 3) | 0], { w: 0.012 }); m.scale.y = 0.7; k.add(at(m, f ? -X + r() * X * 2 : -X, -1.1 - r() * 2.2, f ? Z : -Z + r() * Z * 2)); }
+  for (let i = 0; i < 40; i++) { const x = -X + 0.3 + r() * (X * 2 - 0.6), l = 0.5 + r() * 0.9; k.add(tube([V(x, -0.05, Z + 0.02), V(x + (r() - 0.5) * 0.4, -l * 0.5, Z + 0.04), V(x + (r() - 0.5) * 0.7, -l, Z + 0.02)], 0.018, '#e9d3b0', { line: false })); }
+  k.add(at(box(X * 2, 0.08, Z * 2, '#2f8f4a', { r: 0.01 }), 0, 0, 0));
+  const stone = (x) => x > 4.6; const mown = (x, z) => (x > 0.25 && x < 3 && z < 0) || (x > -2.5 && x <= 0.25);
+  k.add(grass(-X, 4.55, -Z, Z, 60000, (x, z) => (mown(x, z) ? 0.13 : 0.5), (x, z) => (mown(x, z) ? [0.27, 0.55, x > 0.25 ? 0.55 : x > -1.1 ? 0.45 : 0.55] : [0.33, 0.52, 0.32]), 0.045));
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) k.add(at(box(1.78, 0.2, 1.64, ['#e9e4d8', '#d8d2c3', '#f1ede3'][(i + j) % 3], { r: 0.06 }), 5.6 + j * 1.88, 0.14, -3.5 + i * 1.75));
+  k.add(at(sc(mower({ body: '#ffffff', accent: '#ff7a1a', trim: 0.35 }), 1.16), 1.6, 0.05, 0.1, 0, 0.0));
+  // gate with dog
+  [-6.9, -4.1].forEach((x) => k.add(at(box(0.3, 2.9, 0.3, '#fff'), x, 1.45, -4))); k.add(at(box(2.5, 0.16, 0.14, '#ff7a1a'), -5.5, 2.75, -4)); for (let i = 0; i < 6; i++) k.add(at(box(0.24, 1.1, 0.1, '#fff'), -6.5 + i * 0.4, 2.1, -4)); for (let i = 0; i < 17; i++) if (-3.7 + i * 0.5 < 4.4) k.add(at(box(0.3, 2.1, 0.12, '#fff', { r: 0.05 }), -3.7 + i * 0.5, 1.05, -4)); k.add(at(box(8.2, 0.14, 0.1, '#e8efe9'), 0.2, 1.5, -4.1), at(box(0.28, 2.1, 0.12, '#fff'), -7.5, 1.05, -4), at(box(0.28, 2.1, 0.12, '#fff'), -8.05, 1.05, -4));
+  const pet = at(G(), -5.6, 0.1, -2.9, 0, 0.5), b = '#b9783f'; pet.add(at(cap(0.32, 0.8, b), 0, 0.85, 0, Math.PI / 2), at(sph(0.36, b), 0, 1.35, 0.75), at(cap(0.15, 0.22, '#e8c39a'), 0, 1.25, 1.08, Math.PI / 2), at(sph(0.07, '#111'), 0, 1.3, 1.34), at(tube([V(0, 1, -0.7), V(0, 1.4, -1), V(0, 1.75, -0.9)], 0.07, b))); [-1, 1].forEach((s) => { pet.add(at(cap(0.1, 0.26, '#7a4a22'), s * 0.34, 1.32, 0.7, 0, 0, s * 0.35), at(sph(0.045, '#111', { line: false }), s * 0.15, 1.45, 1.07)); [-0.4, 0.42].forEach((z) => pet.add(at(cap(0.1, 0.5, b), s * 0.2, 0.35, z))); }); k.add(pet);
+  // sprinkler
+  k.add(at(cyl(0.12, 0.2, 0.9, '#17261f'), -2.4, 0.45, -2.5), at(sph(0.2, '#ff7a1a'), -2.4, 1, -2.5)); for (let i = 0; i < 13; i++) { const a = -0.9 + i * 0.2, R = 2 + (i % 3) * 0.5; k.add(glowLine([V(-2.4, 1.05, -2.5), V(-2.4 + Math.sin(a) * R * 0.5, 2.7, -2.5 + Math.cos(a) * R * 0.25), V(-2.4 + Math.sin(a) * R, 0.4, -2.5 + Math.cos(a) * R * 0.5)], 0.018, '#39a9ff', 0.8)); }
+  // soil probe on the cut face
+  k.add(at(cyl(0.34, 0.34, 0.24, '#fff'), -4.6, 0.75, Z - 0.1), at(cyl(0.09, 0.05, 2.7, '#ff7a1a'), -4.6, -0.7, Z + 0.08)); [0.45, 0.8, 1.15].forEach((R) => k.add(at(tor(R, 0.025, '#7fd3ff', { glow: 0.8, line: false }), -4.6, -1.8, Z + 0.06)));
+  k.label(V(4.5, 0.7, 0.9), 170, -170, 'Edge-trimming arm', 'standard on all models', '#17352a'); k.label(V(-4.5, -1.8, 4.5), 105, -30, 'Soil sensor', '', '#ffffff'); k.label(V(-5.5, 2.75, -3.95), -90, -90, 'Automatic gate', '', '#17352a'); k.label(V(-2.4, 2.4, -2.5), 60, -120, 'Sprinkler', '', '#17352a');
+};

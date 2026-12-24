@@ -7,6 +7,9 @@ category: industrial
 region: us
 tags: ["Automate", "A3", "Chicago", "Humanoids", "NVIDIA", "Industrial automation", "Trade fairs"]
 logoDomain: automate.org
+image: /images/news/automate-2026-chicago-record-humanoids.jpg
+imageAlt: "A giant humanoid and two robot arms stand among the towers of a city skyline at dusk while mobile robots carry parcels along an elevated railway above a crowd of visitors."
+imageCredit: "Illustration: robowo.news"
 keyPoints:
   - "Automate 2026 in Chicago (22–25 June) drew more than 50,000 registrants and 1,230 exhibitors, a record for the show."
   - "A new Humanoid Robot Pavilion, sponsored by NVIDIA, was one of the main attractions."

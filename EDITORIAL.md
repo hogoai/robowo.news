@@ -28,7 +28,7 @@ categories exist — lives in two places:
 - Front matter as in `README.md`; every article needs at least one source link.
 - Structure: short news lead → key facts → "Why it matters".
 - Write in our own words. No copied paragraphs, quotes under 15 words, one quote per source at most.
-- Images: generated cover art by default. Own photos or licensed images only, with `imageCredit`.
+- Images: every article needs its own distinctive illustration, with a product outline drawing for product stories; see “Illustration rule” in `README.md`. The generated category cover is only an emergency fallback. Own photos or licensed images only, with `imageCredit`.
 - Company logos: for company news and reviews set `logoDomain` (e.g. `nvidia.com`); the logo appears as an
   avatar on the cover. Tools use the domain of their `website` automatically. Not for stories about
   governments or public bodies (no state emblems).

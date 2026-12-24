@@ -7,6 +7,9 @@ category: deals
 region: china
 tags: ["Unitree", "IPO", "STAR Market", "Shanghai", "Humanoids", "Quadrupeds", "Funding"]
 logoDomain: unitree.com
+image: /images/news/unitree-shanghai-star-market-debut.jpg
+imageAlt: "A robot dog leaps up a row of rising share-price candles towards a podium where a humanoid robot swings a mallet at a golden gong."
+imageCredit: "Illustration: robowo.news. Product drawings show the type of robot, not the manufacturer’s exact design."
 keyPoints:
   - "Unitree Robotics began trading on the Shanghai Stock Exchange’s STAR Market on 19 August 2026, and its shares rose more than 500% on the first day."
   - "The IPO raised 4.2 billion yuan (about 620 million dollars) at an implied valuation of 42 billion yuan; the company put its post-IPO market value at about 61 billion yuan."

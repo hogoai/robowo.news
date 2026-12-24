@@ -6,6 +6,9 @@ kind: news
 category: policy
 region: us
 tags: ["FCC", "United States", "China", "Humanoids", "Quadrupeds", "Unitree", "AgiBot", "Trade"]
+image: /images/news/us-fcc-bans-foreign-humanoid-robots.jpg
+imageAlt: "Humanoid robots in open shipping crates and a robot dog are stopped by a red glass barrier; radio waves break apart behind it, where only empty robot outlines stand."
+imageCredit: "Illustration: robowo.news"
 keyPoints:
   - "On 28 July 2026 the US Federal Communications Commission added “advanced robotic devices” to its Covered List of equipment it will not authorise."
   - "The ban covers new foreign-made humanoid robots and quadrupeds, as well as power inverters; previously approved models appear unaffected."

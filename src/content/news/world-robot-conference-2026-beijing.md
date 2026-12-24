@@ -6,6 +6,9 @@ kind: news
 category: humanoids
 region: china
 tags: ["World Robot Conference", "WRC", "Beijing", "Humanoids", "Embodied AI", "Unitree", "UBTECH", "Trade fairs"]
+image: /images/news/world-robot-conference-2026-beijing.jpg
+imageAlt: "On a turntable in front of a three-tiered round hall, humanoid robots dance under spotlights on one half and carry boxes and work at an assembly line on the other."
+imageCredit: "Illustration: robowo.news"
 keyPoints:
   - "The 2026 World Robot Conference ran from 19 to 23 August in Beijing E-Town with record exhibitor numbers and exhibition space."
   - "Organisers announced more than 300 exhibitors, over 2,000 exhibits and more than 150 product debuts; later reports gave even higher figures."

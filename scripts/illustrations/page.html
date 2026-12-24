@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8">
+<style>body{margin:0;background:#000}#s{position:relative;width:1600px;height:840px;overflow:hidden}canvas,svg{position:absolute;inset:0}svg text{font-family:'Inter Tight',Inter,sans-serif}</style>
+<div id="s"><canvas id="c"></canvas><svg id="o" viewBox="0 0 1600 840" width="1600" height="840"></svg></div>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { THREE, style, canvasTex } from './kit.js';
+import { scenes } from './scenes.js';
+const W = 1600, H = 840, id = new URLSearchParams(location.search).get('id');
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(2); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NeutralToneMapping;
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, W / H, 0.1, 400);
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+const labels = [];
+const k = {
+  scene, add: (...o) => scene.add(...o), cam,
+  look(p, t, fov = 26) { cam.fov = fov; cam.position.set(...p); cam.lookAt(...t); cam.updateProjectionMatrix(); },
+  bg(...stops) { scene.background = canvasTex(1600, 840, (c) => { const g = c.createLinearGradient(0, 0, 0, 840); stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s)); c.fillStyle = g; c.fillRect(0, 0, 1600, 840); }); },
+  sun(p, i = 2.6, c = '#fff', size = 16) { const l = new THREE.DirectionalLight(c, i); l.position.set(...p); l.castShadow = true; l.shadow.mapSize.set(4096, 4096); l.shadow.radius = 5; l.shadow.bias = -0.0004; l.shadow.normalBias = 0.03; Object.assign(l.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 0.5, far: 120 }); scene.add(l); return l; },
+  shadowFloor(op = 0.3, y = 0) { const m = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.ShadowMaterial({ opacity: op })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; scene.add(m); },
+  label: (p, dx, dy, a, b, c = '#fff') => labels.push([p, dx, dy, a, b, c]),
+};
+style.ink = '#14122b'; style.w = 0.022; style.ghost = null;
+scenes[id](k);
+r.render(scene, cam);
+document.getElementById('o').innerHTML = labels.map(([p, dx, dy, a, b, c]) => {
+  const v = p.clone().project(cam), x = (v.x + 1) * W / 2, y = (1 - v.y) * H / 2, x2 = x + dx, y2 = y + dy, s = dx < 0 ? -1 : 1, e = x2 + s * 34, an = s < 0 ? 'end' : 'start';
+  return `<g fill="none" stroke="${c}" stroke-width="2.2"><circle cx="${x}" cy="${y}" r="6" fill="${c}"/><path d="M${x} ${y}L${x2} ${y2}H${e}"/></g><text x="${e + s * 10}" y="${y2 + (b ? 0 : 9)}" text-anchor="${an}" fill="${c}" font-size="27" font-weight="700">${a}</text>${b ? `<text x="${e + s * 10}" y="${y2 + 28}" text-anchor="${an}" fill="${c}" fill-opacity=".78" font-size="21" font-weight="500">${b}</text>` : ''}`;
+}).join('');
+await document.fonts.ready; window.READY = true;
+</script>

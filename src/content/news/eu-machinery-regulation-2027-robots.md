@@ -6,6 +6,9 @@ kind: news
 category: policy
 region: europe
 tags: ["EU", "Machinery Regulation", "Regulation 2023/1230", "Compliance", "CE marking", "AI", "Autonomous mobile robots"]
+image: /images/news/eu-machinery-regulation-2027-robots.jpg
+imageAlt: "Robots ride a conveyor belt through a ring of twelve stars: line drawings before it, finished machines with a check mark after it, and a calendar page showing 20 January 2027."
+imageCredit: "Illustration: robowo.news"
 keyPoints:
   - "The EU Machinery Regulation (EU) 2023/1230 applies from 20 January 2027 and replaces the Machinery Directive 2006/42/EC."
   - "Machinery placed on the EU market until 19 January 2027 can still follow the old directive; there is no further transition period."

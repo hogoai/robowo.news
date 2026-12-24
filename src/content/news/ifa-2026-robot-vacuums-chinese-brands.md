@@ -7,6 +7,9 @@ category: home
 region: global
 tags: ["IFA", "Berlin", "Roborock", "Dreame", "Narwal", "Ecovacs", "eufy", "MOVA", "DJI", "iRobot", "Dyson", "Robot vacuums"]
 tools: ["roborock-saros", "dreame-aqua", "narwal-freo", "ecovacs-deebot", "eufy-omni", "mova-v70", "dji-romo"]
+image: /images/news/ifa-2026-robot-vacuums-chinese-brands.jpg
+imageAlt: "Exploded view of a robot vacuum with LiDAR turret, circuit board, steam boiler, battery and roller mop, next to a second robot climbing steps on extended wheels."
+imageCredit: "Illustration: robowo.news. Product drawings show the type of robot, not the manufacturer’s exact design."
 keyPoints:
   - "Chinese brands accounted for most of the new robot vacuums at IFA 2026, which opened in Berlin on 4 September."
   - "Steam was the headline trend: Dreame’s Aqua20 Pro Ultra Roller X Complete pre-treats stains with steam generated at a claimed 180 °C."
