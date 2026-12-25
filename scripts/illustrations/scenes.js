@@ -1,5 +1,5 @@
 // One scene per article (key = article file name). Each picture has its own idea, taken from the story.
-import { THREE, style, V, G, at, sc, solid, box, cyl, sph, cap, lathe, tor, tube, profile, vacuum, mower, humanoid, dog, arm, amr, server, scrubber, star, rng, grass, canvasTex, panel, glowLine } from './kit.js';
+import { THREE, style, V, G, at, sc, solid, box, cyl, sph, cap, lathe, tor, tube, profile, vacuum, mower, humanoid, dog, arm, amr, server, scrubber, hand, aim, star, rng, grass, canvasTex, panel, glowLine } from './kit.js';
 
 export const scenes = {};
 const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, ...o });
@@ -203,4 +203,75 @@ scenes['worx-worxos-landroid-2027'] = (k) => {
   // soil probe on the cut face
   k.add(at(cyl(0.34, 0.34, 0.24, '#fff'), -4.6, 0.75, Z - 0.1), at(cyl(0.09, 0.05, 2.7, '#ff7a1a'), -4.6, -0.7, Z + 0.08)); [0.45, 0.8, 1.15].forEach((R) => k.add(at(tor(R, 0.025, '#7fd3ff', { glow: 0.8, line: false }), -4.6, -1.8, Z + 0.06)));
   k.label(V(4.5, 0.7, 0.9), 170, -170, 'Edge-trimming arm', 'standard on all models', '#17352a'); k.label(V(-4.5, -1.8, 4.5), 105, -30, 'Soil sensor', '', '#ffffff'); k.label(V(-5.5, 2.75, -3.95), -90, -90, 'Automatic gate', '', '#17352a'); k.label(V(-2.4, 2.4, -2.5), 60, -120, 'Sprinkler', '', '#17352a');
+};
+
+// A stream of first-person video frames pours into two robot hands that fold a wonton.
+scenes['nature-will-natura-1-robot-hands'] = (k) => {
+  k.bg('#fff6cf', '#ffe394', '#ffc845'); style.ink = '#2a1622';
+  k.look([0, 9.2, 21], [0, 3.5, 0], 27); k.sun([-7, 16, 10], 2.7, '#fff', 16);
+  k.add(at(box(40, 0.6, 13, '#a63a2b', { r: 0.1 }), 0, -0.3, 0.6)); for (let i = 0; i < 6; i++) k.add(at(box(40, 0.012, 0.035, '#7d2519', { line: false, r: 0 }), 0, 0.01, -4.6 + i * 2.1));
+  // wonton: filled belly with a ruffled wrapper gathered on top
+  const wonton = (q = 1) => { const g = G(), b = sph(0.72, '#ffe9c2'); b.scale.set(1.15, 0.78, 0.9); g.add(at(b, 0, 0.52, 0)); const geo = new THREE.CylinderGeometry(0.95, 0.24, 0.72, 90, 8, true), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), t = (y + 0.36) / 0.72, r = Math.hypot(x, z) * (1 + 0.17 * t * Math.sin(a * 7)); p.setXYZ(i, Math.cos(a) * r, y + 0.13 * t * Math.cos(a * 4), Math.sin(a) * r * 0.62); } geo.computeVertexNormals(); g.add(at(solid(geo, '#fff4dc', { double: true, edge: 80 }), 0, 1.3, 0), at(tor(0.25, 0.05, '#f0cf9a', { line: false }), 0, 0.98, 0, Math.PI / 2)); return sc(g, q); };
+  k.add(at(wonton(1.2), 0, 0.06, 1.4)); k.add(at(cyl(2.1, 2.1, 0.1, '#f7f1e4'), 0, 0.05, 1.4));
+  // hands
+  const pose = { curl: [[0.75, 0.75, 0.35], [0.8, 0.8, 0.4], [0.95, 0.95, 0.5], [1.05, 1.05, 0.6]], thumb: [1.15, 0.1, 0.45, 0.3], accent: '#18b8a6', pad: '#ff7a4a', dark: '#2b2540', body: '#ffffff', motors: true, wrist: 6 };
+  const L = aim(at(sc(hand({ ...pose, side: -1 }), 1.25), -3.9, 3.5, 1.1), [0.93, -0.3, 0.12], [0.1, -0.72, 0.62]), R = aim(at(sc(hand({ ...pose, side: 1 }), 1.25), 3.9, 3.5, 1.1), [-0.93, -0.3, 0.12], [-0.1, -0.72, 0.62]); k.add(L, R);
+  // tray with finished pieces, wrappers, bowl
+  k.add(at(box(4.6, 0.22, 2.7, '#d9a35c', { r: 0.08 }), 7.2, 0.11, 3.2)); for (let i = 0; i < 6; i++) k.add(at(wonton(0.68), 5.8 + (i % 3) * 1.4, 0.24, 2.6 + ((i / 3) | 0) * 1.2, 0, i));
+  for (let i = 0; i < 7; i++) k.add(at(box(1.9, 0.07, 1.9, '#fff4dc', { r: 0.02, w: 0.012 }), -7.6 + (i % 3) * 0.05, 0.05 + i * 0.08, 3.4, 0, 0.3 + i * 0.09)); k.add(at(lathe([[0, 0], [0.6, 0], [1.25, 0.85], [1.15, 0.85], [0.55, 0.12], [0, 0.12]], '#2f6fd0', { double: true }), -4.7, 0.02, 4.1)); const fill = sph(0.98, '#e8896a'); fill.scale.y = 0.4; k.add(at(fill, -4.7, 0.7, 4.1));
+  // film: every frame shows a pair of human hands at work
+  const skin = ['#f2c39b', '#c98d63', '#8a5a3c', '#e5ab82'], tint = ['#bfe3ff', '#d6f5d0', '#ffe0ec', '#e4dcff', '#fff0c2'];
+  const frame = (i) => canvasTex(320, 220, (c) => { c.fillStyle = tint[i % 5]; c.fillRect(0, 0, 320, 220); c.fillStyle = ['#a9805a', '#7fa08a', '#8c8fb5', '#c9a06a'][i % 4]; c.fillRect(0, 125, 320, 95); c.lineWidth = 7; c.strokeStyle = '#2a1622'; c.lineJoin = c.lineCap = 'round';
+    const sh = (f, col) => { c.beginPath(); f(); c.fillStyle = col; c.fill(); c.stroke(); };
+    [() => { sh(() => c.arc(160, 105, 46, 0, 7), '#ff7a4a'); sh(() => c.rect(154, 42, 12, 26), '#3a8f4a'); }, () => { sh(() => c.rect(118, 62, 84, 80), '#fff'); c.beginPath(); c.arc(208, 100, 20, -1.5, 1.5); c.stroke(); }, () => { sh(() => c.rect(100, 78, 120, 76), '#fff'); c.beginPath(); c.moveTo(118, 102); c.lineTo(200, 102); c.moveTo(118, 126); c.lineTo(176, 126); c.stroke(); }, () => { sh(() => c.rect(150, 72, 18, 88), '#a9632f'); sh(() => c.rect(116, 46, 88, 34), '#8b95a5'); }, () => { sh(() => { c.moveTo(105, 140); c.lineTo(125, 70); c.lineTo(195, 70); c.lineTo(215, 140); c.closePath(); }, '#4aa3ff'); }][i % 5]();
+    [-1, 1].forEach((s) => { c.save(); c.translate(160 + s * 78, 150); c.scale(s, 1); c.rotate(-0.25); sh(() => { c.moveTo(70, 80); c.lineTo(28, 14); c.quadraticCurveTo(0, -30, -34, -30); c.quadraticCurveTo(-52, -26, -36, -12); c.lineTo(-50, -6); c.quadraticCurveTo(-60, 6, -42, 10); c.quadraticCurveTo(-56, 24, -36, 28); c.lineTo(-6, 46); c.lineTo(20, 90); c.closePath(); }, skin[i % 4]); c.restore(); }); });
+  const N = 9; [-1, 1].forEach((s) => { const fly = new THREE.CatmullRomCurve3([V(s * 15.5, 4.6, -9), V(s * 11.5, 6.6, -7.5), V(s * 6.6, 7.0, -5.2), V(s * 2.9, 6.1, -3.2), V(s * 0.8, 4.5, -1.2)]); for (let i = 0; i < N; i++) { const t = i / (N - 1), p = fly.getPointAt(t), q = 1.12 - t * 0.5, f = G(box(2.3, 1.72, 0.1, '#2a1622', { r: 0.05 }), at(panel(1.94, 1.33, frame(i * 2 + (s > 0 ? 7 : 0))), 0, 0, 0.056)); for (let j = 0; j < 7; j++) [-1, 1].forEach((e) => f.add(at(box(0.15, 0.09, 0.02, '#fff6cf', { r: 0.01, line: false }), -0.93 + j * 0.31, e * 0.765, 0.05))); at(sc(f, q), p.x, p.y, p.z, 0.05, 0.12 * Math.sin(i), s * -0.12 * t * 3 + 0.06 * Math.sin(i * 1.3)); k.add(f); } });
+  k.label(V(-2.75, 6.75, -3.2), 60, -50, '1 million hours', 'of first-person video', '#2a1622'); R.updateMatrixWorld(true); k.label(R.localToWorld(V(-0.6, 0.35, 0.3)), 90, 95, '20 degrees', 'of freedom per hand', '#fff6cf');
+};
+
+// A shop window of robot hands: each counts one finger higher, and so does the price tag.
+scenes['dexterous-robot-hands-market-2026'] = (k) => {
+  k.bg('#06281f', '#0c4234', '#0f5442'); style.ink = '#071a15';
+  k.look([0, 6.4, 30], [0, 4.0, 0], 27.5); k.sun([-6, 15, 15], 2.5, '#fff3d6', 17);
+  k.add(at(box(40, 13, 0.4, '#0e4e3e', { r: 0 }), 0, 6, -5)); for (let i = -9; i <= 9; i++) k.add(at(box(0.07, 12.5, 0.06, '#0a3a2e', { r: 0, line: false }), i * 2, 6, -4.75));
+  k.add(at(box(27.5, 0.7, 6, '#7b4a28', { r: 0.08 }), 0, -0.35, 0), at(box(27.6, 0.12, 0.12, '#f2b632', { glow: 0.2 }), 0, -0.02, 3));
+  // awning
+  for (let i = 0; i < 18; i++) k.add(at(box(1.54, 0.12, 2.6, i % 2 ? '#fff6e6' : '#e8472f', { r: 0.03 }), -13.1 + i * 1.54, 10.5, 1.4, 0.45), at(cyl(0.77, 0.77, 0.12, i % 2 ? '#fff6e6' : '#e8472f', { seg: 32 }), -13.1 + i * 1.54, 9.9, 2.58, Math.PI / 2));
+  const O = [0.08, 0.1, 0.08], C = [1.5, 1.65, 1.0], T = [1.25, 0.55, 0.9, 0.7], open = [0.25, 0.05, 0.1, 0.1];
+  const items = [
+    [{ curl: [O, C, C, C], thumb: T, body: '#ffd21f', dark: '#22252e', accent: '#fff', pad: '#22252e' }, '$3,303', '6 active DoF'],
+    [{ curl: [O, O, C, C], thumb: T, body: '#5ec8ff', dark: '#13304a', accent: '#fff', pad: '#fff', spread: 0.2, slim: 0.92 }, '$4,999', '10 active DoF'],
+    [{ curl: [O, O, O, C], thumb: T, body: '#ffffff', dark: '#22252e', accent: '#ff5a36', pad: '#ff5a36', spread: 0.14 }, '$14,600', '20 active DoF'],
+    [{ curl: [O, O, O, O], thumb: [1.35, 0.5, 0.8, 0.6], body: '#2f3550', dark: '#11142a', accent: '#7ff0c8', pad: '#7ff0c8', spread: 0.12, slim: 1.08 }, '$24,768', '16 active DoF'],
+    [{ curl: [O, O, O, O], thumb: open, body: '#ff8fb0', dark: '#4a1530', accent: '#ffe08a', pad: '#ffe9f0', spread: 0.2 }, '$55,000', '22 active DoF'],
+  ];
+  items.forEach(([o, price, dof], i) => {
+    const x = -10 + i * 5, h = 0.7 + i * 0.35; k.add(at(cyl(1.35, 1.5, h, '#f7efe0'), x, h / 2, 0), at(cyl(1.4, 1.4, 0.12, '#f2b632'), x, h, 0));
+    k.add(at(sc(hand({ ...o, wrist: 0.7 }), 1.22), x, h + 1.25, 0, 0, i < 2 ? 0.16 : i > 2 ? -0.16 : 0));
+    const tag = canvasTex(520, 260, (c) => { c.fillStyle = '#fffaf0'; c.fillRect(0, 0, 520, 260); c.fillStyle = '#071a15'; c.textAlign = 'center'; c.font = '800 122px Inter'; c.fillText(price, 260, 138); c.font = '600 54px Inter'; c.fillStyle = '#c23a22'; c.fillText(dof, 260, 216); });
+    k.add(at(G(box(3.1, 1.6, 0.12, '#fffaf0', { r: 0.08 }), at(panel(3, 1.5, tag), 0, 0, 0.065), at(cyl(0.1, 0.1, 0.16, '#f2b632'), 0, 0.68, 0.02, Math.PI / 2)), x, 0.62, 3.15, -0.12, 0, (i % 2 ? 1 : -1) * 0.035));
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(2.3, 9.6, 48, 1, true), new THREE.MeshBasicMaterial({ color: '#fff2c0', transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false })); k.add(at(cone, x, 5.2, -0.4));
+  });
+};
+
+// Evolution of the gripper: from a two-jaw tool to a five-finger hand, walking on fingertips across the Alps.
+scenes['schunk-tactilia-robot-hand-munich'] = (k) => {
+  k.bg('#8fd0ff', '#cbeaff', '#fff3e0'); style.ink = '#16233f';
+  k.look([0, 5.4, 27], [0, 4.0, 0], 25.5); k.sun([-9, 15, 12], 2.7, '#fff8ea', 18);
+  const ridge = (z, base, amp, c, snow, seed) => { const r = rng(seed), pts = [[-30, -6]]; for (let i = 0; i <= 20; i++) pts.push([-30 + i * 3, base + (i % 2 ? amp * (0.55 + r() * 0.6) : r() * amp * 0.25)]); pts.push([30, -6]); const s = new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a, b))), g = new THREE.ExtrudeGeometry(s, { depth: 0.6, bevelEnabled: false }); k.add(at(solid(g, c, { edge: 40, noShadow: true }), 0, 0, z)); if (snow) pts.slice(1, -1).forEach(([x, y], i) => { if (i % 2) { const [xa, ya] = pts[i], [xb, yb] = pts[i + 2], t = 0.36, m = new THREE.Shape([[x, y], [x + (xb - x) * t, y + (yb - y) * t], [x + 0.35, y - amp * 0.24], [x, y - amp * 0.36], [x - 0.35, y - amp * 0.22], [x + (xa - x) * t, y + (ya - y) * t]].map(([a, b]) => new THREE.Vector2(a, b))); k.add(at(new THREE.Mesh(new THREE.ShapeGeometry(m), new THREE.MeshBasicMaterial({ color: '#fff' })), 0, 0, z + 0.63)); } }); };
+  ridge(-16, 4.4, 5.6, '#8aa7d6', true, 5); ridge(-11, 2.2, 4.0, '#6f93c4', true, 23); ridge(-7, 0.9, 1.8, '#4f9a74', false, 41);
+  const path = new THREE.CylinderGeometry(60, 60, 7, 200, 1); k.add(at(solid(path, '#7cc46a', { edge: 60 }), 0, -60, 0, Math.PI / 2)); k.add(at(solid(new THREE.CylinderGeometry(60.06, 60.06, 3.4, 200, 1), '#f4e3bd', { edge: 60, line: false }), 0, -60, 0.6, Math.PI / 2));
+  const y0 = (x) => Math.sqrt(3600 - x * x) - 60 + 0.05, D = '#26314f', T = '#1fb5a6', P = '#ff7a3d', B = '#ffffff';
+  // 1 two-jaw gripper walking on its jaws
+  const g1 = G(at(box(1.7, 1.3, 1.1, '#9aa7bd', { r: 0.12 }), 0, 2.35, 0), at(cyl(0.45, 0.45, 0.35, D), 0, 3.15, 0), at(box(1.9, 0.26, 0.7, D), 0, 1.6, 0)); [-1, 1].forEach((s) => g1.add(at(box(0.32, 1.35, 0.6, '#c3ccdb', { r: 0.05 }), s * 0.62, 0.85, 0, 0, 0, s * 0.12), at(box(0.4, 0.3, 0.66, P, { r: 0.05 }), s * 0.7, 0.18, 0, 0, 0, s * 0.12))); k.add(at(sc(g1, 0.92), -9.8, y0(-9.8), 0.6, 0, 0.5));
+  // walking hands: palm on top, fingertips on the path, back of the hand towards the viewer
+  const walk = (x, q, o, lift, tilt = 0, ry = 0.35) => { const h = hand({ body: B, dark: D, accent: T, pad: P, wrist: 0.55, motors: true, ...o }), g = G(aim(h, [0.16, -1, 0.16], [0.5, 0.05, -1])); h.position.y = lift; k.add(at(sc(g, q), x, y0(x), 0.6, 0, ry, tilt)); };
+  walk(-6.2, 0.86, { fingers: 2, thumb: null, curl: [[-0.35, 0.35, 0.2], [0.45, 0.2, 0.05]], spread: 0.62 }, 3.4);
+  walk(-1.8, 0.98, { fingers: 2, curl: [[-0.4, 0.4, 0.2], [0.45, 0.2, 0.05]], thumb: [0.4, 0.1, 0.2, 0.2], spread: 0.62 }, 3.4);
+  walk(3.2, 1.1, { fingers: 3, curl: [[-0.4, 0.4, 0.2], [0.45, 0.15, 0.05], [-0.15, 0.3, 0.2]], thumb: [0.4, 0.1, 0.2, 0.2], spread: 0.3 }, 3.55);
+  // 5 the full hand stands upright, forearm included
+  k.add(at(sc(hand({ body: B, dark: D, accent: T, pad: P, wrist: 2, motors: false, curl: [[0.05, 0.1, 0.05], [0, 0.08, 0.05], [0.02, 0.1, 0.05], [0.1, 0.12, 0.05]], thumb: [0.2, 0, 0.1, 0.1], spread: 0.16, side: -1 }), 1.22), 9.2, y0(9.2) + 2.85, 0.6, 0, -0.3, -0.05)); k.add(at(cyl(1, 1.15, 0.35, D), 9.2, y0(9.2) + 0.15, 0.6));
+  // small stones and flowers
+  const r = rng(8); for (let i = 0; i < 44; i++) { const x = -13 + r() * 26, z = r() < 0.5 ? 2.75 + r() * 0.6 : -1.6 - r() * 1.4; k.add(at(cyl(0.025, 0.03, 0.4, '#2f7d3f', { line: false }), x, y0(x) + 0.18, z), at(sph(0.11, ['#fff', '#ffd21f', '#ff6b9a'][i % 3], { w: 0.012 }), x, y0(x) + 0.42, z)); }
+  k.label(V(-9.8, y0(-9.8) + 3.1, 0.6), 30, -110, 'Gripper', '', '#16233f'); k.label(V(-1.9, y0(-1.9) + 3.9, 0.6), 20, -262, 'Two to five fingers', 'one modular platform', '#16233f');
 };
