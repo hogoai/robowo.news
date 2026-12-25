@@ -192,6 +192,32 @@ export function scrubber({ body = '#f4f5f8', dark = '#2a2d3f', accent = '#5ab8ff
   return g;
 }
 
+// Five-finger robot hand. Fingers point to +y, palm faces +z. curl: per finger [base, middle, tip] (index first);
+// thumb: [swing across the palm, base, middle, tip]; side: 1 = thumb on +x, -1 = thumb on -x.
+export function hand({ body = '#f4f5f8', dark = '#2a2d3f', accent = '#7ff0c8', pad = '#ff9d6b', curl = [], thumb = [0.5, 0.2, 0.2, 0.2], side = 1, fingers = 4, slim = 1, spread = 0.06, motors = false, wrist = 1 } = {}) {
+  const g = G(), W = fingers === 4 ? 1.72 : 1.72 - (4 - fingers) * 0.3;
+  g.add(at(box(W, 1.75, 0.5, body, { r: 0.2 }), 0, 0.95, 0), at(box(W * 0.74, 1.05, 0.08, dark, { r: 0.04 }), 0, 0.95, 0.25), at(box(W * 0.8, 1.2, 0.08, dark, { r: 0.04 }), 0, 0.95, -0.25));
+  for (let i = 0; i < 3; i++) g.add(at(box(W * 0.62, 0.2, 0.05, pad, { r: 0.02 }), 0, 0.6 + i * 0.34, 0.3));
+  if (motors) for (let i = 0; i < fingers; i++) g.add(at(cyl(0.12, 0.12, 0.85, accent), (i - (fingers - 1) / 2) * (W * 0.72 / Math.max(fingers - 1, 1)), 0.95, -0.36), at(cyl(0.06, 0.06, 1.15, '#ffd166'), (i - (fingers - 1) / 2) * (W * 0.72 / Math.max(fingers - 1, 1)), 1, -0.36));
+  if (wrist) g.add(at(cyl(0.42, 0.46, 0.3, dark), 0, -0.02, 0), at(cyl(0.48, 0.48, 0.09, accent), 0, -0.2, 0), at(cyl(0.44, 0.5, wrist, body), 0, -0.24 - wrist / 2, 0));
+  const chain = (c, L, r) => {
+    let root = G(), cur = root;
+    [0.82, 0.56, 0.46].forEach((l0, i) => {
+      const l = l0 * L, j = at(G(), 0, i ? [0.82, 0.56][i - 1] * L : 0, 0, c[i] ?? 0.12); cur.add(j); cur = j;
+      j.add(at(cyl(r * 1.05, r * 1.05, r * 2.2, dark), 0, 0, 0, 0, 0, Math.PI / 2), at(cyl(r * 0.5, r * 0.5, r * 2.42, accent), 0, 0, 0, 0, 0, Math.PI / 2));
+      if (i < 2) j.add(at(box(r * 1.75, l * 0.72, r * 1.7, body, { r: r * 0.45 }), 0, l * 0.5, 0), at(box(r * 1.1, l * 0.42, 0.05, pad, { r: 0.02 }), 0, l * 0.5, r * 0.88));
+      else j.add(at(cap(r * 0.86, l * 0.55, body), 0, l * 0.52, 0), at(cap(r * 0.62, l * 0.4, pad, { w: 0.01 }), 0, l * 0.55, r * 0.38));
+    });
+    return root;
+  };
+  const Ls = [0.95, 1.06, 0.98, 0.78];
+  for (let i = 0; i < fingers; i++) { const t = (fingers - 1) / 2 - i; g.add(at(chain(curl[i] ?? [0.12, 0.15, 0.1], Ls[i], 0.175 * slim), side * t * 0.43, 1.9 - Math.abs(t) * 0.05, 0, 0, 0, -side * t * spread)); }
+  if (thumb) { const b = at(G(), side * (W / 2 - 0.06), 0.55, 0.08, 0, 0, -side * 0.85); const o = at(G(), 0, 0, 0, 0, -side * thumb[0], 0); b.add(sph(0.27, dark), o); o.add(chain(thumb.slice(1), 0.98, 0.19 * slim)); g.add(b); }
+  return g;
+}
+// Turn an object so that its +y points along `up` and its +z towards `front`
+export function aim(o, up, front) { const y = V(...up).normalize(), x = new THREE.Vector3().crossVectors(y, V(...front)).normalize(), z = new THREE.Vector3().crossVectors(x, y); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); return o; }
+
 /* ---------- scenery ---------- */
 export function star(r, c, o = {}) { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * 0.42 : r; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); } const g = new THREE.ExtrudeGeometry(s, { depth: r * 0.25, bevelEnabled: true, bevelSize: r * 0.06, bevelThickness: r * 0.06, bevelSegments: 2 }); g.translate(0, 0, -r * 0.12); return solid(g, c, o); }
 export function rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
