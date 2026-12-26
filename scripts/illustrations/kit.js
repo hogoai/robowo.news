@@ -108,7 +108,7 @@ export function mower({ body = '#f3f4f1', dark = '#23282b', accent = '#ff7a1a', 
 }
 
 export function humanoid(p = {}) {
-  const { body = '#eef0f5', dark = '#2a2d3f', accent = '#7ff0c8', lean = 0, twist = 0, look = 0, nod = 0, lS = [0, 0, 0.12], rS = [0, 0, -0.12], lE = -0.25, rE = -0.25, lH = [0, 0], rH = [0, 0], lK = 0, rK = 0, lTool, rTool, drop = 0, wheels = false } = p;
+  const { body = '#eef0f5', dark = '#2a2d3f', accent = '#7ff0c8', lean = 0, twist = 0, look = 0, nod = 0, lS = [0, 0, 0.12], rS = [0, 0, -0.12], lE = -0.25, rE = -0.25, lH = [0, 0], rH = [0, 0], lK = 0, rK = 0, lTool, rTool, drop = 0, wheels = false, skates = false } = p;
   const g = G(), hip = at(G(), 0, 2.62 - drop, 0); g.add(hip);
   hip.add(box(0.72, 0.36, 0.46, dark, { r: 0.12 }));
   const t = at(G(), 0, 0.1, 0, lean, twist, 0); hip.add(t);
@@ -140,6 +140,7 @@ export function humanoid(p = {}) {
     const k = at(G(), 0, -1.14, 0, K); a.add(k);
     k.add(at(cyl(0.2, 0.2, 0.38, dark), 0, 0, 0, 0, 0, Math.PI / 2), at(cyl(0.11, 0.11, 0.4, accent), 0, 0, 0, 0, 0, Math.PI / 2), at(cap(0.16, 0.6, body), 0, -0.55, 0.01), at(cyl(0.11, 0.11, 0.2, dark), 0, -1.06, 0));
     k.add(at(profile([[-0.26, 0], [0.5, 0], [0.5, 0.08], [0.12, 0.24], [-0.26, 0.24]], 0.3, dark, { bevel: 0.05 }), 0, -1.36, 0, -H[0] - K));
+    if (skates) [-0.2, 0.42].forEach((z) => k.add(at(cyl(0.2, 0.2, 0.36, accent), 0, -1.42, z, 0, 0, Math.PI / 2), at(cyl(0.08, 0.08, 0.4, dark), 0, -1.42, z, 0, 0, Math.PI / 2)));
   };
   leg(1, lH, lK); leg(-1, rH, rK);
   return g;
@@ -218,7 +219,28 @@ export function hand({ body = '#f4f5f8', dark = '#2a2d3f', accent = '#7ff0c8', p
 // Turn an object so that its +y points along `up` and its +z towards `front`
 export function aim(o, up, front) { const y = V(...up).normalize(), x = new THREE.Vector3().crossVectors(y, V(...front)).normalize(), z = new THREE.Vector3().crossVectors(x, y); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); return o; }
 
+// Six-wheel sidewalk delivery robot; cargo: open lid with groceries, cap: mortarboard
+export function rover({ body = '#ffffff', dark = '#22252e', accent = '#ff7a3d', cap: hat = false, cargo = false } = {}) {
+  const g = G(at(box(1.7, 0.95, 2.4, body, { r: 0.32 }), 0, 1.05, 0), at(box(1.74, 0.2, 2.44, dark, { r: 0.1 }), 0, 0.82, 0), at(box(1.1, 0.2, 0.1, '#0c0f1c', { r: 0.05 }), 0, 1.2, 1.2), at(tube([V(-0.6, 1.4, -1), V(-0.62, 2.5, -1.05), V(-0.66, 3.5, -1.15)], 0.03, dark, { line: false })), at(box(0.04, 0.42, 0.62, accent, { r: 0.02 }), -0.65, 3.25, -1.42));
+  [-0.35, 0.35].forEach((x) => g.add(at(cyl(0.1, 0.1, 0.06, '#ffe9a8', { glow: 0.8 }), x, 0.82, 1.24, Math.PI / 2)));
+  [-0.92, 0.92].forEach((x) => [-0.85, 0, 0.85].forEach((z) => g.add(at(cyl(0.36, 0.36, 0.28, dark), x, 0.36, z, 0, 0, Math.PI / 2), at(cyl(0.18, 0.18, 0.32, accent), x, 0.36, z, 0, 0, Math.PI / 2))));
+  if (cargo) { g.add(at(box(1.4, 0.1, 1.9, dark), 0, 1.5, 0), at(box(1.6, 0.16, 2.1, body, { r: 0.08 }), 0, 2.2, -1.25, -1.25), at(cap(0.14, 1.1, '#e0a050'), -0.35, 2.1, 0.1, 0.2, 0, 0.25), at(cap(0.14, 1.0, '#d08a3c'), -0.05, 2.1, -0.3, -0.2, 0, -0.1), at(cyl(0.1, 0.1, 1.1, '#f3f7e6'), 0.4, 2, 0.2, 0, 0, -0.25)); for (let i = 0; i < 5; i++) g.add(at(box(0.14, 0.9, 0.04, '#3f9b45', { r: 0.02 }), 0.6 + (i - 2) * 0.09, 2.8, 0.2, 0, i, -0.25 - (i - 2) * 0.16)); [['#e8392f', 0.45, 0.65], ['#ffc72e', 0.02, 0.7], ['#e8392f', -0.42, 0.7], ['#6abf3a', 0.25, -0.5]].forEach(([c, x, z]) => g.add(at(sph(0.24, c), x, 1.72, z))); }
+  if (hat) g.add(at(cyl(0.5, 0.56, 0.36, dark), 0, 1.68, 0.1), at(box(1.5, 0.08, 1.5, dark, { r: 0.02 }), 0, 1.9, 0.1, 0, 0.78), at(tube([V(0, 1.96, 0.1), V(0.7, 1.98, 0.5), V(0.85, 1.5, 0.62)], 0.03, accent)), at(cyl(0.05, 0.11, 0.3, accent), 0.85, 1.38, 0.62));
+  return g;
+}
+export function person({ coat = '#ff7a3d', legs = '#2a3350', skin = '#e8b48c', hair = '#4a2c1c', lS = [0, 0, 0.15], rS = [0, 0, -0.15], lE = -0.3, rE = -0.3, sit = false, bun = false } = {}) {
+  const g = G(), t = at(G(), 0, sit ? 1.5 : 2.1, 0); g.add(t);
+  if (sit) [-0.26, 0.26].forEach((x) => g.add(at(cap(0.24, 0.9, legs), x, 1.45, 0.5, Math.PI / 2), at(cap(0.2, 0.8, legs), x, 0.75, 1.05)));
+  else [-0.26, 0.26].forEach((x) => g.add(at(cap(0.22, 1.35, legs), x, 1.1, 0), at(box(0.36, 0.22, 0.62, '#2a1a16'), x, 0.12, 0.1)));
+  t.add(at(solid(new THREE.CylinderGeometry(0.46, 0.62, 1.5, 32), coat), 0, 0.7, 0), at(sph(0.47, coat), 0, 1.42, 0), at(cyl(0.16, 0.16, 0.3, skin), 0, 1.86, 0), at(sph(0.42, skin), 0, 2.28, 0));
+  const h = solid(new THREE.SphereGeometry(0.46, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), hair, { double: true }); t.add(at(h, 0, 2.34, -0.06, -0.45)); if (bun) t.add(at(sph(0.2, hair), 0, 2.72, -0.32));
+  [-0.15, 0.15].forEach((x) => t.add(at(sph(0.045, '#1a1020', { line: false }), x, 2.3, 0.4))); t.add(at(sph(0.06, skin), 0, 2.2, 0.43));
+  [[1, lS, lE], [-1, rS, rE]].forEach(([s, S, E]) => { const a = at(G(), s * 0.5, 1.4, 0, ...S), e = at(G(), 0, -0.75, 0, E); a.add(at(cap(0.17, 0.55, coat), 0, -0.38, 0), e); e.add(at(cap(0.15, 0.45, coat), 0, -0.32, 0), at(sph(0.16, skin), 0, -0.72, 0)); t.add(a); });
+  return g;
+}
+
 /* ---------- scenery ---------- */
+export function tower(w, h, d, wall, lit, seed = 1, p = 0.4) { const r = rng(seed * 97 + 3), t = canvasTex(128, 256, (c) => { c.fillStyle = wall; c.fillRect(0, 0, 128, 256); for (let y = 6; y < 250; y += 14) for (let x = 6; x < 120; x += 15) if (r() < p) { c.fillStyle = lit[(r() * lit.length) | 0]; c.fillRect(x, y, 9, 8); } }); const b = box(w, h, d, wall, { r: 0 }); b.children[0].material = new THREE.MeshStandardMaterial({ map: t, emissive: '#fff', emissiveMap: t, emissiveIntensity: 0.6 }); return b; }
 export function star(r, c, o = {}) { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * 0.42 : r; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); } const g = new THREE.ExtrudeGeometry(s, { depth: r * 0.25, bevelEnabled: true, bevelSize: r * 0.06, bevelThickness: r * 0.06, bevelSegments: 2 }); g.translate(0, 0, -r * 0.12); return solid(g, c, o); }
 export function rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
 // Real grass: one thin blade per instance. h(x,z) → blade height (0 = none), col(x,z) → [hue, sat, light]
