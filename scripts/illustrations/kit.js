@@ -108,7 +108,7 @@ export function mower({ body = '#f3f4f1', dark = '#23282b', accent = '#ff7a1a', 
 }
 
 export function humanoid(p = {}) {
-  const { body = '#eef0f5', dark = '#2a2d3f', accent = '#7ff0c8', lean = 0, twist = 0, look = 0, nod = 0, lS = [0, 0, 0.12], rS = [0, 0, -0.12], lE = -0.25, rE = -0.25, lH = [0, 0], rH = [0, 0], lK = 0, rK = 0, lTool, rTool, drop = 0, wheels = false, skates = false } = p;
+  const { body = '#eef0f5', dark = '#2a2d3f', accent = '#7ff0c8', lean = 0, twist = 0, look = 0, nod = 0, lS = [0, 0, 0.12], rS = [0, 0, -0.12], lE = -0.25, rE = -0.25, lH = [0, 0], rH = [0, 0], lK = 0, rK = 0, lTool, rTool, drop = 0, wheels = false, skates = false, head = true } = p;
   const g = G(), hip = at(G(), 0, 2.62 - drop, 0); g.add(hip);
   hip.add(box(0.72, 0.36, 0.46, dark, { r: 0.12 }));
   const t = at(G(), 0, 0.1, 0, lean, twist, 0); hip.add(t);
@@ -118,7 +118,7 @@ export function humanoid(p = {}) {
   t.add(at(box(0.5, 0.42, 0.08, dark, { r: 0.04 }), 0, 1.05, 0.38), at(cyl(0.1, 0.1, 0.05, accent, { glow: 0.9 }), 0, 1.05, 0.44, Math.PI / 2));
   [-0.06, 0.06].forEach((d) => t.add(at(box(0.3, 0.03, 0.03, dark, { line: false }), 0, 0.62 + d, 0.33)));
   t.add(at(cyl(0.13, 0.16, 0.26, dark), 0, 1.68, 0));
-  const hd = at(G(), 0, 1.76, 0, nod, look, 0); t.add(hd);
+  const hd = at(G(), 0, 1.76, 0, nod, look, 0); if (head) t.add(hd);
   const skull = cap(0.29, 0.2, body); skull.scale.z = 1.05; hd.add(at(skull, 0, 0.34, 0));
   const vis = cap(0.262, 0.16, '#0c0f1c', { rough: 0.15 }); hd.add(at(vis, 0, 0.36, 0.075), at(box(0.3, 0.035, 0.03, accent, { glow: 1, line: false, r: 0.01 }), 0, 0.4, 0.345));
   [-1, 1].forEach((s) => hd.add(at(cyl(0.12, 0.12, 0.08, dark), s * 0.29, 0.34, 0, 0, 0, Math.PI / 2)));
@@ -238,6 +238,17 @@ export function person({ coat = '#ff7a3d', legs = '#2a3350', skin = '#e8b48c', h
   [[1, lS, lE], [-1, rS, rE]].forEach(([s, S, E]) => { const a = at(G(), s * 0.5, 1.4, 0, ...S), e = at(G(), 0, -0.75, 0, E); a.add(at(cap(0.17, 0.55, coat), 0, -0.38, 0), e); e.add(at(cap(0.15, 0.45, coat), 0, -0.32, 0), at(sph(0.16, skin), 0, -0.72, 0)); t.add(a); });
   return g;
 }
+
+// Only the head of the humanoid, and a generic car
+export function robotHead({ body = '#eef0f5', dark = '#2a2d3f', accent = '#7ff0c8' } = {}) { return G(cap(0.29, 0.2, body), at(cap(0.262, 0.16, '#0c0f1c', { rough: 0.15 }), 0, 0.02, 0.075), at(box(0.3, 0.035, 0.03, accent, { glow: 1, line: false, r: 0.01 }), 0, 0.06, 0.345), ...[-1, 1].map((s) => at(cyl(0.12, 0.12, 0.08, dark), s * 0.29, 0, 0, 0, 0, Math.PI / 2))); }
+export function car(c, wheels = true) {
+  const g = G(profile([[-2.7, 0.5], [2.6, 0.5], [2.75, 0.95], [2.5, 1.35], [1.35, 1.55], [0.35, 2.25], [-1.35, 2.3], [-2.3, 1.7], [-2.75, 1.5], [-2.8, 0.9]], 2.2, c, { bevel: 0.16 }), at(profile([[1.0, 1.62], [0.22, 2.12], [-1.25, 2.16], [-1.95, 1.65]], 2.42, '#1b2c40', { bevel: 0.05 })));
+  if (wheels) [-1.65, 1.7].forEach((z) => [-1, 1].forEach((s) => g.add(at(cyl(0.58, 0.58, 0.24, '#1b2c40'), s * 1.24, 0.62, z, 0, 0, Math.PI / 2), at(cyl(0.3, 0.3, 0.28, '#dfe6ee'), s * 1.24, 0.62, z, 0, 0, Math.PI / 2))));
+  return g;
+}
+// Flat facets from corner points (paper folding): [[a, b, c], …]
+export function facets(tris, c, o = {}) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(tris.flat(2), 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, roughness: 0.7, side: THREE.DoubleSide, flatShading: true })); m.castShadow = m.receiveShadow = true; return G(m, new THREE.LineSegments(new THREE.EdgesGeometry(g, 1), new THREE.LineBasicMaterial({ color: o.ink ?? style.ink }))); }
+export const ext = (pts, d, c, o = {}) => { const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a, b))), { depth: d, bevelEnabled: false }); g.translate(0, 0, -d / 2); return solid(g, c, o); };
 
 /* ---------- scenery ---------- */
 export function tower(w, h, d, wall, lit, seed = 1, p = 0.4) { const r = rng(seed * 97 + 3), t = canvasTex(128, 256, (c) => { c.fillStyle = wall; c.fillRect(0, 0, 128, 256); for (let y = 6; y < 250; y += 14) for (let x = 6; x < 120; x += 15) if (r() < p) { c.fillStyle = lit[(r() * lit.length) | 0]; c.fillRect(x, y, 9, 8); } }); const b = box(w, h, d, wall, { r: 0 }); b.children[0].material = new THREE.MeshStandardMaterial({ map: t, emissive: '#fff', emissiveMap: t, emissiveIntensity: 0.6 }); return b; }
