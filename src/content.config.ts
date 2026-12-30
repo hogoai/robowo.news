@@ -57,6 +57,7 @@ const tools = defineCollection({
     region: z.enum(REGIONS),
     category: z.enum(TOOL_CATEGORIES),
     subcategory: z.string().optional(), // id from TOOL_SUBCATEGORIES[category] in src/consts.ts (checked at build)
+    alsoIn: z.array(z.enum(TOOL_CATEGORIES)).default([]), // other categories whose page also lists this entry (not counted there)
     pricing: z.enum(PRICING),
     platforms: z.array(z.enum(PLATFORMS)).min(1),
     tags: z.array(z.string()).default([]),

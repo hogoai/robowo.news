@@ -27,6 +27,7 @@ export async function getTools() {
       throw new Error(`Tool file name "${t.id}" is not a valid URL slug: use lower-case letters, digits and single hyphens (e.g. github-copilot.md).`);
     if (RESERVED_TOOL_SLUGS.has(t.id))
       throw new Error(`Tool file name "${t.id}" clashes with a category or reserved page under /tools/. Use the brand name with a qualifier, e.g. "${t.id}-ai".`);
+    if (t.data.alsoIn.includes(t.data.category)) throw new Error(`Tool "${t.id}": alsoIn must not repeat its own category "${t.data.category}".`);
     const sub = t.data.subcategory;
     if (sub && !TOOL_SUBCATEGORIES[t.data.category].some((x) => x.id === sub))
       throw new Error(`Tool "${t.id}": subcategory "${sub}" is not defined for category "${t.data.category}" (see TOOL_SUBCATEGORIES in src/consts.ts).`);

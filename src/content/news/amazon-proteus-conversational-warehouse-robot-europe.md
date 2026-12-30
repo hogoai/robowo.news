@@ -7,6 +7,7 @@ kind: news
 category: logistics
 region: europe
 tags: ["Amazon", "Proteus", "Warehouse Robots", "Dartford", "AMR", "Logistics"]
+tools: ["amazon-proteus"]
 logoDomain: amazon.com
 image: /images/news/amazon-proteus-conversational-warehouse-robot-europe.jpg
 imageAlt: "A warehouse worker speaks to a flat green robot that carries a long cart with European landmarks built from cardboard boxes, among them a clock tower, a lattice tower and a leaning tower."

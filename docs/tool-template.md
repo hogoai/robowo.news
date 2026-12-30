@@ -23,6 +23,7 @@ country: China                # as shown on the badge
 region: china                 # a region id from site.config (regions)
 category: chat                # a directory category id from site.config (directory.categories)
 subcategory: ai-assistants    # optional; directory.categories[].subcategories in site.config, checked at build
+alsoIn: []                    # optional: other category ids whose page also lists this entry (not counted twice)
 pricing: freemium             # an id from directory.pricing.options (AI: free | freemium | paid; auto/solar: listed | private | startup)
 platforms: [web, ios, android, api]   # ids from directory.platforms.options (AI: platforms; auto: segments; solar: customers)
 tags: [Company, Tool name]    # tags also link related news to this tool

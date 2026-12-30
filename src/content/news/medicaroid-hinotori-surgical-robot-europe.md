@@ -7,6 +7,7 @@ kind: news
 category: service
 region: europe
 tags: ["Medicaroid", "hinotori", "Surgical Robots", "Kawasaki", "Sysmex", "Japan", "CE Mark"]
+tools: ["medicaroid-hinotori"]
 logoDomain: medicaroid.com
 image: /images/news/medicaroid-hinotori-surgical-robot-europe.jpg
 imageAlt: "Four slender robot arms with many joints fold a fiery red and yellow paper bird on a round table in front of a large pale sun."

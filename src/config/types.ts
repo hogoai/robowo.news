@@ -32,6 +32,7 @@ export interface DirectoryCategory extends Option {
   icon: string; // 24×24 SVG stroke path(s)
   noun?: string; // overrides directory.categoryNoun in titles, e.g. "tools" instead of "AI tools"
   subcategories?: Subcategory[];
+  group?: string; // id from directory.groups: heading in the category navigation
 }
 
 // Minimal view of a directory entry, used by quick-filter rules
@@ -128,10 +129,11 @@ export interface SiteConfig {
     plural: string; // in sentences, e.g. "AI tools"
     singular: string; // e.g. "AI tool"
     short: string; // e.g. "Tools" (breadcrumbs), "Companies"
-    categoryNoun: string; // after a category name in titles, e.g. "AI tools" → "Coding AI tools"
+    categoryNoun: string; // after a category name in titles, e.g. "AI tools" → "Coding AI tools"; '' if the names already say it
     finderTitle: string; // hero search box title, e.g. "Find an AI tool"
     discoverKicker: string; // small line above "Discover …" on the homepage
     categories: DirectoryCategory[];
+    groups?: { id: string; label: string }[]; // optional headings for the category navigation, e.g. "By use" / "By type"
     pricing: { label: string; options: Option[] }; // single-choice facet (field "pricing")
     platforms: { label: string; options: Option[] }; // multi-choice facet (field "platforms")
     toggles: { openSource?: string; api?: string }; // optional filter switches; omit to hide

@@ -6,6 +6,7 @@ kind: news
 category: service
 region: europe
 tags: ["Pudu Robotics", "Service robots", "Cleaning robots", "Humanoids", "Neuss", "Amsterdam", "Germany"]
+tools: ["pudu-cc1", "pudu-bellabot"]
 logoDomain: pudurobotics.com
 image: /images/news/pudu-robotics-europe-partner-summit-neuss.jpg
 imageAlt: "Six robot types, from a tray-delivery robot and a floor scrubber to a robot dog, humanoids and a lawn mower, are wired to one shared brain in the centre."

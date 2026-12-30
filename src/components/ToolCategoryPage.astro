@@ -16,27 +16,29 @@ const all = await getTools();
 const order = (a: (typeof all)[number], b: (typeof all)[number]) =>
   Number(b.data.featured) - Number(a.data.featured) || a.data.name.localeCompare(b.data.name);
 const inCat = all.filter((t) => t.data.category === category).sort(order);
+// Entries whose main category is another one, e.g. a farm drone on the agriculture page (front matter: alsoIn)
+const crossListed = subcategory ? [] : all.filter((t) => t.data.alsoIn.includes(category)).sort(order);
 const subs = subcategoriesInUse(category, all);
 const sub = subs.find((s) => s.id === subcategory);
 const tools = sub ? sub.tools.sort(order) : inCat;
 const counts = Object.fromEntries(TOOL_CATEGORIES.map((c) => [c, all.filter((t) => t.data.category === c).length]));
 const regions = REGIONS.filter((r) => tools.some((t) => t.data.region === r));
 const info = TOOL_CATEGORY_INFO[category]!;
-const byRegion = regions.map((r) => `${tools.filter((t) => t.data.region === r).length} from ${label(r)}`).join(', ');
+const byRegion = regions.map((r) => `${tools.filter((t) => t.data.region === r).length} from ${r === 'global' ? 'other countries' : label(r)}`).join(', ');
 const catUrl = `/${DIR.slug}/${category}/`;
 
 // Category page with sub-categories: one group per sub-category, then the rest.
 const groups = !sub && subs.length
   ? [
       ...subs.map((s) => ({ id: s.id, title: s.label, href: `${catUrl}${s.id}/`, tools: s.tools.sort(order) })),
-      { id: 'other', title: `Other ${label(category).toLowerCase()} ${DIR.short.toLowerCase()}`, href: '', tools: inCat.filter((t) => !subs.some((s) => s.id === t.data.subcategory)) },
+      { id: 'other', title: `Other ${label(category).toLowerCase()}`, href: '', tools: inCat.filter((t) => !subs.some((s) => s.id === t.data.subcategory)) },
     ].filter((g) => g.tools.length)
   : [];
 
 const noun = info.noun; // e.g. "AI tools", or "tools" where the category name already says "AI"
-const title = sub ? `${sub.label} – ${label(category)} ${noun}` : `${label(category)} ${noun}`;
+const title = (sub ? `${sub.label} – ${label(category)} ${noun}` : `${label(category)} ${noun}`).trim();
 const intro = sub ? sub.intro : info.intro;
-const description = `${tools.length} ${(sub ? sub.label : label(category)).toLowerCase()} ${noun} from ${REGION_LIST}. ${intro}`;
+const description = `${sub ? sub.label : label(category)}${noun ? ` ${noun}` : ''} from ${REGION_LIST}: ${tools.length} in the directory. ${intro}`;
 ---
 
 <Base title={title} description={description}>
@@ -47,7 +49,7 @@ const description = `${tools.length} ${(sub ? sub.label : label(category)).toLow
     <svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={info.icon} /></svg>
     {sub ? sub.label : label(category)}
   </h1>
-  <p class="lead">{intro} <span class="split">{tools.length} tools: {byRegion}.</span></p>
+  <p class="lead">{intro} <span class="split">{tools.length} {tools.length === 1 ? DIR.singular : DIR.plural}: {byRegion}.</span></p>
 
   <div class="dir-layout">
     <aside class="dir-side"><ToolNav counts={counts} total={all.length} current={category} mode="page" /></aside>
@@ -62,7 +64,7 @@ const description = `${tools.length} ${(sub ? sub.label : label(category)).toLow
           ))}
         </nav>
       )}
-      <ToolFilters regions={regions} total={tools.length} placeholder={`Search ${(sub ? sub.label : label(category)).toLowerCase()} ${DIR.short.toLowerCase()}…`} />
+      <ToolFilters regions={regions} total={tools.length} placeholder={`Search ${tools.length} ${tools.length === 1 ? DIR.singular : DIR.plural}…`} />
       <div id="tool-grid">
         {groups.length ? (
           groups.map((g) => (
@@ -78,7 +80,13 @@ const description = `${tools.length} ${(sub ? sub.label : label(category)).toLow
           <div class="grid dir-grid">{tools.map((t) => <ToolCard tool={t} />)}</div>
         )}
       </div>
-      <p class="empty" id="no-match" hidden>No tools match these filters.</p>
+      <p class="empty" id="no-match" hidden>No {DIR.plural} match these filters.</p>
+      {crossListed.length > 0 && (
+        <section class="cross-listed" aria-labelledby="cross-listed">
+          <h2 id="cross-listed">Also relevant, from other categories <span class="n">{crossListed.length}</span></h2>
+          <div class="grid dir-grid">{crossListed.map((t) => <ToolCard tool={t} />)}</div>
+        </section>
+      )}
     </div>
   </div>
 </Base>
@@ -96,6 +104,8 @@ const description = `${tools.length} ${(sub ? sub.label : label(category)).toLow
   .subnav a.on { background: var(--brand); border-color: var(--brand); color: #fff; }
   .subnav span { font-size: .75rem; color: var(--muted); }
   .subnav a.on span { color: var(--accent); }
+  .cross-listed { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .cross-listed h2 { margin: 0 0 12px; font-size: 1.2rem; }
   .tool-group h2 { margin: 22px 0 12px; font-size: 1.2rem; }
   .tool-group:first-child h2 { margin-top: 4px; }
   .n { font: 600 .78rem var(--font); color: var(--muted); background: var(--chip); border-radius: 999px; padding: 2px 9px; }

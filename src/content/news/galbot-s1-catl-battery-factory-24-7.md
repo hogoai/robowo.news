@@ -7,6 +7,7 @@ kind: news
 category: humanoids
 region: china
 tags: ["Galbot", "CATL", "Humanoids", "Battery Production", "China", "Industrial Robots"]
+tools: ["galbot-s1"]
 logoDomain: catl.com
 image: /images/news/galbot-s1-catl-battery-factory-24-7.jpg
 imageAlt: "A humanoid robot stands in front of a giant clock that is half day and half night; its arms are the clock hands, battery cells mark the hours, and battery packs pass on a conveyor."

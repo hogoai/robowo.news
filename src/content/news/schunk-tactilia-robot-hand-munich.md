@@ -6,6 +6,7 @@ kind: news
 category: industrial
 region: europe
 tags: ["Schunk", "Tactilia Robotics", "Bosch", "DLR", "Dexterous Hands", "Munich", "Germany"]
+tools: ["schunk-svh"]
 logoDomain: tactilia-robotics.com
 image: /images/news/schunk-tactilia-robot-hand-munich.jpg
 imageAlt: "A two-jaw gripper and robot hands with two, three and four fingers walk along an alpine path on their fingertips towards an upright five-finger hand."

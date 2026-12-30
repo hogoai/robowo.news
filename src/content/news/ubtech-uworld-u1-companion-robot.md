@@ -7,6 +7,7 @@ kind: news
 category: humanoids
 region: china
 tags: ["UBTECH", "UWORLD U1", "Companion Robots", "Humanoids", "China", "Prices"]
+tools: ["ubtech-u1"]
 logoDomain: ubtrobot.com
 image: /images/news/ubtech-uworld-u1-companion-robot.jpg
 imageAlt: "An apartment house at night: people sit alone behind most windows, while in the large lit window an elderly woman and a humanoid robot have tea together."

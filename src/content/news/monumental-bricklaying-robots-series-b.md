@@ -7,6 +7,7 @@ kind: news
 category: industrial
 region: europe
 tags: ["Monumental", "Construction Robots", "Bricklaying", "Netherlands", "Khosla Ventures", "Funding"]
+tools: ["monumental-bricklaying-robot"]
 logoDomain: monumental.co
 image: /images/news/monumental-bricklaying-robots-series-b.jpg
 imageAlt: "Two bricklaying robots build a new brick house front between old gabled houses on an Amsterdam canal."

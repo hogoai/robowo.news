@@ -6,6 +6,7 @@ kind: news
 category: deals
 region: china
 tags: ["Unitree", "IPO", "STAR Market", "Shanghai", "Humanoids", "Quadrupeds", "Funding"]
+tools: ["unitree-g1"]
 logoDomain: unitree.com
 image: /images/news/unitree-shanghai-star-market-debut.jpg
 imageAlt: "A robot dog leaps up a row of rising share-price candles towards a podium where a humanoid robot swings a mallet at a golden gong."

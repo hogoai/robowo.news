@@ -7,6 +7,7 @@ kind: news
 category: deals
 region: global
 tags: ["Hyundai", "Boston Dynamics", "Atlas", "SoftBank", "Humanoids", "South Korea", "Labour"]
+tools: ["boston-dynamics-atlas"]
 logoDomain: bostondynamics.com
 image: /images/news/hyundai-boston-dynamics-full-ownership-strike.jpg
 imageAlt: "On a seesaw balanced on a red gear wheel, workers in yellow helmets stand on one side and humanoid robots on the other, with a small car in the middle."

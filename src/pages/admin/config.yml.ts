@@ -53,6 +53,7 @@ export const GET: APIRoute = () => {
   tools.preview_path = `${DIR.slug}/{{slug}}/`;
   field(tools, 'region').options = regions;
   field(tools, 'category').options = opts(DIR.categories);
+  field(tools, 'alsoIn').options = DIR.categories.map((c) => ({ label: c.label, value: c.id }));
   field(tools, 'subcategory').options = DIR.categories.flatMap((c) =>
     (c.subcategories ?? []).map((s) => ({ label: `${c.short} › ${s.label}`, value: s.id })),
   );

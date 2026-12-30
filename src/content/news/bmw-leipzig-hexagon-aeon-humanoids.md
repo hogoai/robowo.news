@@ -7,6 +7,7 @@ kind: news
 category: industrial
 region: europe
 tags: ["BMW", "Hexagon Robotics", "AEON", "Leipzig", "Humanoids", "Automotive"]
+tools: ["hexagon-aeon"]
 logoDomain: bmwgroup.com
 image: /images/news/bmw-leipzig-hexagon-aeon-humanoids.jpg
 imageAlt: "Two humanoid robots on wheels work at a large open battery pack in a car factory while blue and white car bodies hang from a conveyor above them."

@@ -95,6 +95,7 @@ const title = d.tagline ? `${d.name}: ${d.tagline}` : `${d.name} — ${label(d.c
       <div class="badges">
         <span class:list={['badge', d.region]}>{d.country}</span>
         <span class="badge">{label(d.category)}</span>
+        {d.alsoIn.map((c) => <a class="badge" href={`/${DIR.slug}/${c}/`}>{label(c)}</a>)}
         <span class="badge muted">{label(d.pricing)}</span>
         {d.openSource && DIR.toggles.openSource && <span class="badge muted">{DIR.toggles.openSource}</span>}
         {d.sponsored && <span class="badge sponsored">Sponsored</span>}

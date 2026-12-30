@@ -21,6 +21,7 @@ const byCat = TOOL_CATEGORIES.map((c) => ({
   tools: tools
     .filter((t) => t.data.category === c)
     .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.name.localeCompare(b.data.name)),
+  also: tools.filter((t) => t.data.alsoIn.includes(c)), // listed in another category, also relevant here
 })).filter((c) => c.tools.length);
 const counts = Object.fromEntries(byCat.map((c) => [c.id, c.tools.length]));
 
@@ -67,13 +68,16 @@ const quick = QUICK.map((c) => ({ ...c, n: tools.filter(c.match).length })).filt
             </div>
             <p class="cat-intro">{TOOL_CATEGORY_INFO[c.id].intro}</p>
             <div class="grid dir-grid">{c.tools.slice(0, PER_SECTION).map((t) => <ToolCard tool={t} />)}</div>
+            {c.also.length > 0 && (
+              <p class="also">Also relevant: {c.also.map((t, i) => <>{i > 0 && ', '}<a href={`/${DIR.slug}/${t.id}/`}>{t.data.name}</a></>)}</p>
+            )}
           </section>
         ))}
       </div>
 
       <div id="tool-results" hidden>
         <div class="grid dir-grid" id="tool-grid">{tools.map((t) => <ToolCard tool={t} />)}</div>
-        <p class="empty" id="no-match" hidden>No tools match this search. Try fewer words or clear the filters.</p>
+        <p class="empty" id="no-match" hidden>No {DIR.plural} match this search. Try fewer words or clear the filters.</p>
       </div>
     </div>
   </div>
@@ -95,6 +99,7 @@ const quick = QUICK.map((c) => ({ ...c, n: tools.filter(c.match).length })).filt
   .cat-icon { width: 24px; height: 24px; fill: none; stroke: light-dark(var(--brand-2), var(--accent)); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .n { font: 600 .8rem var(--font); color: var(--muted); background: var(--chip); border-radius: 999px; padding: 2px 9px; }
   .cat-intro { margin: 0 0 14px; color: var(--muted); font-size: .95rem; max-width: 70ch; }
+  .also { margin: 14px 0 0; font-size: .93rem; color: var(--muted); }
   #top { scroll-margin-top: 120px; }
   .quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
   .quick a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--chip); color: var(--ink); font-size: .86rem; font-weight: 600; text-decoration: none; border: 1px solid transparent; }

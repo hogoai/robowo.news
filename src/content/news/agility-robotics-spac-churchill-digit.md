@@ -7,6 +7,7 @@ kind: news
 category: deals
 region: us
 tags: ["Agility Robotics", "Digit", "SPAC", "Churchill Capital", "Humanoids", "Foxconn"]
+tools: ["agility-digit"]
 logoDomain: agilityrobotics.com
 image: /images/news/agility-robotics-spac-churchill-digit.jpg
 imageAlt: "A humanoid robot carrying a blue tote walks along a beach with a giant spiral shell on its back, like a hermit crab, towards a stock exchange building marked AGLT."

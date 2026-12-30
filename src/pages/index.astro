@@ -270,10 +270,10 @@ const latest = news.filter((article) => !topStories.some((top) => top.id === art
   .finder-search button { width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; cursor: pointer; }
   .finder-search svg, .finder-cats svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .finder-cats { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .finder-cats a { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.06); color: color-mix(in srgb, var(--accent) 12%, #fff); text-decoration: none; font-size: .84rem; font-weight: 500; line-height: 1.2; transition: background .15s; }
+  .finder-cats a { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 8px; border-radius: 10px; background: rgba(255,255,255,.06); color: color-mix(in srgb, var(--accent) 12%, #fff); text-decoration: none; font-size: .84rem; font-weight: 500; line-height: 1.2; transition: background .15s; }
   .finder-cats a:hover { background: rgba(255,255,255,.16); }
   .finder-cats svg { flex: none; color: var(--accent); }
-  .finder-cats span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .finder-cats span { flex: 1; min-width: 0; }
   .finder-cats small { color: rgba(234,244,253,.55); font-size: .75rem; }
   .finder-all { color: color-mix(in srgb, var(--accent) 60%, #fff); font-size: .88rem; font-weight: 600; text-decoration: none; }
   .finder-all:hover { color: #fff; }

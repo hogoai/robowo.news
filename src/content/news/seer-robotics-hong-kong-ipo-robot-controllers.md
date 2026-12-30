@@ -7,6 +7,7 @@ kind: news
 category: deals
 region: china
 tags: ["SEER Robotics", "IPO", "Hong Kong", "Controllers", "Mobile Robots", "Components"]
+tools: ["seer-robot-controllers"]
 logoDomain: seer-robotics.ai
 image: /images/news/seer-robotics-hong-kong-ipo-robot-controllers.jpg
 imageAlt: "A Chinese junk with red sails that look like circuit boards sails into Hong Kong at night; a glowing controller at the helm is connected to a robot arm, a transport robot, a robot dog and a humanoid."
