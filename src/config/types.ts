@@ -128,7 +128,7 @@ export interface SiteConfig {
     plural: string; // in sentences, e.g. "AI tools"
     singular: string; // e.g. "AI tool"
     short: string; // e.g. "Tools" (breadcrumbs), "Companies"
-    categoryNoun: string; // after a category name in titles, e.g. "AI tools" → "Coding AI tools"
+    categoryNoun: string; // after a category name in titles, e.g. "AI tools" → "Coding AI tools"; '' if the names already say it
     finderTitle: string; // hero search box title, e.g. "Find an AI tool"
     discoverKicker: string; // small line above "Discover …" on the homepage
     categories: DirectoryCategory[];

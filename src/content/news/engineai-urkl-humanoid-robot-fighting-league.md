@@ -7,6 +7,7 @@ kind: news
 category: humanoids
 region: china
 tags: ["EngineAI", "URKL", "T800", "Humanoids", "Robot Combat", "Shenzhen"]
+tools: ["engineai-t800"]
 logoDomain: engineai.com.cn
 image: /images/news/engineai-urkl-humanoid-robot-fighting-league.jpg
 imageAlt: "Inside a giant arcade machine marked URKL, a white humanoid robot kicks the head off a black one; in front are joysticks and coloured buttons."

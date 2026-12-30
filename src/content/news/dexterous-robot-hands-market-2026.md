@@ -6,6 +6,7 @@ kind: news
 category: humanoids
 region: global
 tags: ["Dexterous Hands", "LinkerBot", "Inspire Robots", "Sharpa", "Wuji Technology", "Components", "Prices"]
+tools: ["linkerbot-linker-hand"]
 image: /images/news/dexterous-robot-hands-market-2026.jpg
 imageAlt: "A shop window with five robot hands that count from one to five with their fingers, each with a higher price tag from 3,303 to 55,000 dollars."
 imageCredit: "Illustration: robowo.news. Product drawings show the type of robot, not the manufacturer’s exact design."

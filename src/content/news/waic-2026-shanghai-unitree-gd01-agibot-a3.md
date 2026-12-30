@@ -7,6 +7,7 @@ kind: news
 category: humanoids
 region: china
 tags: ["WAIC 2026", "Shanghai", "Unitree", "GD01", "AgiBot", "A3 Ultra", "Humanoids"]
+tools: ["agibot-a3-ultra"]
 image: /images/news/waic-2026-shanghai-unitree-gd01-agibot-a3.jpg
 imageAlt: "In an old Shanghai lane, robots cook noodles and carry parcels while a huge walking robot with a person in its cockpit strides past the brick houses."
 imageCredit: "Illustration: robowo.news. Product drawings show the type of robot, not the manufacturer’s exact design."

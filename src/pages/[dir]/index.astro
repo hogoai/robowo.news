@@ -73,7 +73,7 @@ const quick = QUICK.map((c) => ({ ...c, n: tools.filter(c.match).length })).filt
 
       <div id="tool-results" hidden>
         <div class="grid dir-grid" id="tool-grid">{tools.map((t) => <ToolCard tool={t} />)}</div>
-        <p class="empty" id="no-match" hidden>No tools match this search. Try fewer words or clear the filters.</p>
+        <p class="empty" id="no-match" hidden>No {DIR.plural} match this search. Try fewer words or clear the filters.</p>
       </div>
     </div>
   </div>

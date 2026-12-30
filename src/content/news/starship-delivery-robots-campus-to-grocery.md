@@ -7,6 +7,7 @@ kind: news
 category: logistics
 region: us
 tags: ["Starship Technologies", "Delivery Robots", "Grocery", "Finland", "S Group", "Estonia"]
+tools: ["starship-delivery-robot"]
 logoDomain: starship.xyz
 image: /images/news/starship-delivery-robots-campus-to-grocery.jpg
 imageAlt: "Small six-wheeled delivery robots with graduation caps leave a university building and drive into a snowy town, the one in front loaded with vegetables and baguettes."
