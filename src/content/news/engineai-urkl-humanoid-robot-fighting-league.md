@@ -2,7 +2,7 @@
 title: "Off with its head: a fighting league for humanoid robots starts in Shenzhen"
 description: "In EngineAI’s new league, 32 teams fight with identical robots for a gold belt worth 10 million yuan. It is a show, but also an unusually honest endurance test."
 date: 2026-07-16
-updated: 2026-12-27
+updated: 2026-12-30
 kind: news
 category: humanoids
 region: china
@@ -14,7 +14,7 @@ imageCredit: "Illustration: robowo.news. Product drawings show the type of robot
 keyPoints:
   - "The Ultimate Robot Knock-out Legend, or URKL, held its first tournament night in Shenzhen on 16 July 2026."
   - "All 32 teams use the same robot, the T800 from the organiser EngineAI, so software makes the difference."
-  - "In the opening fight, a kick knocked the head off one robot, which went on fighting."
+  - "In the opening fight, a kick knocked the head off Matador. It went on fighting and won 3–2 on rounds."
   - "The champion receives a 10 kg gold belt worth about 10 million yuan ($1.44 million)."
 facts:
   - label: "League"
@@ -30,6 +30,8 @@ facts:
   - label: "Prize"
     value: "Gold belt worth 10 million yuan"
 sources:
+  - https://urklnews.com/news/did-white-eagle-win-urkl/
+  - https://mikekalil.com/blog/engineai-urkl-begins/
   - https://www.newsweek.com/robot-decapitated-in-worlds-first-ever-humanoid-ufc-fight-12209126
   - https://interestingengineering.com/ai-robotics/humanoid-robot-lands-head-high-kick
   - https://howaiworks.ai/blog/urkl-humanoid-robot-combat-league-shenzhen-2026
@@ -40,9 +42,9 @@ sources:
 sponsored: false
 ---
 
-White Eagle against Matador: it sounds like wrestling, and it looks like it too. But the two opponents in the ring in Shenzhen are humanoid robots. In the opening fight of the new league on 16 July 2026, White Eagle landed a high kick. Matador’s head wobbled and then came off. The robot kept punching.
+White Eagle against Matador: it sounds like wrestling, and it looks like it too. But the two opponents in the ring in Shenzhen are humanoid robots. In the opening fight of the new league on 16 July 2026, White Eagle landed a high kick. Matador’s head wobbled and then came off. The robot kept punching, and in the end it won: it had collected enough rounds beforehand and took the fight 3–2.
 
-The video went around the world. Behind it is a competition that calls itself the first free-fighting league for full-size humanoids.
+The video went around the world, often with the wrong winner, because White Eagle was the one left celebrating in the ring. Behind it is a competition that calls itself the first free-fighting league for full-size humanoids.
 
 ## Same robot for everyone
 
@@ -83,7 +85,7 @@ China is building a scene around humanoids that goes far beyond factories: footb
 
 ## What happened next
 
-The season was planned to run until December. In a later round in Nanjing, White Eagle, the winner from the summer, lost to the local team Zijin Qilin. The T800 also appeared at an event in Melbourne. We could not confirm the result of the final when this article was updated.
+The season was planned to run until December. White Eagle recovered from its opening defeat and won an event in Shanghai. On 21 November, it lost in Nanjing to the local robot Zijin Qilin. The T800 also appeared at an event in Melbourne. We could not confirm the result of the final when this article was updated.
 
 ## What to watch
 

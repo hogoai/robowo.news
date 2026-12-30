@@ -1,8 +1,8 @@
 ---
 title: "Japan’s surgical robot hinotori gets the green light for Europe"
 description: "Medicaroid, a joint venture of Kawasaki and Sysmex, may now sell its system in the EU. It competes with da Vinci, the market leader for more than two decades, and starts in Germany."
-date: 2026-07-10
-updated: 2026-12-27
+date: 2026-07-09
+updated: 2026-12-30
 kind: news
 category: service
 region: europe
@@ -12,7 +12,7 @@ image: /images/news/medicaroid-hinotori-surgical-robot-europe.jpg
 imageAlt: "Four slender robot arms with many joints fold a fiery red and yellow paper bird on a round table in front of a large pale sun."
 imageCredit: "Illustration: robowo.news. Product drawings show the type of robot, not the manufacturer’s exact design."
 keyPoints:
-  - "Medicaroid announced on 10 July 2026 that its surgical robot hinotori has received the European CE mark."
+  - "Medicaroid announced on 9 July 2026 that its surgical robot hinotori has received the European CE mark."
   - "The approval covers urology, general surgery, gynaecology and thoracic surgery."
   - "About 20,000 operations have been carried out with the system so far, mainly in Japan."
   - "Early studies found results comparable to da Vinci. Long-term data are still missing."
@@ -24,12 +24,13 @@ facts:
   - label: "Approval"
     value: "CE mark under the EU Medical Device Regulation"
   - label: "Announced"
-    value: "10 July 2026"
+    value: "9 July 2026"
   - label: "In use since"
     value: "2020, Japan"
   - label: "Operations so far"
     value: "About 20,000"
 sources:
+  - https://www.yakuji.co.jp/entry136533.html
   - https://med-techinsights.com/2026/07/16/medicaroid-obtains-ce-marking-for-hinotoritm-surgical-robot-system/
   - https://roboticsandautomationnews.com/2026/07/17/medicaroid-receives-ce-marking-for-hinotori-surgical-robot-system/103379/
   - https://zenopa.com/news/medicaroid-wins-ce-mark-for-hinotori-surgical-robot
@@ -38,7 +39,7 @@ sources:
 sponsored: false
 ---
 
-Hinotori is Japanese for “firebird”. Since July 2026, it has also been the name of a new competitor in European operating theatres. The manufacturer Medicaroid from Kobe announced on 10 July that its surgical robot had received the CE mark, which it needs for sale in the European Union.
+Hinotori is Japanese for “firebird”. Since July 2026, it has also been the name of a new competitor in European operating theatres. The manufacturer Medicaroid from Kobe announced on 9 July that its surgical robot had received the CE mark, which it needs for sale in the European Union.
 
 Until now, one system has dominated this market: da Vinci from the American company Intuitive Surgical.
 
