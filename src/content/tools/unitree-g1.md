@@ -8,6 +8,7 @@ country: "China"
 region: china
 category: humanoid-robots
 subcategory: walking-humanoids
+alsoIn: ["companion-robots"]
 pricing: over-1500
 platforms: ["research-education"]
 tags: ["Unitree Robotics", "Unitree G1"]

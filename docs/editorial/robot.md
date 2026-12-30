@@ -28,6 +28,7 @@ Robotics (IFR, World Robotics: consumer, professional and medical service robots
 search by type of machine instead, the type is the category: humanoids, robot dogs, drones, exoskeletons.
 
 - One robot, one category. Type goes first for humanoids, robot dogs, drones and exoskeletons, even if they work in a warehouse or on a farm; use `platforms` ("Used in") for the place.
+- If a robot also fits another category, add that id to `alsoIn`: it then appears there under "Also relevant" without being counted twice (a farm drone is in Drones and `alsoIn: ["agricultural-robots"]`).
 - An empty category is not shown on the site. Add at least one checked entry to open it; sub-category pages appear once two sub-categories are in use.
 - Passenger cars and robotaxis belong on autowo.news; toys without autonomy are not listed.
 - Never rename a category id: it is part of the URL.

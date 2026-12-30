@@ -7,6 +7,7 @@ company: "ANYbotics"
 country: "Switzerland"
 region: europe
 category: legged-robots
+alsoIn: ["inspection-security"]
 pricing: on-request
 platforms: ["factories", "offshore"]
 tags: ["ANYbotics", "ANYbotics ANYmal"]

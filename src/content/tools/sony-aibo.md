@@ -8,6 +8,7 @@ country: "Japan"
 region: global
 category: companion-robots
 subcategory: robot-pets
+alsoIn: ["legged-robots"]
 pricing: over-1500
 platforms: ["home-use"]
 tags: ["Sony", "Sony aibo"]

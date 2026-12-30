@@ -8,6 +8,7 @@ country: "China"
 region: china
 category: humanoid-robots
 subcategory: wheeled-humanoids
+alsoIn: ["industrial-robots"]
 pricing: on-request
 platforms: ["factories"]
 tags: ["Galbot", "Galbot S1"]

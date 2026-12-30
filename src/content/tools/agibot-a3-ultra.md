@@ -8,6 +8,7 @@ country: "China"
 region: china
 category: humanoid-robots
 subcategory: walking-humanoids
+alsoIn: ["service-robots"]
 pricing: on-request
 platforms: ["retail-healthcare", "hospitality", "research-education"]
 tags: ["AgiBot", "AgiBot A3 Ultra"]

@@ -7,6 +7,7 @@ company: "Boston Dynamics"
 country: "United States"
 region: us
 category: legged-robots
+alsoIn: ["inspection-security"]
 pricing: over-1500
 platforms: ["factories", "building-sites", "outdoor"]
 tags: ["Boston Dynamics", "Boston Dynamics Spot"]

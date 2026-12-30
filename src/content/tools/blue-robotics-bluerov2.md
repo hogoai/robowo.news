@@ -8,6 +8,7 @@ country: "United States"
 region: us
 category: underwater-robots
 subcategory: rov
+alsoIn: ["inspection-security"]
 pricing: over-1500
 platforms: ["offshore", "research-education"]
 tags: ["Blue Robotics", "BlueROV2"]

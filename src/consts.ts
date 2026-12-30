@@ -53,6 +53,12 @@ export const MOVED_TOOL_SUBCATEGORIES = DIR.moved ?? [];
 export const TOOL_CATEGORY_INFO: Record<string, { intro: string; icon: string; short: string; noun: string }> = Object.fromEntries(
   DIR.categories.map((c) => [c.id, { intro: c.intro, icon: c.icon, short: c.short, noun: c.noun ?? DIR.categoryNoun }]),
 );
+// Headings of the category navigation, e.g. "By use" / "By type" (directory.groups). Without groups: one plain list.
+export const TOOL_CATEGORY_GROUPS: { label: string; categories: string[] }[] = DIR.groups?.length
+  ? DIR.groups.map((g) => ({ label: g.label, categories: DIR.categories.filter((c) => c.group === g.id).map((c) => c.id) }))
+  : [{ label: 'Categories', categories: DIR.categories.map((c) => c.id) }];
+const ungrouped = DIR.groups?.length ? DIR.categories.filter((c) => !DIR.groups!.some((g) => g.id === c.group)) : [];
+if (ungrouped.length) throw new Error(`site.config: category "${ungrouped[0]!.id}" needs a group from directory.groups`);
 export const PRICING = ids(DIR.pricing.options, 'directory.pricing.options');
 export const PLATFORMS = ids(DIR.platforms.options, 'directory.platforms.options');
 

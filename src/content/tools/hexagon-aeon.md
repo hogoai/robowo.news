@@ -8,6 +8,7 @@ country: "Switzerland"
 region: europe
 category: humanoid-robots
 subcategory: wheeled-humanoids
+alsoIn: ["industrial-robots"]
 pricing: on-request
 platforms: ["factories"]
 tags: ["Hexagon Robotics", "Hexagon AEON"]

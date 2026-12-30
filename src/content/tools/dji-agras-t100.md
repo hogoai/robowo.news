@@ -8,6 +8,7 @@ country: "China"
 region: china
 category: drones
 subcategory: farm-drones
+alsoIn: ["agricultural-robots"]
 pricing: over-1500
 platforms: ["farms"]
 tags: ["DJI", "DJI Agras T100"]

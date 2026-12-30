@@ -8,6 +8,7 @@ country: "United States"
 region: us
 category: humanoid-robots
 subcategory: walking-humanoids
+alsoIn: ["industrial-robots"]
 pricing: on-request
 platforms: ["factories"]
 tags: ["Boston Dynamics", "Boston Dynamics Atlas"]

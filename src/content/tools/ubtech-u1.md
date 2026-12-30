@@ -8,6 +8,7 @@ country: "China"
 region: china
 category: companion-robots
 subcategory: social-robots
+alsoIn: ["humanoid-robots"]
 pricing: over-1500
 platforms: ["home-use"]
 tags: ["UBTECH", "UBTECH U1"]

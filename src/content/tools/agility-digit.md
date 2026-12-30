@@ -8,6 +8,7 @@ country: "United States"
 region: us
 category: humanoid-robots
 subcategory: walking-humanoids
+alsoIn: ["warehouse"]
 pricing: on-request
 platforms: ["warehouses", "factories"]
 tags: ["Agility Robotics", "Agility Digit"]

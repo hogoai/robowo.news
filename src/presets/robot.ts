@@ -173,11 +173,17 @@ export default defineSite({
       { label: 'Factory robots', path: '?platform=factories', match: (d) => d.platforms.includes('factories') },
       { label: 'Under €500', path: '?pricing=under-500', match: (d) => d.pricing === 'under-500' },
     ],
+    // Every robot has one main category. "By type" goes first; `alsoIn` in the entry shows it on the matching use page as well.
+    groups: [
+      { id: 'use', label: 'By use' },
+      { id: 'type', label: 'By type of robot' },
+      { id: 'parts', label: 'For robot makers' },
+    ],
     categories: [
-      // Order: home → services → health → goods → factory → robot types → outdoor work → parts.
       // Based on the IFR application classes (World Robotics) and the types used by robot directories; see docs/editorial/robot.md.
       {
         id: 'cleaning',
+        group: 'use',
         label: 'Cleaning Robots',
         short: 'Cleaning',
         intro: 'Robot vacuums and mops, window and pool robots, and commercial floor-cleaning robots.',
@@ -191,6 +197,7 @@ export default defineSite({
       },
       {
         id: 'lawn-garden',
+        group: 'use',
         label: 'Lawn & Garden Robots',
         short: 'Garden',
         intro: 'Robotic lawn mowers, wire-free and wired, and other robots for gardens and grounds.',
@@ -198,6 +205,7 @@ export default defineSite({
       },
       {
         id: 'companion-robots',
+        group: 'use',
         label: 'Companion & Educational Robots',
         short: 'Pets',
         intro: 'Robot pets, social robots and robots for learning and play.',
@@ -210,6 +218,7 @@ export default defineSite({
       },
       {
         id: 'service-robots',
+        group: 'use',
         label: 'Hospitality & Service Robots',
         short: 'Service',
         intro: 'Robots that serve, guide and assist in restaurants, hotels, shops and public buildings.',
@@ -222,6 +231,7 @@ export default defineSite({
       },
       {
         id: 'medical-robots',
+        group: 'use',
         label: 'Medical & Laboratory Robots',
         short: 'Medical',
         intro: 'Robots for surgery, rehabilitation, diagnostics and laboratory work.',
@@ -233,19 +243,8 @@ export default defineSite({
         ],
       },
       {
-        id: 'exoskeletons',
-        label: 'Exoskeletons',
-        short: 'Exosuits',
-        intro: 'Wearable devices, powered or spring-driven, that support the body at work, in sport or in therapy.',
-        icon: 'M12 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M9 9h6v5H9z M9 10H6v5 M15 10h3v5 M10 14l-1 7 M14 14l1 7 M7.5 18h3 M13.5 18h3',
-        subcategories: [
-          { id: 'work-exoskeletons', label: 'For work', intro: 'Support for lifting and overhead work in factories, logistics and trades.' },
-          { id: 'outdoor-exoskeletons', label: 'For hiking & sport', intro: 'Powered walking support for private users.' },
-          { id: 'medical-exoskeletons', label: 'For medical use', intro: 'Exoskeletons that help people stand and walk again.' },
-        ],
-      },
-      {
         id: 'delivery',
+        group: 'use',
         label: 'Delivery Robots',
         short: 'Delivery',
         intro: 'Pavement robots and autonomous delivery vehicles for the last mile.',
@@ -257,6 +256,7 @@ export default defineSite({
       },
       {
         id: 'warehouse',
+        group: 'use',
         label: 'Warehouse & Logistics Robots',
         short: 'Logistics',
         intro: 'Mobile robots, goods-to-person systems, picking robots and automated storage for warehouses.',
@@ -269,6 +269,7 @@ export default defineSite({
       },
       {
         id: 'industrial-robots',
+        group: 'use',
         label: 'Industrial Robots & Cobots',
         short: 'Industrial',
         intro: 'Robot arms for factories: collaborative robots, classic industrial robots and mobile manipulators.',
@@ -281,25 +282,8 @@ export default defineSite({
         ],
       },
       {
-        id: 'humanoid-robots',
-        label: 'Humanoid Robots',
-        short: 'Humanoid',
-        intro: 'Humanoid and general-purpose robots for factories, logistics, research and homes.',
-        icon: 'M12 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M8 9h8v6H8z M8 10l-3 4 M16 10l3 4 M10 15v6 M14 15v6',
-        subcategories: [
-          { id: 'walking-humanoids', label: 'Humanoids with legs', intro: 'Two-legged robots with arms and a torso.' },
-          { id: 'wheeled-humanoids', label: 'Humanoids on wheels', intro: 'Robots with a human-like upper body on a wheeled base.' },
-        ],
-      },
-      {
-        id: 'legged-robots',
-        label: 'Robot Dogs & Legged Robots',
-        short: 'Robot dogs',
-        intro: 'Four-legged robots for inspection, security, research and education.',
-        icon: 'M5 10h12l2-3 M7 10l-2 7 M10 10l1 7 M14 10l-1 7 M17 10l2 7',
-      },
-      {
         id: 'inspection-security',
+        group: 'use',
         label: 'Inspection, Security & Rescue',
         short: 'Security',
         intro: 'Robots that patrol sites, inspect plants and pipes, and help fire and rescue services.',
@@ -312,6 +296,7 @@ export default defineSite({
       },
       {
         id: 'agricultural-robots',
+        group: 'use',
         label: 'Agricultural Robots',
         short: 'Farming',
         intro: 'Robots for fields, orchards, greenhouses and barns: sowing, weeding, harvesting, milking and feeding.',
@@ -323,6 +308,7 @@ export default defineSite({
       },
       {
         id: 'construction-robots',
+        group: 'use',
         label: 'Construction Robots',
         short: 'Building',
         intro: 'Robots that lay bricks, mark out floors, drill, 3D-print or demolish.',
@@ -334,7 +320,28 @@ export default defineSite({
         ],
       },
       {
+        id: 'humanoid-robots',
+        group: 'type',
+        label: 'Humanoid Robots',
+        short: 'Humanoid',
+        intro: 'Humanoid and general-purpose robots for factories, logistics, research and homes.',
+        icon: 'M12 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M8 9h8v6H8z M8 10l-3 4 M16 10l3 4 M10 15v6 M14 15v6',
+        subcategories: [
+          { id: 'walking-humanoids', label: 'Humanoids with legs', intro: 'Two-legged robots with arms and a torso.' },
+          { id: 'wheeled-humanoids', label: 'Humanoids on wheels', intro: 'Robots with a human-like upper body on a wheeled base.' },
+        ],
+      },
+      {
+        id: 'legged-robots',
+        group: 'type',
+        label: 'Robot Dogs & Legged Robots',
+        short: 'Robot dogs',
+        intro: 'Four-legged robots for inspection, security, research and education.',
+        icon: 'M5 10h12l2-3 M7 10l-2 7 M10 10l1 7 M14 10l-1 7 M17 10l2 7',
+      },
+      {
         id: 'drones',
+        group: 'type',
         label: 'Drones',
         short: 'Drones',
         intro: 'Professional drones for farming, inspection, surveying and delivery.',
@@ -346,7 +353,21 @@ export default defineSite({
         ],
       },
       {
+        id: 'exoskeletons',
+        group: 'type',
+        label: 'Exoskeletons',
+        short: 'Exosuits',
+        intro: 'Wearable devices, powered or spring-driven, that support the body at work, in sport or in therapy.',
+        icon: 'M12 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M9 9h6v5H9z M9 10H6v5 M15 10h3v5 M10 14l-1 7 M14 14l1 7 M7.5 18h3 M13.5 18h3',
+        subcategories: [
+          { id: 'work-exoskeletons', label: 'For work', intro: 'Support for lifting and overhead work in factories, logistics and trades.' },
+          { id: 'outdoor-exoskeletons', label: 'For hiking & sport', intro: 'Powered walking support for private users.' },
+          { id: 'medical-exoskeletons', label: 'For medical use', intro: 'Exoskeletons that help people stand and walk again.' },
+        ],
+      },
+      {
         id: 'underwater-robots',
+        group: 'type',
         label: 'Underwater & Marine Robots',
         short: 'Marine',
         intro: 'Remote-controlled and autonomous vehicles for inspection, research and work under water.',
@@ -358,6 +379,7 @@ export default defineSite({
       },
       {
         id: 'components',
+        group: 'parts',
         label: 'Robot Parts & Software',
         short: 'Parts',
         intro: 'Robot hands, grippers, actuators, sensors, controllers and the software that runs robots.',

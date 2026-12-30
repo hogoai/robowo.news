@@ -8,6 +8,7 @@ country: "Switzerland"
 region: europe
 category: drones
 subcategory: inspection-drones
+alsoIn: ["inspection-security"]
 pricing: on-request
 platforms: ["factories", "offshore"]
 tags: ["Flyability", "Flyability Elios 3"]
