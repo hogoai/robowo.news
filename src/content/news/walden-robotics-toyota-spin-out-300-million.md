@@ -2,7 +2,7 @@
 title: "Walden Robotics leaves the woods with $300 million and a robot on wheels"
 description: "The Toyota spin-out led by MIT professor Russ Tedrake is already valued at $1.1 billion. Its robots roll through a Toyota plant, because factories do not want legs yet, says the founder."
 date: 2026-07-15
-updated: 2026-12-27
+updated: 2026-12-30
 kind: news
 category: deals
 region: us
@@ -60,7 +60,7 @@ Walden’s robot looks human only from the waist up. Below there is a base with 
 
 He is not alone with this view. [BMW is testing a wheeled robot in Leipzig](/news/bmw-leipzig-hexagon-aeon-humanoids/) as well. Wheels are cheaper and more stable, and a robot that loses power does not fall over. Legs have advantages on stairs and uneven ground, but both are rare in modern factories.
 
-Tedrake puts it as a sober calculation: how large is the market, and how much of it can be served on wheels?
+Tedrake puts it as a sober calculation: how large is the market, and how much of it can be served on wheels? The coming years will show whether that share is large enough.
 
 ## What is proven and what is not
 

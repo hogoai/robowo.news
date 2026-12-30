@@ -2,7 +2,7 @@
 title: "Hyundai takes full control of Boston Dynamics while its workers strike over robots"
 description: "The carmaker is buying SoftBank’s last shares and plans tens of thousands of Atlas humanoids. In the same week, employees in South Korea walked out, partly out of fear for their jobs."
 date: 2026-07-16
-updated: 2026-12-27
+updated: 2026-12-30
 kind: news
 category: deals
 region: global
@@ -13,7 +13,7 @@ imageAlt: "On a seesaw balanced on a red gear wheel, workers in yellow helmets s
 imageCredit: "Illustration: robowo.news. Product drawings show the type of robot, not the manufacturer’s exact design."
 keyPoints:
   - "Hyundai confirmed on 16 July 2026 that it would buy SoftBank’s remaining stake of about 10 percent in Boston Dynamics."
-  - "The price is about $325 million, which values the whole robot maker at around $3.3 billion."
+  - "The reported price is about $325 million, which values the whole robot maker at around $3.3 billion."
   - "From 13 to 15 July, Hyundai workers in South Korea stopped work for two hours a day. Protection from AI and robots was one of their demands."
   - "The dispute ended in August with an agreement that also covers job security."
 facts:
@@ -24,7 +24,7 @@ facts:
   - label: "Stake"
     value: "About 10 percent"
   - label: "Price"
-    value: "About $325 million"
+    value: "About $325 million (reported)"
   - label: "Robot"
     value: "Atlas, lifts up to 50 kg"
   - label: "Planned capacity"
@@ -48,7 +48,7 @@ Rarely has the conflict over humanoids in factories been so visible.
 
 Hyundai took over 80 percent of Boston Dynamics in 2021. SoftBank kept a minority stake, along with the right to sell it to Hyundai later. It has now used that right.
 
-The price is about 325 million dollars for just under 10 percent. This puts the value of the entire company at around 3.3 billion dollars. That is remarkably little: some much younger humanoid start-ups are valued many times higher.
+Hyundai has not published the price. According to media reports, it is about 325 million dollars for just under 10 percent. This puts the value of the entire company at around 3.3 billion dollars. That is remarkably little: some much younger humanoid start-ups are valued many times higher.
 
 ## The plan for Atlas
 
