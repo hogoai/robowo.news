@@ -60,7 +60,7 @@ Walden’s robot looks human only from the waist up. Below there is a base with 
 
 He is not alone with this view. [BMW is testing a wheeled robot in Leipzig](/news/bmw-leipzig-hexagon-aeon-humanoids/) as well. Wheels are cheaper and more stable, and a robot that loses power does not fall over. Legs have advantages on stairs and uneven ground, but both are rare in modern factories.
 
-Tedrake puts it as a sober calculation: how large is the market, and how much of it can be served on wheels? For the moment, his answer is: enough to start with.
+Tedrake puts it as a sober calculation: how large is the market, and how much of it can be served on wheels? The coming years will show whether that share is large enough.
 
 ## What is proven and what is not
 
