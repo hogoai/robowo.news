@@ -13,7 +13,7 @@ keyPoints:
   - "Counterpoint counted more than 38,000 humanoids shipped from January to September 2026, most of them from China."
   - "In the first half of the year, less than 18 percent went to factories and warehouses."
   - "The best public test in a car plant: 98 percent completed, but help needed every 20 minutes and only half the required speed."
-  - "The first home robots from 1X were delivered on 29 December, to friends and family of the staff."
+  - "On 29 December, 1X reported its first deliveries of a home robot, to friends and family of the staff."
 facts:
   - label: "Shipped, Jan–Sep 2026"
     value: "More than 38,000 (Counterpoint)"
@@ -44,7 +44,7 @@ In the right light, even a small robot casts the shadow of a superhero. In 2026,
 | Company | What was promised | Where it stands at the end of the year |
 |---|---|---|
 | Tesla | Production from late July or August | Started in October; customers at the end of 2027 |
-| 1X | Home robots for customers in 2026 | First units to friends and family of staff on 29 December |
+| 1X | Home robots for customers in 2026 | First units to friends and family of staff, reported on 29 December |
 | Boston Dynamics | Atlas for car production | 98 percent of a test completed, still slow |
 | Figure | Large-scale production | 1,000th Figure 03 built in July, by its own account |
 | Agility | Robots that earn money in warehouses | Nine sites; sales of $1.78 million in 2025 |
