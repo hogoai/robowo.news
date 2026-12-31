@@ -60,6 +60,10 @@ jobs:
           BASE="${SITE_URL%/}"
           CONF=$(curl -fsSL "$BASE/indexnow.json")
           if [ "$CONF" = "{}" ]; then echo "No IndexNow key configured"; exit 0; fi
+          # The address GitHub Pages serves must be the one in canonical tags and sitemap; otherwise search engines get a redirect loop of signals.
+          HOST=$(echo "$CONF" | python3 -c 'import json,sys; print(json.load(sys.stdin)["host"])')
+          LIVE=$(echo "$BASE" | sed -E 's#^https?://([^/]+).*#\1#')
+          if [ "$LIVE" != "$HOST" ]; then echo "::error::GitHub Pages serves $LIVE, but the site says $HOST. Set Settings > Pages > Custom domain to $HOST."; exit 1; fi
           curl -fsSL "$BASE/sitemap-0.xml" | grep -o '<loc>[^<]*</loc>' | sed -e 's/<loc>//' -e 's/<\/loc>//' | head -10000 > urls.txt
           JSON=$(CONF="$CONF" python3 -c 'import os,json; c=json.loads(os.environ["CONF"]); c["urlList"]=[l.strip() for l in open("urls.txt") if l.strip()]; print(json.dumps(c))')
           curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data "$JSON"
