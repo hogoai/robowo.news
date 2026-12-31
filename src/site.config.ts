@@ -17,6 +17,7 @@ export default defineSite({
   publisher: 'WO Industry Media',
   newsroom: 'robowo.news Newsroom',
   github: { repo: 'hogoai/robowo.news', branch: 'main' },
+  indexNowKey: '9caa30765e58a904a6fa10fc6cdcd881', // public by design: tells Bing about new pages after each deploy
   topic: 'robotics',
 
   theme: {
