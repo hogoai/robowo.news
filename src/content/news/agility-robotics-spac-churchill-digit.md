@@ -2,7 +2,7 @@
 title: "Agility Robotics heads for the stock market in a $2.5 billion SPAC deal"
 description: "The maker of the warehouse humanoid Digit is merging with the shell company Churchill Capital Corp XI. It reports more than $300 million in orders, but they come with conditions."
 date: 2026-06-24
-updated: 2026-12-26
+updated: 2026-12-31
 kind: news
 category: deals
 region: us
@@ -31,6 +31,7 @@ facts:
   - label: "Customers"
     value: "GXO, Schaeffler, Toyota Canada, Mercado Libre"
 sources:
+  - https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review
   - https://investors.agilityrobotics.com/news-releases/news-release-details/agility-robotics-go-public-through-merger-churchill-capital-corp
   - https://www.sec.gov/Archives/edgar/data/0002074973/000121390026071287/ea029548401ex99-1.htm
   - https://www.sec.gov/Archives/edgar/data/0002074973/000121390026114065/ea031030301ex99-1.htm
@@ -79,7 +80,8 @@ For the shareholders, the risk is considerable. Agility needs a lot of money for
 
 - **15 September:** Agility presented the new robot as Digit 5.
 - **30 October:** Because many shareholders took their money back, only about 164 million dollars of the shell company’s funds remained. Total proceeds came to about 465 million.
-- **2 November:** The shareholders of Churchill Capital Corp XI approved the merger. Agility now trades on Nasdaq under the symbol AGLT.
+- **2 November:** The shareholders of Churchill Capital Corp XI approved the merger. Since 5 November, Agility has traded on Nasdaq under the symbol AGLT.
+- **The figures behind it:** The documents for the merger showed sales of 1.78 million dollars in 2025 and a loss of 138.1 million. According to Humanoids Daily, the order book of 300 million rests on a single contract with a related party.
 
 ## What to watch
 

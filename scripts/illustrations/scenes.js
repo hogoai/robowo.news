@@ -615,3 +615,116 @@ scenes['tesla-optimus-fremont-model-s-x-line'] = (k) => {
   seat(-8.6, 0.2); seat(-4.6, 0.2, { rS: [0, 0, -2.85], rE: 0 }); seat(-0.6, 0.2); seat(3.4, 0.2, { look: 0.9 }); seat(-10.0, 3.7); seat(-5.6, 3.7); seat(-1.2, 3.7, { nod: 0.35 }); seat(3.2, 3.7);
   k.add(at(person({ coat: '#3a6fb0', legs: '#33384a', lS: [0, 0, 0.2], rS: [0, 0, -2.0], rE: -0.1 }), 6.0, 0, -4.4, 0, -0.35), at(box(3.0, 0.16, 1.2, '#8a5a34'), -11.6, 2.2, -4.6), at(box(0.14, 2.2, 0.14, '#8a5a34'), -12.9, 1.1, -4.6), at(box(0.14, 2.2, 0.14, '#8a5a34'), -10.3, 1.1, -4.6), at(sph(0.32, '#e8432e'), -11, 2.6, -4.5), at(sph(0.6, '#5ab8ff'), -12.1, 3.1, -4.6));
 };
+
+// Year in review 2026: twelve months as the twelve cabins of a big wheel on New Year's Eve.
+scenes['robotics-2026-year-in-review'] = (k) => {
+  k.bg('#0b1038', '#2a1a63', '#7a2f86'); style.ink = '#0a0a26';
+  k.look([0, 6.0, 34], [0, 6.0, 0], 26); k.sun([-8, 14, 18], 2.3, '#fff2dd', 20);
+  k.add(plane(160, 60, '#dfe6ff', -0.02)); const r = rng(5);
+  for (let i = 0; i < 22; i++) k.add(at(tower(1.6 + r() * 1.4, 2.5 + r() * 4.2, 1.5, '#1d1a52', ['#ffd27a', '#ff9d6b', '#8fd3ff'], i + 2, 0.45), -21 + i * 2, 2, -12 - r() * 3));
+  const burst = (x, y, z, R, c, n = 18) => { for (let i = 0; i < n; i++) { const a = (i / n) * 6.283, q = R * (0.8 + r() * 0.3); k.add(glowLine([V(x + Math.cos(a) * q * 0.25, y + Math.sin(a) * q * 0.25, z), V(x + Math.cos(a) * q * 0.7, y + Math.sin(a) * q * 0.68, z), V(x + Math.cos(a) * q, y + Math.sin(a) * q - 0.25, z)], 0.05, c, 0.95)); k.add(at(sph(0.1, c, { glow: 1, line: false }), x + Math.cos(a) * q, y + Math.sin(a) * q - 0.25, z)); } };
+  burst(-10.8, 9.2, -6, 2.6, '#ffd21f'); burst(10.9, 9.6, -6, 2.4, '#7ff0c8'); burst(-13.6, 5.8, -7, 1.6, '#ff6b9d', 14); burst(13.4, 5.9, -7, 1.7, '#8fd3ff', 14);
+  const cx = 0, cy = 6.75, R = 4.6, col = ['#ff5a4d', '#ffb52e', '#2fc6a4', '#4a8dff', '#c65cff', '#ff7fb0'];
+  [-0.75, 0.75].forEach((z) => { k.add(at(tor(R, 0.09, '#f4f5ff'), cx, cy, z), at(tor(R * 0.55, 0.06, '#ffd27a', { glow: 0.7, line: false }), cx, cy, z)); for (let i = 0; i < 12; i++) k.add(at(cyl(0.045, 0.045, R, '#f4f5ff', { w: 0.008 }), cx + Math.cos(i * 0.5236) * R / 2, cy + Math.sin(i * 0.5236) * R / 2, z, 0, 0, i * 0.5236 - Math.PI / 2)); for (let i = 0; i < 48; i++) k.add(at(sph(0.075, i % 2 ? '#ffd27a' : '#fff', { glow: 1, line: false }), cx + Math.cos(i * 0.1309) * R, cy + Math.sin(i * 0.1309) * R, z + 0.12)); });
+  [-1.25, 0.5].forEach((z) => [-1, 1].forEach((s) => { const a = Math.atan2(3.6, 6.75); k.add(at(cyl(0.16, 0.22, 7.65, '#4a55a8'), cx + s * 1.8, cy / 2, z, 0, 0, s * a)); }));
+  k.add(at(cyl(1.35, 1.35, 0.4, '#ff5a4d'), cx, cy, 1.3, Math.PI / 2), at(panel(2.3, 1.0, canvasTex(460, 200, (c) => { c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '800 170px Inter'; c.fillText('2026', 230, 160); })), cx, cy, 1.54));
+  const bot = (o) => at(sc(humanoid(o), 0.25), 0, 0.05, 0), B = { body: '#f6f7fb', dark: '#2a2d4f' };
+  const load = [
+    () => bot({ ...B, accent: '#5ab8ff', rS: [0, 0, -2.7], rE: 0 }), () => G(at(sph(0.36, '#e8322f', { glow: 0.35 }), 0, 0.65, 0), at(cyl(0.18, 0.18, 0.1, '#ffd21f'), 0, 1.02, 0), at(cyl(0.18, 0.18, 0.1, '#ffd21f'), 0, 0.28, 0)), () => G(...[-0.32, 0, 0.32].map((x) => at(sc(robotHead(B), 0.62), x, 0.36, 0.1)), ...[-0.16, 0.16].map((x) => at(sc(robotHead(B), 0.62), x, 0.82, -0.05))),
+    () => at(sc(humanoid({ ...B, accent: '#ff5a4d', lean: 0.25, lS: [-0.9, 0, 0.1], rS: [0.8, 0, -0.1], lE: -1.4, rE: -1.4, lH: [0.6, 0], rH: [-0.8, 0], lK: 0.6, rK: 0.7 }), 0.25), 0, 0.1, 0, 0, 0.9), () => G(at(box(0.95, 0.62, 0.08, '#fff', { r: 0.05 }), 0, 0.6, 0), at(sc(robotHead(B), 0.6), -0.24, 0.6, 0.12), ...[0.75, 0.6, 0.45].map((y) => at(box(0.36, 0.06, 0.03, '#4a55a8', { line: false }), 0.24, y, 0.06))), () => at(sc(arm({ body: '#ffb52e', a: [0.5, 0.35, 1.1, 0.7] }), 0.24), -0.15, 0, 0),
+    () => G(at(cyl(0.44, 0.44, 0.1, '#e8322f'), 0, 0.65, 0, Math.PI / 2), at(box(0.6, 0.16, 0.05, '#fff', { r: 0.01 }), 0, 0.65, 0.07)), () => G(at(lathe([[0, 0.1], [0.42, 0.1], [0.36, 0.25], [0.27, 0.6], [0.12, 0.8], [0, 0.82]], '#ffd21f'), 0, 0.1, 0), at(sph(0.1, '#c98a10'), 0, 0.18, 0)), () => G(...[-0.3, 0, 0.3].map((x, i) => at(box(0.2, 0.35 + i * 0.27, 0.2, ['#4a8dff', '#2fc6a4', '#ff5a4d'][i], { r: 0.02 }), x, 0.2 + i * 0.135, 0))),
+    () => at(sc(car('#c4283a'), 0.2), 0, 0.02, 0, 0, Math.PI / 2 - 0.4), () => G(...[0, 1, 2, 3, 4].map((i) => at(cyl(0.3, 0.3, 0.1, '#ffd21f'), (i % 2) * 0.05, 0.1 + i * 0.12, 0))), () => G(at(box(0.7, 0.5, 0.5, '#fff', { r: 0.02 }), 0, 0.3, 0), at(ext([[-0.5, 0], [0.5, 0], [0, 0.42]], 0.6, '#e8322f'), 0, 0.55, 0), at(box(0.18, 0.3, 0.05, '#ffb52e', { glow: 0.5 }), 0, 0.2, 0.27))];
+  'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ').forEach((m, i) => {
+    const a = Math.PI / 2 - i * 0.5236, g = at(G(), cx + Math.cos(a) * R, cy + Math.sin(a) * R - 1.3, 0.95), c = col[i % 6]; k.add(g);
+    g.add(at(box(1.62, 0.1, 1.3, c, { r: 0.04 }), 0, 0, 0), at(box(1.62, 0.42, 0.08, c, { r: 0.03 }), 0, -0.2, 0.66), at(box(1.62, 0.12, 1.3, c, { r: 0.05 }), 0, 1.36, 0)); [-0.74, 0.74].forEach((x) => g.add(at(cyl(0.035, 0.035, 1.3, '#f4f5ff', { w: 0.008 }), x, 0.68, 0.58)));
+    g.add(at(panel(1.0, 0.36, canvasTex(280, 100, (q) => { q.fillStyle = '#fff'; q.textAlign = 'center'; q.font = '800 88px Inter'; q.fillText(m, 140, 82); })), 0, -0.2, 0.72), at(load[i](), 0, 0.07, 0));
+  });
+  [[-7.6, 1.4, 0.5], [-9.5, 0.4, 0.3], [7.7, 1.2, -0.5], [9.7, 0.2, -0.3]].forEach(([x, z, ry], i) => k.add(at(sc(i % 2 ? person({ coat: ['', '#2fc6a4', '', '#ffb52e'][i], lS: [0, 0, 2.6], rS: [0, 0, -2.6], lE: 0, rE: 0 }) : humanoid({ ...B, accent: '#ffd21f', lS: [0, 0, 2.7], rS: [0, 0, -2.7], lE: 0, rE: 0, nod: -0.25 }), i % 2 ? 0.62 : 0.58), x, 0, z, 0, ry)));
+};
+
+// Money: a champagne tower where gold only reaches the glasses at the top.
+scenes['robotics-funding-2026-record-year'] = (k) => {
+  k.bg('#0d3b36', '#12544a', '#1c6d5c'); style.ink = '#08211e';
+  k.look([0, 6.3, 28], [0, 5.0, 0], 27.5); k.sun([-8, 15, 15], 2.6, '#fff0cf', 18);
+  k.add(plane(160, 60, '#0b2c29', -0.02)); for (let i = 0; i < 17; i++) k.add(at(cyl(0.85, 0.95, 15, i % 2 ? '#175c50' : '#1d7363', { line: false }), -14.5 + i * 1.8, 6.5, -7));
+  for (let j = 0; j < 2; j++) { const p = []; for (let i = 0; i <= 20; i++) { const x = -14 + i * 1.4, s = Math.abs(Math.sin((i / 20) * Math.PI * 3)); p.push(V(x, 11.0 - j * 0.7 - s * 1.0, -5.6)); k.add(at(sph(0.14, '#ffe08a', { glow: 1, line: false }), x, 10.85 - j * 0.7 - s * 1.0, -5.5)); } k.add(tube(p, 0.03, '#0a2623', { line: false })); }
+  k.add(at(cyl(5.9, 5.9, 0.3, '#fffaf0', { seg: 90 }), -1.2, 1.55, 0), at(lathe([[5.85, 1.5], [6.0, 0.8], [6.25, 0]], '#f3ead6', { double: true, edge: 80 }), -1.2, 0, 0));
+  const glass = (full) => { const g = G(lathe([[0, 0], [0.42, 0], [0.42, 0.05], [0.07, 0.12], [0.06, 0.75], [0.3, 0.86], [0.72, 1.12], [0.8, 1.42]], '#e9fbff', { alpha: 0.42, double: true, w: 0.014 })); if (full) g.add(at(cyl(0.77, 0.3, 0.42, '#ffc21f', { glow: 0.35, line: false }), 0, 1.13, 0)); return g; };
+  [5, 4, 3, 2, 1].forEach((n, j) => { for (let i = 0; i < n; i++) for (let d = 0; d < Math.min(n, 2); d++) k.add(at(glass(j >= 3), -1.2 + (i - (n - 1) / 2) * 1.72, 1.72 + j * 1.42, (d ? -1.5 : 0.1) + (n === 1 ? -0.4 : 0))); });
+  // coins spill over at the top and stay there
+  const r = rng(9); for (let i = 0; i < 34; i++) { const t = r(), row = i < 14 ? 4 : 3; k.add(at(cyl(0.24, 0.24, 0.07, '#ffd23f', { w: 0.01 }), -1.2 + (r() - 0.5) * (row === 4 ? 1.3 : 3.0), 1.72 + row * 1.42 + 1.42 + t * (row === 4 ? 0.7 : 0.15), -0.3 + (r() - 0.5) * 1.1, r() * 3, r() * 3, r())); }
+  // waiter robot on a ladder
+  const lx = 4.35; [-0.7, 0.7].forEach((z) => { k.add(at(box(0.16, 6.2, 0.2, '#b87a3c'), lx + 0.4, 3.0, z - 0.2, 0, 0, 0.12), at(box(0.16, 6.2, 0.2, '#8a5a2c'), lx + 2.2, 3.0, z - 0.2, 0, 0, -0.18)); }); for (let i = 0; i < 6; i++) k.add(at(box(0.3, 0.1, 1.5, '#d79a55'), lx + 0.95 - i * 0.12, 0.8 + i * 0.95, -0.2));
+  k.add(at(box(1.9, 0.14, 1.7, '#d79a55'), lx + 1.0, 5.55, -0.2));
+  const bottle = at(G(lathe([[0, 0], [0.34, 0], [0.36, 0.15], [0.36, 1.0], [0.14, 1.5], [0.13, 2.0], [0, 2.0]], '#1f8a4c'), at(cyl(0.37, 0.37, 0.45, '#fff6da'), 0, 0.6, 0), at(cyl(0.16, 0.16, 0.3, '#ffc21f'), 0, 1.75, 0)), 0, 0, 0);
+  k.add(at(sc(humanoid({ body: '#f8f9fc', dark: '#1a2236', accent: '#ffc21f', lean: 0.22, nod: 0.3, lS: [-1.75, 0, 0.0], rS: [-1.8, 0, 0.05], lE: -0.1, rE: -0.1 }), 0.86), lx + 1.0, 5.62, -0.2, 0, -Math.PI / 2 + 0.12));
+  k.add(at(bottle, 3.25, 9.4, -0.2, 0, 0, 1.95)); k.add(glowLine([V(1.45, 8.85, -0.2), V(0.6, 9.2, -0.25), V(-0.3, 9.1, -0.3), V(-0.95, 8.4, -0.35)], 0.11, '#ffc21f'));
+  // small robots wait below with empty glasses
+  const s = (x, z, ry, o, c) => { k.add(at(sc(humanoid({ body: c, dark: '#26324a', accent: '#ff7a3d', nod: -0.45, ...o }), 0.5), x, 0, z, 0, ry)); };
+  s(-9.6, 2.0, 0.9, { rS: [-2.5, 0, -0.1], rE: -0.1 }, '#ffb59a'); s(-11.6, 0.4, 0.8, { lS: [-2.5, 0, 0.1], lE: -0.1 }, '#9fd8ff'); s(-7.9, 4.0, 0.7, { lS: [-2.4, 0, 0.1], lE: -0.1 }, '#c8f0b0'); s(9.4, 3.2, -0.9, { rS: [-2.5, 0, -0.1], rE: -0.1 }, '#ffe08a'); s(11.3, 1.0, -0.9, { lS: [-2.5, 0, 0.1], lE: -0.1 }, '#e3c1ff');
+  [[-9.65, 2.6, 2.3], [-10.6, 2.6, 0.9], [-6.9, 2.6, 4.6], [8.6, 2.6, 3.5], [11.2, 2.6, 1.4]].forEach(([x, y, z]) => k.add(at(sc(glass(false), 0.55), x, y, z)));
+};
+
+// Promises and reality: an ordinary robot with a small box casts the shadow of a superhero.
+scenes['humanoid-robots-2026-promises-reality'] = (k) => {
+  k.bg('#ffcf4a', '#ffc02e', '#ffb01c'); style.ink = '#1d1a3a';
+  k.look([0, 5.6, 28], [0, 5.0, 0], 27); k.sun([-9, 9, 18], 2.7, '#fff', 14);
+  k.add(plane(160, 60, '#e8702e', -0.02), at(box(50, 16, 0.3, '#ffc93f', { r: 0 }), 0, 8, -5)); k.add(at(box(50, 0.5, 0.4, '#fff3cf', { r: 0.02 }), 0, 0.25, -4.75));
+  const hero = canvasTex(1100, 1100, (c) => {
+    c.fillStyle = '#5b3a8c'; const P = (p) => { c.beginPath(); p.forEach((q, i) => (q.length === 2 ? c[i ? 'lineTo' : 'moveTo'](...q) : c.quadraticCurveTo(...q))); c.closePath(); c.fill(); };
+    c.globalAlpha = 0.55; P([[430, 300], [250, 520, 60, 960], [170, 920, 250, 1000], [330, 930, 420, 1010], [560, 930, 700, 1010], [800, 930, 890, 990], [980, 900, 1060, 940], [890, 560, 680, 300]]); c.globalAlpha = 1;
+    P([[555, 90], [640, 90, 640, 180], [636, 255, 555, 270], [474, 255, 470, 180], [470, 90, 555, 90]]); c.fillRect(515, 250, 80, 60);
+    P([[500, 285], [380, 290, 330, 350], [250, 470, 235, 520], [250, 600, 380, 660], [430, 650, 420, 600], [340, 545, 350, 520], [390, 480, 405, 460], [430, 560, 450, 660], [430, 860, 400, 1085], [510, 1085], [540, 900, 555, 760], [572, 900, 600, 1085], [710, 1085], [680, 860, 660, 660], [680, 560, 705, 460], [720, 480, 760, 520], [770, 545, 690, 600], [680, 650, 730, 660], [860, 600, 875, 520], [860, 470, 780, 350], [730, 290, 610, 285]]);
+    c.fillStyle = '#ffc93f'; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * 0.6283, q = i % 2 ? 26 : 60; c[i ? 'lineTo' : 'moveTo'](555 + Math.cos(a) * q, 420 + Math.sin(a) * q); } c.fill();
+  });
+  k.add(at(panel(11.4, 11.4, hero), 2.6, 6.0, -4.8));
+  const sh = ext([[-1.0, 0], [1.0, 0], [4.6, 5.4], [0.4, 5.4]], 0.01, '#8c3a2e', { line: false }); k.add(at(sh, -1.0, 0.02, 0.9, -Math.PI / 2));
+  // the real robot: small box, plaster on the knee, person with a spanner
+  k.add(at(sc(humanoid({ body: '#f6f8fc', dark: '#2b3050', accent: '#2fb5a0', lean: 0.1, nod: 0.18, look: -0.2, lS: [-0.75, 0, 0.0], rS: [-0.75, 0, 0.0], lE: -0.85, rE: -0.85, lH: [-0.12, 0.03], rH: [0.1, -0.03], lK: 0.12, rK: 0.1 }), 0.92), -1.6, 0, 1.4, 0, 0.3));
+  k.add(at(box(1.35, 0.95, 1.0, '#d79a5e', { r: 0.03 }), -1.2, 3.1, 2.75, 0, 0.3), at(box(0.26, 0.97, 1.02, '#f4d7a8', { r: 0.02, line: false }), -1.2, 3.1, 2.75, 0, 0.3));
+  k.add(at(sc(person({ coat: '#2f6fd0', legs: '#26304a', hair: '#3a2418', lS: [-1.1, 0, 0.25], lE: -0.6, rS: [0, 0, -0.25] }), 0.98), -4.7, 0, 1.6, 0, 1.0));
+  k.add(at(G(at(box(0.16, 1.1, 0.1, '#aab3c6'), 0, 0, 0), at(tor(0.24, 0.09, '#aab3c6', { arc: 4.6 }), 0, 0.72, 0, 0, 0, 2.4)), -3.55, 3.0, 2.45, 0, 0.5, -0.8), at(box(1.3, 0.75, 0.7, '#e8322f', { r: 0.06 }), -5.9, 0.4, 3.2, 0, 0.3), at(tube([V(-6.3, 0.75, 3.3), V(-5.9, 1.15, 3.2), V(-5.5, 0.75, 3.1)], 0.06, '#1d1a3a')));
+  // theatre lamp
+  k.add(at(cyl(0.09, 0.09, 4.6, '#2b3050'), -10.0, 2.3, 3.2), at(cyl(0.9, 1.1, 0.2, '#2b3050'), -10.0, 0.1, 3.2)); k.add(at(G(at(cyl(0.95, 0.62, 1.7, '#2b3050'), 0, 0, 0), at(cyl(0.9, 0.9, 0.12, '#fff7d0', { glow: 1 }), 0, 0.86, 0)), -9.7, 4.9, 3.0, 0, 0.25, -1.45));
+  k.add(at(G(at(cyl(0.75, 0.75, 0.24, '#fff'), 0, 0, 0, Math.PI / 2), at(tor(0.75, 0.1, '#1d1a3a'), 0, 0, 0.05), at(box(0.07, 0.55, 0.06, '#e8322f'), 0, 0.22, 0.16), at(box(0.36, 0.07, 0.06, '#1d1a3a'), 0.15, 0, 0.16), at(cyl(0.14, 0.14, 0.3, '#1d1a3a'), 0, 0.95, 0)), 10.4, 1.75, 2.6, 0, -0.3), at(cyl(0.6, 0.7, 0.8, '#c65cff'), 10.4, 0.4, 2.6));
+};
+
+// Homes and gardens: a lawn mower waits for spring in a snow globe while the vacuum clears the party.
+scenes['home-garden-robots-2026-review'] = (k) => {
+  k.bg('#26305e', '#39457d', '#5a6aa8'); style.ink = '#1a1a34';
+  k.look([0, 6.4, 27], [0, 3.95, 0], 27); k.sun([-9, 13, 15], 2.5, '#ffe9c8', 18);
+  k.add(plane(160, 60, '#b9774a', -0.02)); for (let i = 0; i < 16; i++) k.add(at(box(60, 0.012, 0.05, '#9a5f38', { line: false, r: 0 }), 0, 0.0, -6 + i * 1.1));
+  k.add(at(box(46, 14, 0.3, '#33416f', { r: 0 }), 0, 7, -6), at(box(46, 0.6, 0.4, '#e9ecf8', { r: 0.02 }), 0, 0.3, -5.8));
+  // window with fireworks
+  const win = canvasTex(900, 640, (c) => { const g = c.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, '#070b2a'); g.addColorStop(1, '#3a2470'); c.fillStyle = g; c.fillRect(0, 0, 900, 640); const f = (x, y, R, col) => { c.strokeStyle = c.fillStyle = col; c.lineWidth = 6; for (let i = 0; i < 18; i++) { const a = i * 0.349; c.beginPath(); c.moveTo(x + Math.cos(a) * R * 0.3, y + Math.sin(a) * R * 0.3); c.lineTo(x + Math.cos(a) * R, y + Math.sin(a) * R); c.stroke(); c.beginPath(); c.arc(x + Math.cos(a) * R * 1.12, y + Math.sin(a) * R * 1.12, 6, 0, 7); c.fill(); } }; f(230, 210, 140, '#ffd21f'); f(620, 170, 115, '#ff7fb0'); f(740, 380, 90, '#7ff0c8'); f(420, 390, 80, '#8fd3ff'); c.fillStyle = '#0a0d26'; for (let i = 0; i < 12; i++) c.fillRect(i * 78, 540 - (i * 37) % 60, 66, 200); });
+  k.add(at(box(9.4, 6.9, 0.3, '#f3e9d8', { r: 0.05 }), -6.6, 7.0, -5.7), at(panel(8.7, 6.2, win), -6.6, 7.0, -5.5), at(box(0.2, 6.3, 0.16, '#f3e9d8'), -6.6, 7.0, -5.4), at(box(8.7, 0.2, 0.16, '#f3e9d8'), -6.6, 7.6, -5.4), at(box(10, 0.3, 1.0, '#f3e9d8'), -6.6, 3.45, -5.4));
+  // snow globe
+  const gx = 4.6, r = rng(4); k.add(at(lathe([[0, 0], [4.0, 0], [4.05, 0.3], [3.6, 0.75], [3.35, 1.35], [0, 1.35]], '#8a3b2a'), gx, 0, -0.4), at(tor(3.5, 0.1, '#ffd21f'), gx, 1.1, -0.4, Math.PI / 2));
+  k.add(at(cyl(3.3, 3.3, 0.2, '#5cb346', { seg: 80 }), gx, 1.45, -0.4)); const gr = grass(-3.1, 3.1, -3.1, 3.1, 9000, (x, z) => (x * x + z * z < 9.4 && !(Math.abs(x + 0.6) < 0.95 && z > -0.5) ? 0.34 : 0), () => [0.29, 0.6, 0.42], 0.05); k.add(at(gr, gx, 1.54, -0.4));
+  k.add(at(sc(mower({ accent: '#ff7a1a' }), 0.82), gx - 0.75, 1.54, 0.3, 0, 0.45)); k.add(at(box(1.5, 1.25, 1.2, '#fff4de', { r: 0.03 }), gx + 1.7, 2.15, -1.7), at(ext([[-1, 0], [1, 0], [0, 0.95]], 1.4, '#d9432f'), gx + 1.7, 2.77, -1.7), at(box(0.4, 0.7, 0.06, '#33416f'), gx + 1.7, 1.9, -1.08)); [[-1.9, -1.9, 1.2], [0.1, -2.5, 1.0]].forEach(([x, z, s]) => [0, 1, 2].forEach((i) => k.add(at(cyl(0.02, (0.75 - i * 0.16) * s, 0.95 * s, '#2f8a56'), gx + x, 2.0 + i * 0.6 * s, z - 0.4))));
+  for (let i = 0; i < 90; i++) { const a = r() * 6.28, q = Math.sqrt(r()) * 3.1, y = r() * 5.2; if (q * q + (y - 2.2) ** 2 < 11.5) k.add(at(sph(0.05 + r() * 0.04, '#ffffff', { glow: 0.5, line: false }), gx + Math.cos(a) * q, 1.7 + y, -0.4 + Math.sin(a) * q)); }
+  k.add(at(sph(3.75, '#dff4ff', { alpha: 0.17, line: false }), gx, 3.95, -0.4)); k.add(at(tor(3.75, 0.05, '#e8f7ff'), gx, 3.95, -0.4)); k.add(glowLine([V(gx - 2.9, 5.0, 2.0), V(gx - 2.35, 6.1, 1.9), V(gx - 1.5, 6.85, 1.8)], 0.09, '#ffffff', 0.8));
+  // vacuum and its clean lane through the confetti
+  const cf = ['#ffd21f', '#ff5a7d', '#7ff0c8', '#8fd3ff', '#fff', '#c98bff']; for (let i = 0; i < 520; i++) { const x = -13 + r() * 26, z = -4 + r() * 10; if ((z > 1.3 && z < 5.0 && x < -5.2) || (Math.hypot(x - gx, z + 0.4) < 4.3)) continue; k.add(at(box(0.2, 0.02, 0.11, cf[i % 6], { r: 0, line: false }), x, 0.03 + r() * 0.05, z, 0, r() * 3)); }
+  k.add(at(sc(vacuum({ accent: '#7ff0c8' }), 1.05), -4.6, 0, 3.1, 0, Math.PI / 2 - 0.05)); [[-9.6, -2.2, '#ffd21f'], [-1.2, -3.4, '#ff5a7d']].forEach(([x, z, c]) => k.add(at(solid(new THREE.ConeGeometry(0.75, 1.9, 40), c), x, 0.95, z), at(sph(0.2, '#fff'), x, 1.95, z)));
+  const st = (x, z, c) => { const p = []; for (let i = 0; i < 40; i++) p.push(V(x + i * 0.09, 0.28 + Math.sin(i * 0.8) * 0.22, z + Math.cos(i * 0.8) * 0.28)); k.add(tube(p, 0.045, c, { line: false })); }; st(-2.0, 1.4, '#ff5a7d'); st(-12.4, -0.6, '#7ff0c8'); st(8.8, 3.2, '#ffd21f');
+};
+
+// Outlook 2027: a robot with a suitcase reads the departures board.
+scenes['robotics-2027-calendar-outlook'] = (k) => {
+  k.bg('#bfe3ea', '#dff1ee', '#fbeedb'); style.ink = '#20263a';
+  k.look([0, 5.4, 28], [0, 4.95, 0], 28.5); k.sun([-8, 15, 15], 2.6, '#fff4e2', 18);
+  k.add(plane(160, 60, '#d9cdb8', -0.02), at(box(60, 0.03, 0.6, '#ffc83a', { r: 0, line: false }), 0, 0.01, 4.2)); for (let i = 0; i < 20; i++) k.add(at(box(0.04, 0.012, 14, '#c4b69d', { r: 0, line: false }), -19 + i * 2, 0, -2));
+  // hall with glass arch
+  k.add(at(box(46, 3.2, 0.3, '#e9d9bd', { r: 0 }), 0, 1.6, -7)); for (let i = 0; i < 5; i++) { const x = -14.4 + i * 7.2; k.add(at(tor(3.4, 0.16, '#2f6d78', { arc: Math.PI }), x, 6.6, -6.9), at(cyl(0.16, 0.16, 3.6, '#2f6d78'), x - 3.4, 4.9, -6.9), at(cyl(0.16, 0.16, 3.6, '#2f6d78'), x + 3.4, 4.9, -6.9)); [-1.7, 0, 1.7].forEach((d) => k.add(at(cyl(0.06, 0.06, 3.4 + Math.sqrt(11.5 - d * d), '#2f6d78', { line: false }), x + d, 3.2 + (3.4 + Math.sqrt(11.5 - d * d)) / 2, -6.95))); }
+  // departures board
+  const rows = [['06 JAN', 'CES', 'LAS VEGAS'], ['20 JAN', 'EU MACHINERY RULES', 'IN FORCE'], ['16 MAR', 'LOGIMAT', 'STUTTGART'], ['05 APR', 'HANNOVER MESSE', 'HANNOVER'], ['10 MAY', 'AUTOMATE', 'LAS VEGAS'], ['JUNE', 'ROBOCUP', 'NUREMBERG'], ['22 JUN', 'AUTOMATICA', 'MUNICH'], ['DEC', 'OPTIMUS DELIVERIES', 'TARGET']];
+  const bd = canvasTex(1720, 940, (c) => { c.fillStyle = '#151a2b'; c.fillRect(0, 0, 1720, 940); c.fillStyle = '#ffd23f'; c.font = '800 78px Inter'; c.fillText('Departures 2027', 44, 92); rows.forEach((q, j) => { const y = 132 + j * 98; c.fillStyle = '#242b43'; [[40, 290], [350, 810], [1180, 500]].forEach(([x, w]) => c.fillRect(x, y, w, 82)); c.fillStyle = j === 7 ? '#ff8a5a' : '#f4f6ff'; c.font = '700 60px Inter'; c.fillText(q[0], 60, y + 63); c.fillText(q[1], 372, y + 63); c.fillText(q[2], 1202, y + 63); }); });
+  k.add(at(box(14.6, 8.2, 0.6, '#2f6d78', { r: 0.12 }), -2.4, 6.5, -2.6), at(panel(14.0, 7.65, bd), -2.4, 6.5, -2.28)); [-7.4, 2.6].forEach((x) => k.add(at(cyl(0.1, 0.1, 3, '#2f6d78'), x, 11.8, -2.6)));
+  // clock just before twelve
+  k.add(at(cyl(0.1, 0.1, 3, '#2f6d78'), 9.2, 11.3, -1.8), at(cyl(1.5, 1.5, 0.5, '#2f6d78'), 9.2, 8.9, -1.8, Math.PI / 2), at(cyl(1.3, 1.3, 0.54, '#fff'), 9.2, 8.9, -1.78, Math.PI / 2)); for (let i = 0; i < 12; i++) k.add(at(box(0.08, 0.24, 0.04, '#20263a', { line: false, r: 0 }), 9.2 + Math.sin(i * 0.5236) * 1.08, 8.9 + Math.cos(i * 0.5236) * 1.08, -1.48, 0, 0, -i * 0.5236)); k.add(at(box(0.14, 0.75, 0.05, '#20263a', { r: 0.01 }), 9.17, 9.2, -1.44, 0, 0, 0.06), at(box(0.09, 1.0, 0.05, '#e8432e', { r: 0.01 }), 8.96, 9.34, -1.4, 0, 0, 0.5));
+  // travellers
+  const suit = (c, x, z, ry = 0, s = 1) => k.add(at(sc(G(at(box(1.25, 1.6, 0.6, c, { r: 0.14 }), 0, 1.0, 0), at(box(0.1, 1.62, 0.64, '#fff', { r: 0.02 }), -0.3, 1.0, 0), at(box(0.1, 1.62, 0.64, '#fff', { r: 0.02 }), 0.3, 1.0, 0), at(tube([V(-0.3, 1.8, 0), V(-0.3, 2.5, 0), V(0.3, 2.5, 0), V(0.3, 1.8, 0)], 0.05, '#20263a', { t: 0 })), at(sph(0.14, '#20263a'), -0.4, 0.14, 0), at(sph(0.14, '#20263a'), 0.4, 0.14, 0)), s), x, 0, z, 0, ry));
+  k.add(at(sc(humanoid({ body: '#fbfcff', dark: '#2b3350', accent: '#ff7a3d', nod: -0.25, look: 0.15, rS: [-0.25, 0, -0.35], rE: -0.1, lS: [-1.3, 0, 0.5], lE: -1.75 }), 0.95), 6.9, 0, 2.6, 0, Math.PI + 0.75)); k.add(at(tor(0.4, 0.15, '#e8432e'), 6.9, 4.18, 2.6, Math.PI / 2), at(box(0.32, 1.2, 0.12, '#e8432e', { r: 0.04 }), 7.2, 3.6, 2.95, 0.1, 0.5)); suit('#2fb5a0', 8.6, 3.1, 0.5);
+  k.add(at(sc(dog({ body: '#ffd9a0', dark: '#3a3350', accent: '#2fb5a0', pitch: -0.12 }), 0.6), 10.0, 0, 3.4, 0, Math.PI + 0.9)); suit('#c65cff', -10.6, 2.4, -0.3, 0.9); k.add(at(sc(vacuum({ accent: '#ffc83a' }), 0.62), -8.6, 0, 3.2, 0, 0.6));
+};
