@@ -29,6 +29,8 @@ facts:
   - label: "Microduck in Germany"
     value: "About €440 including tax and shipping"
 sources:
+  - https://thenextweb.com/news/hugging-face-microduck-399-open-source-robot
+  - https://www.gearlive.com/news/article/hugging-face-microduck-399-open-source-robot-duck
   - https://pollen-robotics.com/microduck/
   - https://www.roboterwelt.de/magazin/microduck-pollen-robotics
   - https://www.techrepublic.com/article/news-nvidia-microduck-robot-ai-walking/
@@ -36,7 +38,7 @@ sources:
   - https://finance.yahoo.com/technology/ai/articles/hugging-face-microduck-robot-sells-132643063.html
   - https://www.martincid.com/technology-sv/hugging-face-microduck-robot-20000-preorders-jensen-huang/
   - https://www.thebotscout.com/comparisons/reachy-mini-alternatives/
-  - https://microduck.homes/microduck-alternatives
+  - https://www.eesel.ai/blog/microduck-alternatives
 sponsored: false
 ---
 
@@ -44,9 +46,21 @@ In 2026, everyone was talking about robots the size of a human. But the ones peo
 
 ## The duck everyone wanted
 
-On 27 August 2026, Pollen Robotics from Bordeaux presented Microduck: a walking robot 25 centimetres tall, with two legs, 15 motors, a camera and a beak that can pick things up. It costs 399 dollars before tax.
+On 27 August 2026, Pollen Robotics from Bordeaux presented Microduck: a walking robot 25 centimetres tall, with two legs, 15 motors, a camera and a beak that can pick things up. Hugging Face gave 399 dollars before tax as the introductory price; in the EU, it is 340 euros.
 
 In the first week, more than 10,000 were ordered. In October, the figure passed 20,000, before a single one had been delivered. The first units left the factory on 7 December. There were teething problems: in tests, plastic gears broke, so the five motors under the greatest strain were given metal ones. Anyone ordering now will have to wait until spring or summer.
+
+## What is in the box, and how the duck learns
+
+Microduck is delivered assembled, not as a kit. The package includes a gamepad, a removable camera battery and a USB-C cable. There are four colours: cream, graphite, lavender and sky.
+
+Beginners can steer it with the gamepad straight away, because walking, crouching, getting up and roller-skating have already been learned. Those who want more can teach it new tricks:
+
+1. Download the free software from GitHub.
+2. Let a virtual duck practise in the simulation. It is rewarded for good attempts.
+3. Transfer the result to the real robot and see whether it holds up there.
+
+The method is called reinforcement learning. Hugging Face head Clem Delangue presents the duck as an affordable way into it.
 
 ## What does Nvidia have to do with it?
 
@@ -56,7 +70,7 @@ Microduck is sometimes taken for an Nvidia product. That is not correct, but the
 - **Nvidia** published instructions in October showing how the duck learns to walk with its simulation software. Its head, Jensen Huang, had a whole flock waddle across the stage.
 - **The takeover:** In September, Nvidia agreed to buy Hugging Face for about 12.9 billion dollars. Closing is expected in the first half of 2027. The competition authorities still have to agree.
 
-If the deal goes through, the duck will indeed belong to Nvidia one day. At the moment it does not.
+Until then, the duck does not belong to Nvidia.
 
 ## Five small robots compared
 
@@ -68,15 +82,13 @@ If the deal goes through, the duck will indeed belong to Nvidia one day. At the 
 | Petoi Bittle X | Walks on four legs | School and first steps | about $300 |
 | StackChan | Turns its head | The cheapest way in | $99 |
 
-Prices are US prices before tax and change frequently. With tax and shipping, Microduck comes to about 440 euros in Germany.
+Prices are US prices before tax and change frequently. Delivered to Germany, Microduck costs about 440 euros.
 
 ## Why small works
 
-**Physics is on their side.** A humanoid weighing 60 kilograms can hurt someone or break when it falls. An 800-gram duck falls over, gets up and carries on. Anyone teaching a robot to walk will see it fall hundreds of times, so this is a decisive advantage.
+**Physics is on their side.** A humanoid weighing 60 kilograms can hurt someone or break when it falls. An 800-gram duck falls over, gets up and carries on.
 
 **The price is right.** Small motors and batteries are cheap because they are made by the million for toys, drones and phones.
-
-**They learn in a computer.** The duck practises in a simulation with different floors, weights and pushes. Only then is the finished program loaded onto the real robot. This method used to be reserved for large laboratories. Now the software can be downloaded free of charge.
 
 **They are likeable.** Large eyes, a beak, a little wobble: people forgive a small robot for mistakes that would make a large one frightening.
 
@@ -88,21 +100,18 @@ Beni can follow and film, but [testers report problems](/news/mondo-robotics-ben
 
 Two further points are often overlooked:
 
-- **Open is not always completely open.** Microduck’s software is free to use and modify. The construction plans are not.
+- **Open is not always completely open.** Microduck’s software is free to use and modify. The construction plans are not, and according to The Next Web, Pollen does not plan to release them.
 - **Small parts and children.** Pollen had not yet published an age recommendation in mid-December. TechRadar points out that Beni does not notice when fingers get caught.
 
 ## Why it matters
 
 These robots are not rivals to the large ones but their school. A student who teaches a duck to skate today may be developing a humanoid in five years. And whoever builds ten thousand small robots learns things about motors, suppliers and complaints that no laboratory can teach.
 
-A new market is also emerging between toy and tool. In the past, cute robots often disappointed because they could do only what had been programmed at the factory. This time, thousands of owners can teach them new tricks and share them online. That could extend their life beyond the first few weeks.
-
 ## Our advice before buying
 
 - **To learn programming:** Reachy Mini for voice and camera, Microduck for movement.
 - **For videos:** Beni, if you can live with the low perspective.
 - **For children:** Wait for the age recommendation or choose a robot made for schools.
-- **For everyone:** Ask about spare parts, and check whether the robot still works if the company’s servers are switched off.
 
 ## What to watch
 
