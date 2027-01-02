@@ -728,3 +728,70 @@ scenes['robotics-2027-calendar-outlook'] = (k) => {
   k.add(at(sc(humanoid({ body: '#fbfcff', dark: '#2b3350', accent: '#ff7a3d', nod: -0.25, look: 0.15, rS: [-0.25, 0, -0.35], rE: -0.1, lS: [-1.3, 0, 0.5], lE: -1.75 }), 0.95), 6.9, 0, 2.6, 0, Math.PI + 0.75)); k.add(at(tor(0.4, 0.15, '#e8432e'), 6.9, 4.18, 2.6, Math.PI / 2), at(box(0.32, 1.2, 0.12, '#e8432e', { r: 0.04 }), 7.2, 3.6, 2.95, 0.1, 0.5)); suit('#2fb5a0', 8.6, 3.1, 0.5);
   k.add(at(sc(dog({ body: '#ffd9a0', dark: '#3a3350', accent: '#2fb5a0', pitch: -0.12 }), 0.6), 10.0, 0, 3.4, 0, Math.PI + 0.9)); suit('#c65cff', -10.6, 2.4, -0.3, 0.9); k.add(at(sc(vacuum({ accent: '#ffc83a' }), 0.62), -8.6, 0, 3.2, 0, 0.6));
 };
+
+// Small robots as types, not as copies of a product: a two-wheeled camera robot and a duck-like biped (both about 2 units tall).
+const wheelbot = ({ body = '#fdfdfb', dark = '#232a3c', accent = '#ffb52e', lean = 0 } = {}) => {
+  const b = at(G(at(box(1.5, 1.15, 1.0, body, { r: 0.34 }), 0, 0.5, 0), at(box(1.14, 0.72, 0.1, dark, { r: 0.2 }), 0, 0.56, 0.5), at(cyl(0.25, 0.25, 0.16, '#0c0f1c'), 0, 0.56, 0.58, Math.PI / 2), at(cyl(0.13, 0.13, 0.05, '#6fd0ff', { glow: 0.6 }), 0, 0.56, 0.68, Math.PI / 2), ...[-0.38, 0.38].map((x) => at(sph(0.08, '#fff', { glow: 1, line: false }), x, 0.66, 0.55)), at(box(0.7, 0.12, 0.6, accent, { r: 0.05 }), 0, 1.1, 0)), 0, 0.55, 0, lean);
+  return G(b, ...[-1, 1].map((s) => G(at(box(0.16, 0.62, 0.26, dark, { r: 0.07 }), s * 0.82, 0.78, 0, lean), at(cyl(0.52, 0.52, 0.34, dark), s * 1.02, 0.52, 0, 0, 0, Math.PI / 2), at(cyl(0.3, 0.3, 0.37, accent), s * 1.02, 0.52, 0, 0, 0, Math.PI / 2), at(cyl(0.1, 0.1, 0.4, '#fff'), s * 1.02, 0.52, 0, 0, 0, Math.PI / 2))));
+};
+const duckbot = ({ body = '#ffd95a', dark = '#2c3350', beak = '#ff7a2e', legs = true, look = 0 } = {}) => G(
+  at(sph(0.62, body), 0, 1.25, 0), at(solid(new THREE.ConeGeometry(0.28, 0.6, 30), body), 0, 1.45, -0.62, -1.0), at(cyl(0.17, 0.2, 0.55, dark), 0, 1.9, 0.22, 0.15),
+  at(G(at(box(0.84, 0.66, 0.74, body, { r: 0.28 }), 0, 0, 0), at(box(0.66, 0.3, 0.1, '#0c0f1c', { r: 0.13 }), 0, 0.08, 0.36), ...[-0.17, 0.17].map((x) => at(sph(0.075, '#8ff5ff', { glow: 1, line: false }), x, 0.08, 0.41)), at(box(0.42, 0.11, 0.46, beak, { r: 0.05 }), 0, -0.17, 0.55), at(box(0.36, 0.08, 0.36, '#d95a16', { r: 0.04 }), 0, -0.27, 0.48, 0.2)), 0, 2.35, 0.3, 0, look),
+  ...(legs ? [-1, 1].map((s) => G(at(sph(0.17, dark), s * 0.34, 0.92, 0), at(box(0.17, 0.5, 0.2, dark, { r: 0.06 }), s * 0.36, 0.66, 0.1, -0.45), at(box(0.15, 0.48, 0.18, body, { r: 0.06 }), s * 0.36, 0.32, 0.05, 0.5), at(box(0.42, 0.12, 0.72, beak, { r: 0.05 }), s * 0.37, 0.07, 0.16))) : []));
+const shoe = (c, sole = '#ffffff') => G(at(ext([[-1.9, 0], [1.9, 0], [2.25, 0.3], [2.1, 0.75], [1.2, 1.15], [0.35, 1.75], [-0.2, 2.35], [-1.5, 2.35], [-1.85, 1.7]], 1.35, c), 0, 0.35, 0), at(box(4.3, 0.5, 1.5, sole, { r: 0.2 }), 0.15, 0.25, 0), ...[0, 1, 2].map((i) => at(box(0.12, 0.62, 1.42, '#fff', { r: 0.04 }), 0.35 + i * 0.32, 1.9 - i * 0.24, 0, 0, 0, -0.8)), at(ext([[-1.2, 0], [0.5, 0.9], [0.75, 0.65], [-0.9, -0.3]], 1.4, '#fff'), -0.1, 1.05, 0));
+
+// Mondo Robotics: a camera robot leaps over the kerb right behind a runner's giant shoe; its film unrolls behind it.
+scenes['mondo-robotics-beni-camera-robot'] = (k) => {
+  k.bg('#ff9a76', '#ffb98a', '#ffe0b0'); style.ink = '#2a1838';
+  k.look([0, 4.6, 27], [0, 4.5, 0], 27); k.sun([-8, 14, 14], 2.7, '#fff3df', 18);
+  k.add(at(sph(3.6, '#fff0c4', { glow: 0.8, line: false }), -5.4, 6.6, -16)); const r = rng(8);
+  for (let i = 0; i < 15; i++) { const h = 2.2 + r() * 3.4; k.add(at(box(2.2, h, 1.2, ['#e8705f', '#f08468', '#d95f63'][i % 3], { r: 0.02, line: false }), -17 + i * 2.5, h / 2, -12)); }
+  k.add(at(box(26, 1.3, 14, '#8f88b8', { r: 0.03 }), 12.4, 0.65, -1), at(box(0.8, 1.36, 14, '#f4efe6', { r: 0.05 }), -0.5, 0.66, -1), at(box(40, 0.1, 40, '#5b5688', { r: 0 }), -10, -0.05, 0)); for (let i = 0; i < 5; i++) k.add(at(box(0.03, 0.02, 14, '#6f6899', { r: 0, line: false }), 2.4 + i * 2.6, 1.31, -1)); for (let i = 0; i < 4; i++) k.add(at(box(2.0, 0.02, 0.4, '#ffe9b8', { r: 0, line: false }), -12.6 + i * 3.1, 0.02, 4.4));
+  // runner: two legs, cut off by the picture
+  k.add(at(G(sc(shoe('#1fa7a0'), 1.12), at(cyl(0.72, 0.95, 2.0, '#ffffff'), -0.95, 3.4, 0), at(cyl(1.25, 0.72, 8, '#d99a72'), -0.55, 8.2, 0, 0, 0, -0.1)), 8.0, 1.3, 0.2, 0, -0.1, 0.0));
+  k.add(at(G(sc(shoe('#1fa7a0'), 1.12), at(cyl(0.72, 0.95, 2.0, '#ffffff'), -0.95, 3.4, 0), at(cyl(1.25, 0.72, 8, '#c98a64'), -0.55, 8.2, 0, 0, 0, -0.1)), 3.4, 4.7, -2.6, 0, -0.1, -0.85));
+  // film strip
+  const film = (pts) => { const c = new THREE.CatmullRomCurve3(pts.map((p) => V(...p))), n = 150, w = 0.72, pos = [], uv = [], idx = []; for (let i = 0; i <= n; i++) { const p = c.getPointAt(i / n); [-1, 1].forEach((s) => { pos.push(p.x, p.y + 0.0, p.z + s * w); uv.push((i / n) * 16, s < 0 ? 0 : 1); }); if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); const t = canvasTex(160, 160, (q) => { q.fillStyle = '#2a1838'; q.fillRect(0, 0, 160, 160); q.fillStyle = '#fff6e6'; for (let i = 0; i < 4; i++) { q.fillRect(10 + i * 40, 8, 20, 16); q.fillRect(10 + i * 40, 136, 20, 16); } q.fillStyle = '#7fe0d4'; q.fillRect(10, 34, 140, 92); q.fillStyle = '#ffcf5a'; q.beginPath(); q.arc(112, 62, 15, 0, 7); q.fill(); q.fillStyle = '#ff7a5c'; q.beginPath(); q.moveTo(10, 126); q.lineTo(60, 66); q.lineTo(110, 126); q.fill(); }); t.wrapS = THREE.RepeatWrapping; return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide })); };
+  k.add(film([[-3.9, 4.3, 1.5], [-6.0, 3.0, 1.7], [-8.3, 2.3, 1.6], [-10.2, 3.8, 1.0], [-9.2, 6.2, 0.4], [-7.2, 6.0, 0.8], [-7.6, 3.7, 1.6], [-10.4, 1.4, 2.0], [-15, 0.9, 2.0]]));
+  k.add(at(sc(wheelbot({ accent: '#1fa7a0', lean: -0.1 }), 1.45), -2.2, 2.85, 1.7, -0.28, 0.95, 0.1)); [[-4.3, 1.1, -0.5], [-3.4, 0.75, -0.3], [-2.3, 0.65, 0]].forEach(([x, y, a]) => k.add(at(cap(0.06, 0.7, '#fff', { glow: 1, line: false }), x, y, 2.4, 0, 0, a)));
+};
+
+// Tiny robots: a robot duckling hatches from a breakfast egg while the others explore the table.
+scenes['tiny-robots-microduck-beni-reachy-mini'] = (k) => {
+  k.bg('#a8d8f0', '#c6e6f4', '#e9f5f6'); style.ink = '#232848';
+  k.look([0, 7.4, 26], [0, 3.9, 0], 27); k.sun([-8, 15, 12], 2.7, '#fff6e4', 18);
+  const cloth = canvasTex(512, 512, (c) => { c.fillStyle = '#fffdf7'; c.fillRect(0, 0, 512, 512); c.fillStyle = 'rgba(240,90,90,.35)'; for (let i = 0; i < 8; i += 2) { c.fillRect(i * 64, 0, 64, 512); c.fillRect(0, i * 64, 512, 64); } }); cloth.wrapS = cloth.wrapT = THREE.RepeatWrapping; cloth.repeat.set(7, 4);
+  const t = new THREE.Mesh(new THREE.PlaneGeometry(48, 24), new THREE.MeshStandardMaterial({ map: cloth, roughness: 0.9 })); t.rotation.x = -Math.PI / 2; t.position.set(0, 0, 1); t.receiveShadow = true; k.add(t);
+  // egg cup and shell
+  k.add(at(lathe([[0, 0], [1.35, 0], [1.3, 0.2], [0.45, 0.6], [0.4, 1.1], [1.1, 1.7], [1.55, 2.6], [1.45, 2.65], [0, 1.7]], '#3b6fd6'), 0, 0, 0)); const z = []; const top = (a) => 3.95 + (Math.round(a * 3.5) % 2 ? 0.42 : 0);
+  const shell = new THREE.SphereGeometry(1.62, 64, 40, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58); k.add(at((() => { const g = solid(shell, '#fff3e2', { double: true, edge: 70 }); g.scale.y = 1.25; return g; })(), 0, 3.35, 0)); for (let i = 0; i < 14; i++) { const a = (i / 14) * 6.283; k.add(at(solid(new THREE.ConeGeometry(0.38, 0.62, 3), '#fff3e2'), Math.cos(a) * 1.53, 4.12, Math.sin(a) * 1.53, 0, -a)); }
+  k.add(at(sc(duckbot({ legs: false, look: 0.15 }), 1.55), 0, 2.15, 0.15)); const lid = new THREE.SphereGeometry(1.62, 64, 24, 0, Math.PI * 2, 0, Math.PI * 0.36); k.add(at((() => { const g = solid(lid, '#fff3e2', { double: true, edge: 70 }); g.scale.y = 1.2; return g; })(), 2.6, -0.15, 2.7, 2.75, 0, 0.35));
+  // cup with a desk robot
+  k.add(at(lathe([[0, 0], [2.6, 0.12], [2.75, 0.3], [0, 0.22]], '#ffffff'), -7.3, 0, -0.5), at(lathe([[0, 0.25], [1.0, 0.25], [1.75, 1.4], [1.9, 2.7], [1.8, 2.7], [1.6, 1.4], [0, 0.5]], '#ff8f6b'), -7.3, 0, -0.5), at(tor(0.72, 0.16, '#ff8f6b', { arc: Math.PI * 1.1 }), -9.0, 1.65, -0.5, 0, 0, 1.45), at(cyl(1.78, 1.7, 0.1, '#7a4a2c', { line: false }), -7.3, 2.35, -0.5));
+  k.add(at(G(at(cyl(0.95, 1.05, 1.3, '#ffffff'), 0, 0.4, 0), at(box(2.0, 1.25, 1.35, '#ffffff', { r: 0.4 }), 0, 1.75, 0), ...[-0.45, 0.45].map((x) => G(at(cyl(0.34, 0.34, 0.2, '#232848'), x, 1.8, 0.68, Math.PI / 2), at(cyl(0.15, 0.15, 0.1, '#8ff5ff', { glow: 0.7 }), x, 1.8, 0.8, Math.PI / 2))), ...[-1, 1].map((s) => at(cyl(0.05, 0.05, 1.1, '#232848'), s * 0.6, 2.8, 0, 0, 0, -s * 0.3))), -7.3, 2.3, -0.5, 0, 0.35));
+  // camera robot jumps over the toast
+  k.add(at(box(3.6, 0.6, 2.7, '#d9985a', { r: 0.28 }), 6.6, 0.32, 0.6, 0, 0.15), at(box(3.1, 0.1, 2.2, '#ffe2a8', { r: 0.05 }), 6.6, 0.63, 0.6, 0, 0.15), at(box(0.9, 0.22, 0.75, '#ffd94a', { r: 0.06 }), 7.3, 0.78, 0.2, 0, 0.5)); k.add(at(sc(wheelbot({ accent: '#ff5a7d' }), 1.15), 5.9, 1.95, 1.0, -0.15, -0.5, 0.12)); [[4.1, 1.3, 0.5], [7.9, 1.25, -0.5]].forEach(([x, y, a]) => k.add(at(cap(0.05, 0.55, '#fff', { glow: 1, line: false }), x, y, 1.9, 0, 0, a)));
+  // spoon, sugar, walking duck in the background, flowers
+  k.add(at(G(at((() => { const g = sph(0.85, '#c9d2e4'); g.scale.set(1.25, 0.28, 0.85); return g; })(), 0, 0.2, 0), at(box(4.2, 0.14, 0.24, '#c9d2e4', { r: 0.06 }), 2.9, 0.2, 0)), -5.4, 0, 4.2, 0, 0.16)); [[-2.9, 0, 3.0, 0.3], [-3.5, 0, 2.2, 0.8], [-3.1, 0.8, 2.6, 0.5]].forEach(([x, y, q, a]) => k.add(at(box(0.78, 0.78, 0.78, '#ffffff', { r: 0.07 }), x, y + 0.4, q, 0, a)));
+  k.add(at(sc(duckbot({ body: '#c9b8ff', look: -0.3 }), 0.95), 10.7, 0, 0.6, 0, -0.55)); k.add(at(lathe([[0, 0], [0.8, 0], [1.0, 0.9], [0.6, 2.0], [0.7, 2.5], [0.6, 2.5], [0, 0.4]], '#57c2a3'), -11.6, 0, -2.4)); [[-0.5, 4.5, '#ff5a7d'], [0.35, 5.2, '#ffd21f'], [0.8, 4.2, '#fff']].forEach(([x, y, c]) => { k.add(tube([V(-11.6, 2.2, -2.4), V(-11.6 + x * 0.5, 3.4, -2.4), V(-11.6 + x, y, -2.4)], 0.06, '#2f8a56')); for (let i = 0; i < 6; i++) k.add(at(sph(0.27, c), -11.6 + x + Math.cos(i * 1.047) * 0.34, y + Math.sin(i * 1.047) * 0.34, -2.2)); k.add(at(sph(0.2, '#ffb52e'), -11.6 + x, y, -2.05)); });
+  k.label(V(0.75, 6.2, 0), 75, -60, 'Walking duck', '25 cm', '#232848'); k.label(V(6.5, 3.9, 1.0), 55, -95, 'Camera robot', '22 cm', '#232848'); k.label(V(-7.6, 5.05, -0.5), -40, -190, 'Desk robot', '28 cm', '#232848');
+};
+
+// Filming in public: what the small robot sees. Its owner is sharp, the strangers have pixel heads.
+scenes['camera-robots-filming-in-public-europe-law'] = (k) => {
+  k.bg('#7cc4c0', '#a5d8cd', '#e2efd6'); style.ink = '#1d2440';
+  k.look([0, 4.2, 28], [0, 4.45, 0], 27); k.sun([-9, 15, 13], 2.6, '#fff6e2', 20);
+  k.add(plane(160, 60, '#cfc8b8', -0.02)); for (let i = 0; i < 16; i++) k.add(at(box(0.04, 0.012, 18, '#b5ad9b', { r: 0, line: false }), -19 + i * 2.5, 0, -2)); for (let i = 0; i < 6; i++) k.add(at(box(60, 0.012, 0.04, '#b5ad9b', { r: 0, line: false }), 0, 0, -6 + i * 2.5));
+  const shop = (x, w, h, c, aw, n) => { k.add(at(box(w, h, 1, c, { r: 0.03 }), x, h / 2, -8), at(box(w * 0.72, 2.3, 0.1, '#24506a'), x, 1.5, -7.45)); for (let i = 0; i < 6; i++) k.add(at(box(w * 0.14, 0.16, 1.3, i % 2 ? '#fff' : aw, { r: 0.02, line: false }), x - w * 0.35 + i * w * 0.14, 3.05, -6.9, 0.45)); for (let j = 0; j < n; j++) for (let i = -1; i < 2; i++) k.add(at(box(0.95, 1.35, 0.1, '#fff3cf'), x + i * w * 0.28, 4.9 + j * 2.4, -7.45)); };
+  shop(-12.2, 6.6, 9.4, '#f2a65a', '#d9432f', 2); shop(-5.5, 6.4, 11, '#f6e3c0', '#2f8a7a', 3); shop(1.1, 6.4, 8.8, '#e8705f', '#33416f', 2); shop(7.8, 6.6, 11, '#8fb7d9', '#d9432f', 3); shop(14.6, 6.6, 9, '#f2cf6a', '#2f8a7a', 2);
+  const pix = (seed, pal) => { const r = rng(seed), g = G(); for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) g.add(at(box(0.33, 0.33, 0.9, pal[(r() * pal.length) | 0], { r: 0, line: false }), (x - 2) * 0.33, (y - 2) * 0.33, 0)); return g; };
+  const ppl = [[-9.4, -1.6, 0.5, '#5a7bd6', 3], [-6.0, -3.2, 0.1, '#c65cff', 7], [4.6, -3.2, -0.2, '#2fb5a0', 11], [8.2, -1.4, -0.5, '#ff8f4a', 15], [11.3, -3.4, -0.5, '#e8527a', 19]];
+  ppl.forEach(([x, z, ry, c, s], i) => { const g = G(person({ coat: c, legs: i % 2 ? '#3b3350' : '#26405a', bun: i % 2 === 0 })); k.add(at(g, x, 0, z, 0, ry)); const bb = new THREE.Box3().setFromObject(g); k.add(at(pix(s, [['#e8b48c', '#4a2c1c', '#c98a64', '#f4d2b0'], ['#8a5a3c', '#2a1a14', '#a9744e', '#5c3a26']][i % 2]), x, bb.max.y - 0.62, z + 0.35, 0, ry)); });
+  // owner jogging, in focus
+  k.add(at(sc(person({ coat: '#ffd21f', legs: '#1d2440', hair: '#2a1a14', lS: [-1.1, 0, 0.2], rS: [0.8, 0, -0.2], lE: -1.3, rE: -1.2 }), 1.18), -0.9, 0, 1.4, 0, 0.35));
+  k.add(at(sc(wheelbot({ accent: '#ff5a4a' }), 1.0), 5.0, 0, 4.6, 0, Math.PI + 0.95));
+  // viewfinder
+  const c = '#ffffff', br = (x, y, sx, sy) => k.add(at(box(1.9, 0.16, 0.05, c, { glow: 1, line: false, r: 0.02 }), x + sx * 0.95, y, 6), at(box(0.16, 1.5, 0.05, c, { glow: 1, line: false, r: 0.02 }), x, y + sy * 0.75, 6)); br(-9.3, 8.5, 1, -1); br(9.3, 8.5, -1, -1); br(-9.3, 0.75, 1, 1); br(9.3, 0.75, -1, 1);
+  k.add(at(panel(2.5, 0.8, canvasTex(500, 160, (q) => { q.fillStyle = '#e8322f'; q.beginPath(); q.arc(80, 80, 46, 0, 7); q.fill(); q.fillStyle = '#fff'; q.font = '800 118px Inter'; q.fillText('REC', 160, 122); })), -7.5, 7.75, 6.05));
+  const fx = -0.9, fy = 3.1; [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([a, b]) => k.add(at(box(0.6, 0.1, 0.04, '#ffd21f', { glow: 1, line: false, r: 0.01 }), fx + a * 1.5, fy + b * 3.1, 3.4), at(box(0.1, 0.6, 0.04, '#ffd21f', { glow: 1, line: false, r: 0.01 }), fx + a * 1.8, fy + b * 2.85, 3.4)));
+};
